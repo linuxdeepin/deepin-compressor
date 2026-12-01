@@ -148,7 +148,12 @@ bool CliRarPlugin::isFileExistsFileName(const QString &line)
 
 bool CliRarPlugin::isMultiPasswordPrompt(const QString &line)
 {
-    return line.contains("use current password ? [Y]es, [N]o, [A]ll");
+    // unrar <= 6.x: "use current password ? [Y]es, [N]o, [A]ll"
+    // unrar >= 7.x: "use current password? [Y]es, [N]o, [A]ll"
+    static const QRegularExpression prompt(
+        QStringLiteral(R"(use current password\s*\?\s*\[Y\]es,\s*\[N\]o,\s*\[A\]ll)"),
+        QRegularExpression::CaseInsensitiveOption);
+    return prompt.match(line).hasMatch();
 }
 
 bool CliRarPlugin::isOpenFileFailed(const QString &line)

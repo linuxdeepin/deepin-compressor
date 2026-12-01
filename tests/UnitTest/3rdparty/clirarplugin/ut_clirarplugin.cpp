@@ -178,7 +178,15 @@ TEST_F(UT_CliRarPlugin, test_isFileExistsFileName)
 
 TEST_F(UT_CliRarPlugin, test_isMultiPasswordPrompt)
 {
-    EXPECT_EQ(m_tester->isMultiPasswordPrompt("use current password ? [Y]es, [N]o, [A]ll"), true);
+    // unrar 6.x
+    EXPECT_TRUE(m_tester->isMultiPasswordPrompt("use current password ? [Y]es, [N]o, [A]ll"));
+    // unrar 7.x and later removed the space before '?'. Keep the real prompt prefix as well.
+    EXPECT_TRUE(m_tester->isMultiPasswordPrompt(
+        "rar/file.7z - use current password? [Y]es, [N]o, [A]ll "));
+    EXPECT_TRUE(m_tester->isMultiPasswordPrompt("use current password? [Y]es, [N]o, [A]ll"));
+    EXPECT_TRUE(m_tester->isMultiPasswordPrompt("use current password  ?  [Y]es,  [N]o,  [A]ll"));
+    EXPECT_FALSE(m_tester->isMultiPasswordPrompt("use another password? [Y]es, [N]o, [A]ll"));
+    EXPECT_FALSE(m_tester->isMultiPasswordPrompt("Enter password (will not be echoed) for file: "));
 }
 
 TEST_F(UT_CliRarPlugin, test_isOpenFileFailed)
@@ -336,4 +344,12 @@ TEST_F(UT_CliRarPlugin, test_handleLine_008)
     stub.set(ADDR(ReadOnlyArchiveInterface, isInsufficientDiskSpace), readOnlyArchiveInterface_isInsufficientDiskSpace_stub);
     EXPECT_EQ(m_tester->handleLine("Write error in the file 1.txt [R]etry, [A]bort ", WT_Extract), false);
     EXPECT_EQ(m_tester->m_eErrorType, ET_InsufficientDiskSpace);
+}
+
+TEST_F(UT_CliRarPlugin, test_handleLine_009)
+{
+    Stub stub;
+    stub.set(ADDR(CliInterface, writeToProcess), cliInterface_writeToProcess_stub);
+    EXPECT_TRUE(m_tester->handleLine(
+        "rar/file.7z - use current password? [Y]es, [N]o, [A]ll ", WT_Extract));
 }
