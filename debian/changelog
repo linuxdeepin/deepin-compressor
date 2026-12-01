@@ -1,3 +1,11 @@
+deepin-compressor (6.5.41) unstable; urgency=medium
+
+  * fix: add AT-SPI accessible names for interactive controls
+  * [skip CI] Translate desktop.ts in ru
+  * fix: support unrar 7 multi-password prompts
+
+ -- dengzhongyuan <dengzhongyuan@uniontech.com>  Tue, 01 Dec 2026 21:58:37 +0800
+
 deepin-compressor (6.5.40) unstable; urgency=medium
 
   * fix: harden pzip extraction against symlink races
