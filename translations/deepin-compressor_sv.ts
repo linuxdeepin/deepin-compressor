@@ -57,7 +57,7 @@
         <location filename="../src/source/page/compresspage.cpp" line="120"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -117,7 +117,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="266"/>
         <source>Fastest</source>
-        <translation>Snabbaste</translation>
+        <translation>Snabbast</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="266"/>
@@ -137,7 +137,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="266"/>
         <source>Best</source>
-        <translation>Bästa</translation>
+        <translation>Bäst</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="273"/>
@@ -372,12 +372,12 @@
         <location filename="../src/source/page/failurepage.cpp" line="79"/>
         <source>Extraction failed</source>
         <comment>解压失败</comment>
-        <translation>Extraheringen misslyckades</translation>
+        <translation>Uppackningen misslyckades.</translation>
     </message>
     <message>
         <location filename="../src/source/page/failurepage.cpp" line="92"/>
         <source>Damaged file, unable to extract</source>
-        <translation>Skadad fil, kan inte extrahera</translation>
+        <translation>Filen är skadad och kan inte packas upp.</translation>
     </message>
     <message>
         <location filename="../src/source/page/failurepage.cpp" line="97"/>
@@ -442,7 +442,7 @@
     <message>
         <location filename="../src/main.cpp" line="147"/>
         <source>Archive Manager is a fast and lightweight application for creating and extracting archives.</source>
-        <translation>Arkivhanterare är ett snabbt och lättviktigt program för att skapa och extrahera arkiv.</translation>
+        <translation>Arkivhanteraren är ett snabbt och resurssnålt program för att skapa och packa upp arkiv.</translation>
     </message>
 </context>
 <context>
@@ -486,7 +486,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="419"/>
         <source>Extracting</source>
-        <translation>Extraherar</translation>
+        <translation>Packar upp</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="427"/>
@@ -516,7 +516,7 @@
         <location filename="../src/source/mainwindow.cpp" line="2507"/>
         <location filename="../src/source/mainwindow.cpp" line="2536"/>
         <source>Plugin error</source>
-        <translation>Fel i insticksprogram</translation>
+        <translation>Fel i insticksmodulen.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="739"/>
@@ -542,7 +542,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="769"/>
         <source>No such file or directory</source>
-        <translation>Ingen sådan fil eller katalog</translation>
+        <translation>Filen eller katalogen finns inte.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1118"/>
@@ -565,13 +565,13 @@
         <location filename="../src/source/mainwindow.cpp" line="1608"/>
         <source>Extraction successful</source>
         <comment>提取成功</comment>
-        <translation>Extraheringen lyckades</translation>
+        <translation>Uppackningen lyckades.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1819"/>
         <source>Extraction canceled</source>
         <comment>取消提取</comment>
-        <translation>Extraheringen avbröts</translation>
+        <translation>Uppackningen avbröts.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1961"/>
@@ -607,7 +607,7 @@
         <location filename="../src/source/mainwindow.cpp" line="2450"/>
         <source>Extraction successful</source>
         <comment>解压成功</comment>
-        <translation>Extraheringen lyckades</translation>
+        <translation>Uppackningen lyckades.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2452"/>
@@ -639,7 +639,7 @@
         <location filename="../src/source/mainwindow.cpp" line="2533"/>
         <source>Extraction failed</source>
         <comment>解压失败</comment>
-        <translation>Extraheringen misslyckades</translation>
+        <translation>Uppackningen misslyckades.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2493"/>
@@ -797,12 +797,12 @@
         <location filename="../src/source/mainwindow.cpp" line="1592"/>
         <location filename="../src/source/mainwindow.cpp" line="2560"/>
         <source>No data in it</source>
-        <translation>Inga data</translation>
+        <translation>Arkivet är tomt.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1798"/>
         <source>Adding canceled</source>
-        <translation>Tillagningen avbröts</translation>
+        <translation>Tilläggningen avbröts.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1904"/>
@@ -829,7 +829,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2568"/>
         <source>No extraction support in current directory. Download the compressed package to a local device.</source>
-        <translation>Extrahering stöds inte i den aktuella katalogen. Hämta det komprimerade paketet till en lokal enhet.</translation>
+        <translation>Uppackning stöds inte i den aktuella katalogen. Hämta det komprimerade paketet till en lokal enhet.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2775"/>
@@ -871,12 +871,12 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3614"/>
         <source>Time created</source>
-        <translation>Skapad</translation>
+        <translation>Skapandetid</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3615"/>
         <source>Time accessed</source>
-        <translation>Senast öppnad</translation>
+        <translation>Åtkomsttid</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3616"/>
@@ -944,7 +944,7 @@
     <message>
         <location filename="../src/source/common/mimetypedisplaymanager.cpp" line="38"/>
         <source>Document</source>
-        <translation>Körbar fil</translation>
+        <translation>Dokument</translation>
     </message>
     <message>
         <location filename="../src/source/common/mimetypedisplaymanager.cpp" line="39"/>
@@ -1028,7 +1028,7 @@
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="42"/>
         <source>%1 task(s) in progress</source>
-        <translation>%1 uppgift(er) pågår</translation>
+        <translation>Pågående uppgifter: %1</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="49"/>
@@ -1040,12 +1040,12 @@
         <location filename="../src/source/dialog/progressdialog.cpp" line="55"/>
         <location filename="../src/source/dialog/progressdialog.cpp" line="106"/>
         <source>Extracting</source>
-        <translation>Extraherar</translation>
+        <translation>Packar upp</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="184"/>
         <source>Are you sure you want to stop the extraction?</source>
-        <translation>Vill du avbryta extraheringen?</translation>
+        <translation>Är du säker på att du vill avbryta uppackningen?</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="186"/>
@@ -1151,7 +1151,7 @@
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="158"/>
         <source>Extracting</source>
-        <translation>Extraherar</translation>
+        <translation>Packar upp</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="170"/>
@@ -1297,12 +1297,12 @@
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="14"/>
         <source>Auto create a folder for multiple extracted files</source>
-        <translation>Skapa automatiskt en mapp för flera extraherade filer</translation>
+        <translation>Skapa automatiskt en mapp när flera filer packas upp.</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="15"/>
         <source>Show extracted files when completed</source>
-        <translation>Visa extraherade filer när åtgärden är klar</translation>
+        <translation>Visa uppackade filer när åtgärden är klar.</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="16"/>
@@ -1317,7 +1317,7 @@
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="18"/>
         <source>Files Associated</source>
-        <translation>Associerade filer</translation>
+        <translation>Filassociationer</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="19"/>
@@ -1366,7 +1366,7 @@
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="132"/>
         <source>Clear All</source>
-        <translation>Rensa alla</translation>
+        <translation>Avmarkera alla</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="133"/>
@@ -1376,7 +1376,7 @@
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="168"/>
         <source>Extract archives to</source>
-        <translation>Extrahera arkiv till</translation>
+        <translation>Packa upp arkiv till</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="174"/>
@@ -1399,7 +1399,7 @@
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="281"/>
         <source>Delete archives after extraction</source>
-        <translation>Ta bort arkiv efter uppackning</translation>
+        <translation>Ta bort arkiv efter uppackning.</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="287"/>
@@ -1464,13 +1464,13 @@
         <location filename="../src/source/page/uncompresspage.cpp" line="82"/>
         <location filename="../src/source/page/uncompresspage.cpp" line="116"/>
         <source>Extract to:</source>
-        <translation>Extrahera till:</translation>
+        <translation>Packa upp till:</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="117"/>
         <source>Extract</source>
         <comment>button</comment>
-        <translation>Extrahera</translation>
+        <translation>Packa upp</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="202"/>
@@ -1511,12 +1511,12 @@
         <location filename="../src/source/tree/uncompressview.cpp" line="666"/>
         <source>Extract</source>
         <comment>提取</comment>
-        <translation>Extrahera</translation>
+        <translation>Packa upp</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="668"/>
         <source>Extract to current directory</source>
-        <translation>Extrahera till aktuell mapp</translation>
+        <translation>Packa upp i aktuell katalog</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="670"/>
