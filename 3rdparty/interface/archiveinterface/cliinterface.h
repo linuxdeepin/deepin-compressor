@@ -180,6 +180,11 @@ protected:
     QString getTargetPath();
 
     /**
+     * @brief resetExtractionState 清理上一次解压遗留的结束/错误状态
+     */
+    void resetExtractionState();
+
+    /**
      * @brief extractFiles 业务解压
      */
     PluginFinishType extractFiles(const QList<FileEntry> &files, const ExtractionOptions &options, bool bLnfs);

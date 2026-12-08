@@ -11,6 +11,7 @@
 #include <QDir>
 #include <QMimeDatabase>
 #include <QStandardPaths>
+#include <QProcess>
 #include <QDebug>
 
 Q_DECLARE_METATYPE(KPluginMetaData)
@@ -42,6 +43,17 @@ bool readOnlyArchiveInterface_isInsufficientDiskSpace_stub()
     return true;
 }
 /*******************************函数打桩************************************/
+
+class TestableCliRarPlugin : public CliRarPlugin
+{
+public:
+    using CliRarPlugin::CliRarPlugin;
+
+    void resetExtractionStateForTest()
+    {
+        resetExtractionState();
+    }
+};
 
 class UT_CliRarPluginFactory : public QObject, public ::testing::Test
 {
@@ -187,6 +199,33 @@ TEST_F(UT_CliRarPlugin, test_isMultiPasswordPrompt)
     EXPECT_TRUE(m_tester->isMultiPasswordPrompt("use current password  ?  [Y]es,  [N]o,  [A]ll"));
     EXPECT_FALSE(m_tester->isMultiPasswordPrompt("use another password? [Y]es, [N]o, [A]ll"));
     EXPECT_FALSE(m_tester->isMultiPasswordPrompt("Enter password (will not be echoed) for file: "));
+}
+
+TEST_F(UT_CliRarPlugin, test_retryAfterWrongPasswordResetsState)
+{
+    QString strFile = QFileInfo("test.rar").absoluteFilePath();
+    KPluginMetaData data;
+    QMimeDatabase db;
+    QMimeType mimeFromContent = db.mimeTypeForFile(strFile, QMimeDatabase::MatchContent);
+    const QVariantList args = {QVariant(strFile),
+                               QVariant().fromValue(data),
+                               QVariant::fromValue(mimeFromContent)
+                              };
+
+    TestableCliRarPlugin plugin(this, args);
+    plugin.m_finishType = PFT_Error;
+    plugin.m_eErrorType = ET_WrongPassword;
+
+    PluginFinishType emittedType = PFT_Cancel;
+    QObject::connect(&plugin, &ReadOnlyArchiveInterface::signalFinished,
+                     [&](PluginFinishType type) { emittedType = type; });
+
+    plugin.resetExtractionStateForTest();
+    QMetaObject::invokeMethod(&plugin, "extractProcessFinished", Qt::DirectConnection,
+                              Q_ARG(int, 0), Q_ARG(QProcess::ExitStatus, QProcess::NormalExit));
+
+    EXPECT_EQ(plugin.m_eErrorType, ET_NoError);
+    EXPECT_EQ(emittedType, PFT_Nomral);
 }
 
 TEST_F(UT_CliRarPlugin, test_isOpenFileFailed)
