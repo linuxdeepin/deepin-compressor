@@ -11,8 +11,6 @@
 #include <QCoreApplication>
 #include <QStandardPaths>
 #include <QMap>
-#include <QDBusInterface>
-#include <QDBusMessage>
 #include <QDebug>
 
 QString DFMStandardPaths::location(DFMStandardPaths::StandardLocation type)
@@ -112,44 +110,6 @@ QString DFMStandardPaths::location(DFMStandardPaths::StandardLocation type)
     default:
         return QStringLiteral("bug://dde-file-manager-lib/interface/dfmstandardpaths.cpp#") + QT_STRINGIFY(type);
     }
-}
-bool DFMStandardPaths::pathControl(const QString &sPath)
-{
-    qCDebug(appLog) << "Checking path control for:" << sPath;
-    QString docPath = DFMStandardPaths::location(DFMStandardPaths::DocumentsPath);
-    QString picPath = DFMStandardPaths::location(DFMStandardPaths::PicturesPath);
-    qCDebug(appLog) << "Documents path:" << docPath << "Pictures path:" << picPath;
-    
-    QDBusMessage reply;
-    QDBusInterface iface("com.deepin.FileArmor1", "/com/deepin/FileArmor1", "com.deepin.FileArmor1",QDBusConnection::systemBus());
-    
-    if (iface.isValid()) {
-        qCDebug(appLog) << "DBus interface is valid";
-        if(sPath.startsWith(docPath)) {
-            qCDebug(appLog) << "Checking document path control";
-            reply = iface.call("GetApps", docPath);
-        } else if(sPath.startsWith(picPath)) {
-            qCDebug(appLog) << "Checking picture path control";
-            reply = iface.call("GetApps", picPath);
-        }
-    } else {
-        qCWarning(appLog) << "DBus interface is invalid";
-    }
-    
-    if(reply.type() == QDBusMessage::ReplyMessage) {
-        qCDebug(appLog) << "Got valid DBus reply";
-        QList<QString> lValue = reply.arguments().takeFirst().toStringList();
-        QString strApp = QStandardPaths::findExecutable("deepin-compressor");
-        qCDebug(appLog) << "Found executable:" << strApp;
-        
-        if(lValue.contains(strApp)) {
-            qCInfo(appLog) << "Path control check passed";
-            return true;
-        }
-    }
-
-    qCDebug(appLog) << "Path control final result false!";
-    return false;
 }
 //QString DFMStandardPaths::fromStandardUrl(const DUrl &standardUrl)
 //{
