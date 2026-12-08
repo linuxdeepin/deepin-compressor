@@ -129,8 +129,16 @@ PluginFinishType CliInterface::extractFiles(const QList<FileEntry> &files, const
     return extractFiles(files, options, bLnfs);
 }
 
+void CliInterface::resetExtractionState()
+{
+    m_finishType = PFT_Nomral;
+    m_eErrorType = ET_NoError;
+}
+
 PluginFinishType CliInterface::extractFiles(const QList<FileEntry> &files, const ExtractionOptions &options, bool bLnfs)
 {
+    resetExtractionState();
+
     ArchiveData arcData = DataManager::get_instance().archiveData();
     setProperty("list", "");
     setPassword(QString());
