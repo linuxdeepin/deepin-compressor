@@ -12,6 +12,9 @@
 #include <QMimeDatabase>
 #include <QStandardPaths>
 #include <QProcess>
+#include <QTemporaryDir>
+#include "common.h"
+#include "datamanager.h"
 #include <QDebug>
 
 Q_DECLARE_METATYPE(KPluginMetaData)
@@ -42,6 +45,21 @@ bool readOnlyArchiveInterface_isInsufficientDiskSpace_stub()
 {
     return true;
 }
+
+bool cliInterface_runProcess_stub(const QString &, const QStringList &)
+{
+    return true;
+}
+
+bool common_isSupportSeek_stub(QString)
+{
+    return true;
+}
+
+bool common_isSubpathOfLnfs_stub(const QString &)
+{
+    return false;
+}
 /*******************************函数打桩************************************/
 
 class TestableCliRarPlugin : public CliRarPlugin
@@ -49,11 +67,25 @@ class TestableCliRarPlugin : public CliRarPlugin
 public:
     using CliRarPlugin::CliRarPlugin;
 
-    void resetExtractionStateForTest()
+    PluginFinishType list() override
     {
-        resetExtractionState();
+        listCalled = true;
+        return PFT_Nomral;
     }
+
+    bool listCalled = false;
 };
+
+QVariantList createRarPluginArgs()
+{
+    const QString strFile = QFileInfo("test.rar").absoluteFilePath();
+    KPluginMetaData data;
+    QMimeDatabase db;
+    const QMimeType mimeFromContent = db.mimeTypeForFile(strFile, QMimeDatabase::MatchContent);
+    return {QVariant(strFile),
+            QVariant().fromValue(data),
+            QVariant::fromValue(mimeFromContent)};
+}
 
 class UT_CliRarPluginFactory : public QObject, public ::testing::Test
 {
@@ -83,16 +115,7 @@ public:
 public:
     virtual void SetUp()
     {
-        QString strFile = QFileInfo("test.rar").absoluteFilePath();
-        KPluginMetaData data;
-        QMimeDatabase db;
-        QMimeType mimeFromContent = db.mimeTypeForFile(strFile, QMimeDatabase::MatchContent);
-        const QVariantList args = {QVariant(strFile),
-                                   QVariant().fromValue(data),
-                                   QVariant::fromValue(mimeFromContent)
-                                  };
-
-        m_tester = new CliRarPlugin(this, args);
+        m_tester = new CliRarPlugin(this, createRarPluginArgs());
     }
 
     virtual void TearDown()
@@ -203,29 +226,64 @@ TEST_F(UT_CliRarPlugin, test_isMultiPasswordPrompt)
 
 TEST_F(UT_CliRarPlugin, test_retryAfterWrongPasswordResetsState)
 {
-    QString strFile = QFileInfo("test.rar").absoluteFilePath();
-    KPluginMetaData data;
-    QMimeDatabase db;
-    QMimeType mimeFromContent = db.mimeTypeForFile(strFile, QMimeDatabase::MatchContent);
-    const QVariantList args = {QVariant(strFile),
-                               QVariant().fromValue(data),
-                               QVariant::fromValue(mimeFromContent)
-                              };
+    QTemporaryDir targetDir;
+    ASSERT_TRUE(targetDir.isValid());
 
-    TestableCliRarPlugin plugin(this, args);
+    FileEntry rootEntry;
+    rootEntry.strFullPath = "one.txt";
+    rootEntry.strFileName = "one.txt";
+    DataManager::get_instance().archiveData().listRootEntry = {rootEntry};
+
+    m_tester->m_finishType = PFT_Error;
+    m_tester->m_eErrorType = ET_WrongPassword;
+
+    PluginFinishType emittedType = PFT_Cancel;
+    QObject::connect(m_tester, &ReadOnlyArchiveInterface::signalFinished,
+                     [&](PluginFinishType type) { emittedType = type; });
+
+    Stub stub;
+    stub.set(ADDR(Common, isSupportSeek), common_isSupportSeek_stub);
+    stub.set(ADDR(Common, isSubpathOfLnfs), common_isSubpathOfLnfs_stub);
+    stub.set(ADDR(CliInterface, runProcess), cliInterface_runProcess_stub);
+
+    ExtractionOptions options;
+    options.strTargetPath = targetDir.path();
+    options.bAllExtract = true;
+
+    EXPECT_EQ(m_tester->extractFiles({}, options), PFT_Nomral);
+    EXPECT_EQ(m_tester->m_finishType, PFT_Nomral);
+    EXPECT_EQ(m_tester->m_eErrorType, ET_NoError);
+
+    QMetaObject::invokeMethod(m_tester, "extractProcessFinished", Qt::DirectConnection,
+                              Q_ARG(int, 0), Q_ARG(QProcess::ExitStatus, QProcess::NormalExit));
+
+    EXPECT_EQ(emittedType, PFT_Nomral);
+    DataManager::get_instance().resetArchiveData();
+}
+
+TEST_F(UT_CliRarPlugin, test_retryResetsStateBeforePreliminaryList)
+{
+    QTemporaryDir targetDir;
+    ASSERT_TRUE(targetDir.isValid());
+    DataManager::get_instance().resetArchiveData();
+
+    TestableCliRarPlugin plugin(this, createRarPluginArgs());
     plugin.m_finishType = PFT_Error;
     plugin.m_eErrorType = ET_WrongPassword;
 
-    PluginFinishType emittedType = PFT_Cancel;
-    QObject::connect(&plugin, &ReadOnlyArchiveInterface::signalFinished,
-                     [&](PluginFinishType type) { emittedType = type; });
+    Stub stub;
+    stub.set(ADDR(Common, isSupportSeek), common_isSupportSeek_stub);
+    stub.set(ADDR(Common, isSubpathOfLnfs), common_isSubpathOfLnfs_stub);
 
-    plugin.resetExtractionStateForTest();
-    QMetaObject::invokeMethod(&plugin, "extractProcessFinished", Qt::DirectConnection,
-                              Q_ARG(int, 0), Q_ARG(QProcess::ExitStatus, QProcess::NormalExit));
+    ExtractionOptions options;
+    options.strTargetPath = targetDir.path();
+    options.bAllExtract = true;
 
+    EXPECT_EQ(plugin.extractFiles({}, options), PFT_Nomral);
+    EXPECT_TRUE(plugin.listCalled);
+    EXPECT_EQ(plugin.m_finishType, PFT_Nomral);
     EXPECT_EQ(plugin.m_eErrorType, ET_NoError);
-    EXPECT_EQ(emittedType, PFT_Nomral);
+    DataManager::get_instance().resetArchiveData();
 }
 
 TEST_F(UT_CliRarPlugin, test_isOpenFileFailed)

@@ -101,6 +101,8 @@ PluginFinishType CliInterface::testArchive()
 
 PluginFinishType CliInterface::extractFiles(const QList<FileEntry> &files, const ExtractionOptions &options)
 {
+    resetExtractionState();
+
     // 是否支持seek
     if(!m_common->isSupportSeek(m_strArchiveName)) {
         QTimer::singleShot(1000, this, [=]() {
