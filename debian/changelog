@@ -1,3 +1,11 @@
+deepin-compressor (6.5.42) unstable; urgency=medium
+
+  * chore: Update version to 6.5.42
+  * fix: reset extraction state for password retry
+  * fix: reset state before preliminary list
+
+ -- dengzhongyuan <dengzhongyuan@uniontech.com>  Tue, 08 Dec 2026 16:11:13 +0800
+
 deepin-compressor (6.5.41) unstable; urgency=medium
 
   * fix: add AT-SPI accessible names for interactive controls
