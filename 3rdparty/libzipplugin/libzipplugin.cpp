@@ -42,7 +42,7 @@
 #include <utime.h>
 
 //#include <zlib.h>
-#define READBYTES 10240         // 每次读取文件大小
+#define READBYTES 262144        // 每次读取文件大小（256KB，减少读写与进度信号次数）
 
 LibzipPluginFactory::LibzipPluginFactory()
 {
@@ -1074,6 +1074,8 @@ ErrorType LibzipPlugin::extractEntry(zip_t *archive, zip_int64_t index, const Ex
         if (!options.bExistList) {
             dScale = double(statBuffer.comp_size) / statBuffer.size;
         }
+        // 进度节流：Store 解压时每 10KB 一次跨线程信号会占掉一半以上时间
+        double lastReportedProgress = -1.0;
         while (sum != zip_int64_t(statBuffer.size)) {
             if (QThread::currentThread()->isInterruptionRequested()) {
                 break;
@@ -1110,7 +1112,16 @@ ErrorType LibzipPlugin::extractEntry(zip_t *archive, zip_int64_t index, const Ex
 
             // 计算进度并显示（右键快捷解压使用压缩包大小，计算比例）
             qExtractSize += readBytes * dScale;
-            emit signalprogress((double(qExtractSize)) * m_dScaleSize);
+            const double dPercent = double(qExtractSize) * m_dScaleSize;
+            // 只在进度变化超过 0.5% 时上报，避免每块一次队列信号
+            if (lastReportedProgress < 0.0 || dPercent - lastReportedProgress >= 0.5) {
+                lastReportedProgress = dPercent;
+                emit signalprogress(dPercent);
+            }
+        }
+        // 补一次最终进度，保证进度条走到结尾
+        if (lastReportedProgress >= 0.0) {
+            emit signalprogress(double(qExtractSize) * m_dScaleSize);
         }
 
         file.close();
