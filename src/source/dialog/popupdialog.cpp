@@ -277,7 +277,7 @@ void OverwriteQueryDialog::autoFeed(DLabel *label1, DLabel *label2)
     label2->setMinimumHeight(height_lable);
 
     // 字符串太长的情况下用中间使用...
-    QFont font;
+    QFont font = label1->font();
     QFontMetrics elideFont(font);
     label1->setText(elideFont.elidedText(m_strFilesname, Qt::ElideMiddle, 340));
     qCDebug(appLog) << "Elided filename:" << label1->text();

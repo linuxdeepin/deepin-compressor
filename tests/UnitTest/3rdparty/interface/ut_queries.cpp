@@ -10,8 +10,10 @@
 #include <gtest/gtest.h>
 
 #include <DLabel>
+#include <DFontSizeManager>
 
 #include <QUrl>
+#include <QFontMetrics>
 
 int g_Dialog_exec_result1 = 0;
 /*******************************函数打桩************************************/
@@ -163,6 +165,30 @@ TEST_F(UT_OverwriteQuery, test_autoFeed)
     EXPECT_EQ(m_tester->m_iLabelOld1Height, 0);
     EXPECT_EQ(m_tester->m_iCheckboxOld1Height, 0);
     EXPECT_EQ(m_tester->m_iDialogOldHeight, 100);
+}
+
+TEST_F(UT_OverwriteQuery, test_autoFeedUsesLabelFont)
+{
+    DLabel *label1 = new DLabel();
+    DLabel *label2 = new DLabel();
+    CustomDDialog *dialog = new CustomDDialog();
+    DFontSizeManager::instance()->bind(label1, DFontSizeManager::T6, QFont::Medium);
+    label1->setFixedWidth(340);
+
+    m_tester->m_strDesText = QStringLiteral("Another file with the same name already exists, replace it?");
+    m_tester->m_strFileName = QString::fromUtf8(
+        "!@%23$%25%5E&()_...—+%7B%7D: “《》”？abcdefghijklmnopqrstuvwxyz.mp4");
+
+    m_tester->autoFeed(label1, label2, dialog);
+
+    const QFontMetrics labelMetrics(label1->font());
+    EXPECT_LE(labelMetrics.horizontalAdvance(label1->text()), 340);
+    EXPECT_TRUE(label1->text().contains(QChar(0x2026)));
+    EXPECT_TRUE(label1->text().endsWith(QStringLiteral(".mp4")));
+
+    delete label1;
+    delete label2;
+    delete dialog;
 }
 
 TEST_F(UT_OverwriteQuery, test_setWidgetColor)
