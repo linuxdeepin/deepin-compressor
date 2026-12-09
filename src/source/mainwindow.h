@@ -590,10 +590,6 @@ private:
     StartupType m_eStartupType = StartupType::ST_Normal;      // 操作方式
     bool m_bDelayQueryDialog = false;
     CalculateSizeThread *m_mywork = nullptr; // 计算文件(夹)大小线程
-    // 适配arm平台
-#ifdef __aarch64__
-    qint64 maxFileSize_ = 0;
-#endif
 
     QString m_strCurrentName;
     QString m_strCompressAliasRoot;
