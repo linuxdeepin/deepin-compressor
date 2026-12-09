@@ -1,5 +1,5 @@
 // Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -427,11 +427,6 @@ qint64 MainWindow::calSelectedTotalFileSize(const QStringList &files)
         if (fi.isFile()) {  // 如果为文件，直接获取大小
             qint64 curFileSize = fi.size();
 
-#ifdef __aarch64__
-            if (maxFileSize_ < curFileSize) {
-                maxFileSize_ = curFileSize;
-            }
-#endif
             m_stCompressParameter.qSize += curFileSize;
         } else if (fi.isDir()) {    // 如果是文件夹，递归获取所有子文件大小总和
             QtConcurrent::run(this, &MainWindow::calFileSizeByThread, file);
@@ -464,11 +459,6 @@ void MainWindow::calFileSizeByThread(const QString &path)
             mutex.lock();
             // 如果是文件则直接计算大小
             qint64 curFileSize = fileInfo.size();
-#ifdef __aarch64__
-            if (maxFileSize_ < curFileSize) {
-                maxFileSize_ = curFileSize;
-            }
-#endif
             m_stCompressParameter.qSize += curFileSize;
             mutex.unlock();
         }
@@ -1084,13 +1074,8 @@ void MainWindow::slotCompress(const QVariant &val)
     options.bTar_7z = m_stCompressParameter.bTar_7z;
     options.iCPUTheadNum = m_stCompressParameter.iCPUTheadNum;
 
-    bool bUseLibarchive = false;
-#ifdef __aarch64__ // 华为arm平台 zip压缩 性能提升. 在多线程场景下使用7z,单线程场景下使用libarchive
-    double maxFileSizeProportion = static_cast<double>(maxFileSize_) / static_cast<double>(m_stCompressParameter.qSize);
-    bUseLibarchive = maxFileSizeProportion > 0.6;
-#else
-    bUseLibarchive = false;
-#endif
+    // ARM64 上 ZIP 压缩由 dzip 插件接管（优先级 200，APT_Auto 首选），不再按大文件占比切 libarchive；
+    // 其他架构不安装 dzip，保持原有 7z/libzip 链路。
 
     // 判断zip格式是否使用了中文加密
     bool zipPasswordIsChinese = false;
@@ -1100,13 +1085,22 @@ void MainWindow::slotCompress(const QVariant &val)
         }
     }
 
+    // 加密 ZIP 仍走 libzip：
+    // 1) 中文密码需要与 libzip 的口令编码保持一致；
+    // 2) dzip 写出的是 WinZip AES（AE-2，规范要求 CRC=0），系统 libzip 1.5.1 读取时仍会校验 CRC，
+    //    会报 “CRC error”，导致应用无法打开自己生成的加密包（7-Zip 可读）。
+    // 注意：libzip 不支持分卷，分卷 ZIP 仍需落到下方的 cli7z 分支。
+    const bool zipForceLibzip = ("application/zip" == m_stCompressParameter.strMimeType)
+                                && (zipPasswordIsChinese
+                                    || (options.bEncryption && !options.bSplit));
+
     UiTools::AssignPluginType eType = UiTools::APT_Auto;        // 默认自动选择插件
-    if (true == zipPasswordIsChinese) {
-        // 对zip的中文加密使用libzip插件
+    if (true == zipForceLibzip) {
+        // 加密的 ZIP 使用 libzip 插件
         eType = UiTools::APT_Libzip;
-    } else if ((false == options.bSplit) && true == bUseLibarchive && "application/zip" == m_stCompressParameter.strMimeType) {
-        // 考虑到华为arm平台 zip压缩 性能提升，只针对zip类型的压缩才会考虑到是否特殊处理arm平台，分卷情况不做此处理
-        eType = UiTools::APT_Libarchive;
+    } else if (options.bSplit && "application/zip" == m_stCompressParameter.strMimeType) {
+        // 分卷 ZIP 不支持 dzip，使用 cli7z
+        eType = UiTools::APT_Cli7z;
     } else if ("application/x-compressed-tar" == m_stCompressParameter.strMimeType && m_stCompressParameter.strArchiveName.endsWith("tar.gz")) {
         if (1 == m_stCompressParameter.iCPUTheadNum) {
             // 针对单线程的tar.gz，使用gzip默认方式进行压缩
@@ -2003,10 +1997,6 @@ void MainWindow::addFiles2Archive(const QStringList &listFiles, const QString &s
 
 void MainWindow::resetMainwindow()
 {
-#ifdef __aarch64__
-    maxFileSize_ = 0;
-#endif
-
     cleanupCompressAliasEntries();
 
     m_ePageID = PI_Home;
