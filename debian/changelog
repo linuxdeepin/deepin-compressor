@@ -1,3 +1,13 @@
+deepin-compressor (6.5.43) unstable; urgency=medium
+
+  * chore: Update version to 6.5.43
+  * [skip CI] Translate deepin-compressor.ts in sv
+  * [skip CI] Translate deepin-compressor.ts in sq
+  * fix: correct overwrite dialog filename elision
+  * fix: 移除 FileArmor 权限预检查
+
+ -- zhanghongyuan <zhanghongyuan@uniontech.com>  Thu, 10 Dec 2026 13:09:56 +0800
+
 deepin-compressor (6.5.42) unstable; urgency=medium
 
   * chore: Update version to 6.5.42
