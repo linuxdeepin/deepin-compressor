@@ -576,7 +576,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1961"/>
         <source>Extraction failed: the file name is too long</source>
-        <translation>Extraheringen misslyckades: filnamnet är för långt</translation>
+        <translation>Uppackningen misslyckades: filnamnet är för långt</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1973"/>
