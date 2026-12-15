@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1" language="en_GB">
+<TS version="2.1" language="el">
 <context>
     <name>AppendDialog</name>
     <message>
@@ -32,7 +32,7 @@
         <location filename="../src/source/common/calculatesizethread.cpp" line="64"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="132"/>
         <source>You do not have permission to compress %1</source>
-        <translation type="unfinished">You do not have permission to compress %1</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -40,7 +40,7 @@
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>Wrong password</source>
-        <translation type="unfinished">Wrong password</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
@@ -61,18 +61,18 @@
     <message>
         <location filename="../src/source/page/compresspage.cpp" line="65"/>
         <source>Next</source>
-        <translation>Next</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/compresspage.cpp" line="106"/>
         <source>Please add files</source>
-        <translation>Please add files</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/compresspage.cpp" line="106"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -86,7 +86,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="217"/>
         <source>Advanced Options</source>
-        <translation type="unfinished">Advanced Options</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="221"/>
@@ -96,7 +96,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="224"/>
         <source>Encrypt the archive</source>
-        <translation type="unfinished">Encrypt the archive</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="226"/>
@@ -106,12 +106,12 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="228"/>
         <source>Encrypt the file list too</source>
-        <translation type="unfinished">Encrypt the file list too</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="230"/>
         <source>Split to volumes</source>
-        <translation type="unfinished">Split to volumes</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="232"/>
@@ -122,7 +122,7 @@
         <location filename="../src/source/page/compresssettingpage.cpp" line="234"/>
         <source>Compress</source>
         <comment>button</comment>
-        <translation type="unfinished">Compress</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
@@ -177,12 +177,12 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="270"/>
         <source>Support zip, 7z type only</source>
-        <translation type="unfinished">Supports .zip and .7z file types only</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="273"/>
         <source>Support 7z type only</source>
-        <translation type="unfinished">Supports .7z file type only</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="285"/>
@@ -190,97 +190,97 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="305"/>
-        <source>Name</source>
-        <translation type="unfinished">Name</translation>
-    </message>
-    <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="306"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="307"/>
         <source>Save to</source>
-        <translation type="unfinished">Save to</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="585"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="604"/>
         <source>Invalid file name</source>
-        <translation type="unfinished">Invalid file name</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="591"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="610"/>
         <source>Please enter the path</source>
-        <translation type="unfinished">Please enter the path</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="596"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="615"/>
         <source>The path does not exist, please retry</source>
-        <translation type="unfinished">The path does not exist, please try again</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="601"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="620"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation type="unfinished">You do not have permission to save files here, please change and retry</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="609"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="628"/>
         <source>Too many volumes, please change and retry</source>
-        <translation type="unfinished">Too many volumes, please change and retry</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="618"/>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="646"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="637"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="665"/>
         <source>%1 does not exist on the disk, please check and try again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="624"/>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="653"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="643"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="672"/>
         <source>You do not have permission to compress %1</source>
-        <translation type="unfinished">You do not have permission to compress %1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="644"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="663"/>
         <source>The original file of %1 does not exist, please check and try again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="679"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="698"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="919"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Cancel</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="919"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">Replace</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="827"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="846"/>
         <source>Total size: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="847"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="866"/>
         <source>The name is the same as that of the compressed archive, please use another one</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="855"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="874"/>
         <source>The password for ZIP volumes cannot be in Chinese</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="919"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
         <source>Another file with the same name already exists, replace it?</source>
-        <translation type="unfinished">Another file with the same name already exists, do you want to replace it?</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/page/compresssettingpage.cpp" line="959"/>
+        <location filename="../src/source/page/compresssettingpage.cpp" line="978"/>
         <source>Only Chinese and English characters and some symbols are supported</source>
         <translation type="unfinished"></translation>
     </message>
@@ -290,7 +290,7 @@
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="280"/>
         <source>Open</source>
-        <translation type="unfinished">Open</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="293"/>
@@ -300,12 +300,12 @@
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="298"/>
         <source>Delete</source>
-        <translation type="unfinished">Delete</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="301"/>
         <source>Open with</source>
-        <translation type="unfinished">Open with</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="305"/>
@@ -323,13 +323,13 @@
         <location filename="../src/source/tree/compressview.cpp" line="464"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Cancel</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="348"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">Confirm</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="465"/>
@@ -353,32 +353,32 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="296"/>
         <source>Changes to archives in this file type are not supported. Please convert the archive format to save the changes.</source>
-        <translation type="unfinished">Changes to archives in this file type are not supported. Please convert the archive format to save the changes.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="304"/>
         <source>Convert the format to:</source>
-        <translation type="unfinished">Convert the format to:</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="328"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Cancel</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="329"/>
         <source>Convert</source>
         <comment>button</comment>
-        <translation type="unfinished">Convert</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>DataModel</name>
     <message>
-        <location filename="../src/source/tree/datamodel.cpp" line="59"/>
+        <location filename="../src/source/tree/datamodel.cpp" line="68"/>
         <source>item(s)</source>
-        <translation type="unfinished">item(s)</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -387,23 +387,23 @@
         <location filename="../src/source/page/failurepage.cpp" line="71"/>
         <source>Extraction failed</source>
         <comment>解压失败</comment>
-        <translation type="unfinished">Extraction failed</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/failurepage.cpp" line="84"/>
         <source>Damaged file, unable to extract</source>
-        <translation type="unfinished">Damaged file, unable to extract</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/failurepage.cpp" line="89"/>
         <source>Retry</source>
         <comment>button</comment>
-        <translation type="unfinished">Retry</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/failurepage.cpp" line="92"/>
         <source>Back</source>
-        <translation type="unfinished">Back</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -411,12 +411,12 @@
     <message>
         <location filename="../src/source/page/homepage.cpp" line="40"/>
         <source>Drag file or folder here</source>
-        <translation>Drag file or folder here</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/homepage.cpp" line="42"/>
         <source>Select File</source>
-        <translation>Select File</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -435,7 +435,7 @@
         <location filename="../3rdparty/interface/queries.cpp" line="514"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Cancel</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -452,12 +452,12 @@
         <location filename="../src/main.cpp" line="137"/>
         <location filename="../src/main.cpp" line="138"/>
         <source>Archive Manager</source>
-        <translation>Archive Manager</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="139"/>
         <source>Archive Manager is a fast and lightweight application for creating and extracting archives.</source>
-        <translation>Archive Manager is a fast and lightweight application for creating and extracting archives.</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -465,457 +465,459 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="209"/>
         <source>Open file</source>
-        <translation>Open file</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="210"/>
         <source>Settings</source>
-        <translation>Settings</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="308"/>
         <location filename="../src/source/mainwindow.cpp" line="318"/>
         <source>Create New Archive</source>
-        <translation>Create New Archive</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="376"/>
+        <location filename="../src/source/mainwindow.cpp" line="379"/>
         <source>Converting</source>
-        <translation>Converting</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="2223"/>
+        <location filename="../src/source/mainwindow.cpp" line="386"/>
+        <source>Updating comments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="553"/>
+        <location filename="../src/source/mainwindow.cpp" line="2275"/>
+        <location filename="../src/source/mainwindow.cpp" line="2309"/>
+        <location filename="../src/source/mainwindow.cpp" line="2338"/>
+        <source>Plugin error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="1375"/>
+        <source>Adding successful</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="1407"/>
+        <location filename="../src/source/mainwindow.cpp" line="2362"/>
+        <source>No data in it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="1613"/>
+        <source>Adding canceled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="1721"/>
+        <source>Adding failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="1778"/>
+        <source>Extraction failed: the file name is too long</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="1814"/>
+        <location filename="../src/source/mainwindow.cpp" line="2358"/>
+        <source>Failed to create &quot;%1&quot;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="1940"/>
+        <source>Open failed: the file name is too long</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2248"/>
         <source>Compression successful</source>
-        <translation>Compression successful</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="1469"/>
+        <location filename="../src/source/mainwindow.cpp" line="2254"/>
+        <source>The file name is too long, so the first 60 characters have been intercepted as the file name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2283"/>
+        <location filename="../src/source/mainwindow.cpp" line="2366"/>
+        <source>Insufficient disk space</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2321"/>
+        <location filename="../src/source/mainwindow.cpp" line="2346"/>
+        <source>Some volumes are missing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2350"/>
+        <source>Wrong password, please retry</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2295"/>
+        <location filename="../src/source/mainwindow.cpp" line="2354"/>
+        <location filename="../src/source/mainwindow.cpp" line="2382"/>
+        <source>The file name is too long. Keep the name within 60 characters please.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2379"/>
+        <source>Conversion failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2577"/>
+        <source>Select file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="3491"/>
+        <source>Enter up to %1 characters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="3366"/>
+        <source>File info</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="1484"/>
         <source>Do you want to delete the archive?</source>
-        <translation>Do you want to delete the archive?</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="578"/>
+        <location filename="../src/source/mainwindow.cpp" line="583"/>
         <source>%1 was changed on the disk, please import it again.</source>
-        <translation>%1 was changed on the disk, please import it again.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="104"/>
         <source>Archive Manager</source>
-        <translation>Archive Manager</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="165"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation type="unfinished">You do not have permission to save files here, please change and retry</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="165"/>
-        <location filename="../src/source/mainwindow.cpp" line="483"/>
-        <location filename="../src/source/mainwindow.cpp" line="548"/>
-        <location filename="../src/source/mainwindow.cpp" line="581"/>
-        <location filename="../src/source/mainwindow.cpp" line="642"/>
-        <location filename="../src/source/mainwindow.cpp" line="648"/>
-        <location filename="../src/source/mainwindow.cpp" line="657"/>
-        <location filename="../src/source/mainwindow.cpp" line="697"/>
-        <location filename="../src/source/mainwindow.cpp" line="1392"/>
-        <location filename="../src/source/mainwindow.cpp" line="2512"/>
-        <location filename="../src/source/mainwindow.cpp" line="2532"/>
-        <location filename="../src/source/mainwindow.cpp" line="2840"/>
-        <location filename="../src/source/mainwindow.cpp" line="3005"/>
-        <source>OK</source>
-        <comment>button</comment>
-        <translation type="unfinished">OK</translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="341"/>
+        <location filename="../src/source/mainwindow.cpp" line="344"/>
         <source>Adding files to %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="348"/>
+        <location filename="../src/source/mainwindow.cpp" line="351"/>
         <source>Compressing</source>
-        <translation>Compressing</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="355"/>
+        <location filename="../src/source/mainwindow.cpp" line="358"/>
         <source>Extracting</source>
-        <translation>Extracting</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="362"/>
+        <location filename="../src/source/mainwindow.cpp" line="365"/>
         <source>Deleting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="483"/>
-        <location filename="../src/source/mainwindow.cpp" line="648"/>
-        <source>You do not have permission to load %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="538"/>
-        <location filename="../src/source/mainwindow.cpp" line="3146"/>
+        <location filename="../src/source/mainwindow.cpp" line="543"/>
+        <location filename="../src/source/mainwindow.cpp" line="2625"/>
+        <location filename="../src/source/mainwindow.cpp" line="3182"/>
         <source>Loading, please wait...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="614"/>
+        <location filename="../src/source/mainwindow.cpp" line="619"/>
         <source>Are you sure you want to stop the ongoing task?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="614"/>
-        <location filename="../src/source/mainwindow.cpp" line="1469"/>
-        <location filename="../src/source/mainwindow.cpp" line="2682"/>
-        <location filename="../src/source/mainwindow.cpp" line="3176"/>
-        <source>Cancel</source>
-        <comment>button</comment>
-        <translation type="unfinished">Cancel</translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="614"/>
-        <location filename="../src/source/mainwindow.cpp" line="1469"/>
-        <source>Confirm</source>
-        <comment>button</comment>
-        <translation type="unfinished">Confirm</translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="1366"/>
-        <location filename="../src/source/mainwindow.cpp" line="1493"/>
-        <location filename="../src/source/mainwindow.cpp" line="1509"/>
+        <location filename="../src/source/mainwindow.cpp" line="1381"/>
+        <location filename="../src/source/mainwindow.cpp" line="1508"/>
+        <location filename="../src/source/mainwindow.cpp" line="1524"/>
         <source>Updating, please wait...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="1408"/>
-        <source>Extraction successful</source>
-        <comment>提取成功</comment>
-        <translation type="unfinished">Extraction successful</translation>
+        <location filename="../src/source/mainwindow.cpp" line="1809"/>
+        <source>File name too long</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="1619"/>
+        <location filename="../src/source/mainwindow.cpp" line="2279"/>
+        <source>Failed to create file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2272"/>
+        <source>Compression failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2718"/>
+        <source>Replace</source>
+        <comment>button</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2782"/>
+        <source>Find directory</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2306"/>
+        <source>Open failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="1717"/>
+        <location filename="../src/source/mainwindow.cpp" line="1787"/>
+        <location filename="../src/source/mainwindow.cpp" line="1804"/>
+        <location filename="../src/source/mainwindow.cpp" line="1883"/>
+        <location filename="../src/source/mainwindow.cpp" line="1938"/>
+        <location filename="../src/source/mainwindow.cpp" line="2317"/>
+        <source>Wrong password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="662"/>
+        <location filename="../src/source/mainwindow.cpp" line="695"/>
+        <source>The file format is not supported by Archive Manager</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="165"/>
+        <location filename="../src/source/mainwindow.cpp" line="488"/>
+        <location filename="../src/source/mainwindow.cpp" line="553"/>
+        <location filename="../src/source/mainwindow.cpp" line="586"/>
+        <location filename="../src/source/mainwindow.cpp" line="647"/>
+        <location filename="../src/source/mainwindow.cpp" line="653"/>
+        <location filename="../src/source/mainwindow.cpp" line="662"/>
+        <location filename="../src/source/mainwindow.cpp" line="702"/>
+        <location filename="../src/source/mainwindow.cpp" line="1407"/>
+        <location filename="../src/source/mainwindow.cpp" line="2537"/>
+        <location filename="../src/source/mainwindow.cpp" line="2557"/>
+        <location filename="../src/source/mainwindow.cpp" line="2876"/>
+        <location filename="../src/source/mainwindow.cpp" line="3041"/>
+        <source>OK</source>
+        <comment>button</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="372"/>
+        <source>Renaming</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="488"/>
+        <location filename="../src/source/mainwindow.cpp" line="653"/>
+        <source>You do not have permission to load %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="619"/>
+        <location filename="../src/source/mainwindow.cpp" line="1484"/>
+        <location filename="../src/source/mainwindow.cpp" line="2718"/>
+        <location filename="../src/source/mainwindow.cpp" line="3212"/>
+        <source>Cancel</source>
+        <comment>button</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="619"/>
+        <location filename="../src/source/mainwindow.cpp" line="1484"/>
+        <source>Confirm</source>
+        <comment>button</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="647"/>
+        <source>No such file or directory</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="1423"/>
+        <source>Extraction successful</source>
+        <comment>提取成功</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="1634"/>
         <source>Extraction canceled</source>
         <comment>取消提取</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="1775"/>
-        <location filename="../src/source/mainwindow.cpp" line="1854"/>
-        <location filename="../src/source/mainwindow.cpp" line="2288"/>
-        <location filename="../src/source/mainwindow.cpp" line="2317"/>
+        <location filename="../src/source/mainwindow.cpp" line="1799"/>
+        <location filename="../src/source/mainwindow.cpp" line="1878"/>
+        <location filename="../src/source/mainwindow.cpp" line="2313"/>
+        <location filename="../src/source/mainwindow.cpp" line="2342"/>
         <source>The archive is damaged</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="1785"/>
-        <source>File name too long</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="1916"/>
-        <source>Open failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2227"/>
-        <source>Extraction successful</source>
-        <comment>解压成功</comment>
-        <translation type="unfinished">Extraction successful</translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2229"/>
-        <source>The file name is too long, so the first 60 characters have been intercepted as the file name.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2254"/>
-        <source>Failed to create file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2247"/>
-        <source>Compression failed</source>
-        <translation>Compression failed</translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2682"/>
-        <source>Replace</source>
-        <comment>button</comment>
-        <translation type="unfinished">Replace</translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2840"/>
-        <source>You cannot add files to archives in this file type</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2746"/>
-        <source>Find directory</source>
-        <translation>Find directory</translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2281"/>
-        <source>Open failed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="1702"/>
-        <location filename="../src/source/mainwindow.cpp" line="1780"/>
-        <location filename="../src/source/mainwindow.cpp" line="1859"/>
-        <location filename="../src/source/mainwindow.cpp" line="1914"/>
-        <location filename="../src/source/mainwindow.cpp" line="2292"/>
-        <source>Wrong password</source>
-        <translation>Wrong password</translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2233"/>
-        <source>Conversion successful</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2270"/>
-        <location filename="../src/source/mainwindow.cpp" line="2329"/>
-        <location filename="../src/source/mainwindow.cpp" line="2357"/>
-        <source>The file name is too long. Keep the name within 60 characters please.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2354"/>
-        <source>Conversion failed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2544"/>
-        <source>Close</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2548"/>
-        <source>Help</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2556"/>
-        <source>Delete</source>
-        <translation type="unfinished">Delete</translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2564"/>
-        <source>Display shortcuts</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2576"/>
-        <source>Shortcuts</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="3330"/>
-        <source>File info</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="383"/>
-        <source>Updating comments</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="369"/>
-        <source>Renaming</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="548"/>
-        <location filename="../src/source/mainwindow.cpp" line="2250"/>
-        <location filename="../src/source/mainwindow.cpp" line="2284"/>
-        <location filename="../src/source/mainwindow.cpp" line="2313"/>
-        <source>Plugin error</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="642"/>
-        <source>No such file or directory</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="657"/>
-        <location filename="../src/source/mainwindow.cpp" line="690"/>
-        <source>The file format is not supported by Archive Manager</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="1360"/>
-        <source>Adding successful</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="1392"/>
-        <location filename="../src/source/mainwindow.cpp" line="2337"/>
-        <source>No data in it</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="1598"/>
-        <source>Adding canceled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="1706"/>
-        <source>Adding failed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="1763"/>
-        <source>Extraction failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="1790"/>
-        <location filename="../src/source/mainwindow.cpp" line="2333"/>
-        <source>Failed to create &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2149"/>
-        <location filename="../src/source/mainwindow.cpp" line="2154"/>
+        <location filename="../src/source/mainwindow.cpp" line="2174"/>
+        <location filename="../src/source/mainwindow.cpp" line="2179"/>
         <source>Failed to create temporary directory, please check and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="2165"/>
-        <location filename="../src/source/mainwindow.cpp" line="2175"/>
+        <location filename="../src/source/mainwindow.cpp" line="2190"/>
+        <location filename="../src/source/mainwindow.cpp" line="2200"/>
         <source>Failed to prepare renamed item &quot;%1&quot; for compression, please check permissions and available space.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="2258"/>
-        <location filename="../src/source/mainwindow.cpp" line="2341"/>
-        <source>Insufficient disk space</source>
+        <location filename="../src/source/mainwindow.cpp" line="2252"/>
+        <source>Extraction successful</source>
+        <comment>解压成功</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="2262"/>
+        <location filename="../src/source/mainwindow.cpp" line="2258"/>
+        <source>Conversion successful</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2287"/>
         <source>The compressed volumes already exist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="2266"/>
+        <location filename="../src/source/mainwindow.cpp" line="2291"/>
         <source>No compression support in current directory. Download the files to a local device.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="2296"/>
-        <location filename="../src/source/mainwindow.cpp" line="2321"/>
-        <source>Some volumes are missing</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2300"/>
+        <location filename="../src/source/mainwindow.cpp" line="2325"/>
         <source>Can&apos;t open compressed packages in current directory. Download the compressed package to a local device.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="2310"/>
+        <location filename="../src/source/mainwindow.cpp" line="2335"/>
         <source>Extraction failed</source>
         <comment>解压失败</comment>
-        <translation type="unfinished">Extraction failed</translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="2325"/>
-        <source>Wrong password, please retry</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="2345"/>
+        <location filename="../src/source/mainwindow.cpp" line="2370"/>
         <source>No extraction support in current directory. Download the compressed package to a local device.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="2552"/>
-        <source>Select file</source>
+        <location filename="../src/source/mainwindow.cpp" line="2569"/>
+        <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="2674"/>
+        <location filename="../src/source/mainwindow.cpp" line="2573"/>
+        <source>Help</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2581"/>
+        <source>Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2589"/>
+        <source>Display shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2601"/>
+        <source>Shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="2710"/>
         <source>The name is the same as that of the compressed archive, please use another one</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="2682"/>
+        <location filename="../src/source/mainwindow.cpp" line="2718"/>
         <source>Another file with the same name already exists, replace it?</source>
-        <translation type="unfinished">Another file with the same name already exists, do you want to replace it?</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="2825"/>
+        <location filename="../src/source/mainwindow.cpp" line="2861"/>
         <source>You cannot add the archive to itself</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3176"/>
-        <source>Update</source>
-        <comment>button</comment>
-        <translation type="unfinished">Update</translation>
+        <location filename="../src/source/mainwindow.cpp" line="2876"/>
+        <source>You cannot add files to archives in this file type</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3354"/>
+        <location filename="../src/source/mainwindow.cpp" line="3212"/>
+        <source>Update</source>
+        <comment>button</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="3390"/>
         <source>Basic info</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3370"/>
+        <location filename="../src/source/mainwindow.cpp" line="3406"/>
         <source>Size</source>
-        <translation type="unfinished">Size</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3371"/>
+        <location filename="../src/source/mainwindow.cpp" line="3407"/>
         <source>Type</source>
-        <translation type="unfinished">Type</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3372"/>
+        <location filename="../src/source/mainwindow.cpp" line="3408"/>
         <source>Location</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3373"/>
+        <location filename="../src/source/mainwindow.cpp" line="3409"/>
         <source>Time created</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3374"/>
+        <location filename="../src/source/mainwindow.cpp" line="3410"/>
         <source>Time accessed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3375"/>
+        <location filename="../src/source/mainwindow.cpp" line="3411"/>
         <source>Time modified</source>
-        <translation type="unfinished">Time modified</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3385"/>
+        <location filename="../src/source/mainwindow.cpp" line="3421"/>
         <source>Archive</source>
-        <translation type="unfinished">Archive</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3416"/>
+        <location filename="../src/source/mainwindow.cpp" line="3452"/>
         <source>Comment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3454"/>
-        <source>Enter up to %1 characters</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="687"/>
+        <location filename="../src/source/mainwindow.cpp" line="692"/>
         <source>Please check the file association type in the settings of Archive Manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="2512"/>
-        <location filename="../src/source/mainwindow.cpp" line="2532"/>
+        <location filename="../src/source/mainwindow.cpp" line="2537"/>
+        <location filename="../src/source/mainwindow.cpp" line="2557"/>
         <source>The archive was changed on the disk, please import it again.</source>
-        <translation>The archive was changed on the disk, please import it again.</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -923,52 +925,52 @@
     <message>
         <location filename="../src/source/common/mimetypedisplaymanager.cpp" line="29"/>
         <source>Directory</source>
-        <translation>Directory</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/common/mimetypedisplaymanager.cpp" line="30"/>
         <source>Application</source>
-        <translation>Application</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/common/mimetypedisplaymanager.cpp" line="31"/>
         <source>Video</source>
-        <translation>Video</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/common/mimetypedisplaymanager.cpp" line="32"/>
         <source>Audio</source>
-        <translation>Audio</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/common/mimetypedisplaymanager.cpp" line="33"/>
         <source>Image</source>
-        <translation>Image</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/common/mimetypedisplaymanager.cpp" line="34"/>
         <source>Archive</source>
-        <translation>Archive</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/common/mimetypedisplaymanager.cpp" line="36"/>
         <source>Executable</source>
-        <translation>Executable</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/common/mimetypedisplaymanager.cpp" line="35"/>
         <source>Document</source>
-        <translation>Document</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/common/mimetypedisplaymanager.cpp" line="37"/>
         <source>Backup file</source>
-        <translation>Backup file</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/common/mimetypedisplaymanager.cpp" line="38"/>
         <source>Unknown</source>
-        <translation>Unknown</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -976,39 +978,39 @@
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="265"/>
         <source>Open with</source>
-        <translation>Open with</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="285"/>
         <source>Add other programs</source>
-        <translation>Add other programs</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="286"/>
         <source>Set as default</source>
-        <translation>Set as default</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="288"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Cancel</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="289"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">Confirm</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="293"/>
         <source>Recommended Applications</source>
-        <translation>Recommended Applications</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="295"/>
         <source>Other Applications</source>
-        <translation>Other Applications</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1016,7 +1018,7 @@
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="379"/>
         <source>Encrypted file, please enter the password</source>
-        <translation type="unfinished">File is Encrypted, please enter the password</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1037,19 +1039,19 @@
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="37"/>
         <source>%1 task(s) in progress</source>
-        <translation>%1 task(s) in progress</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="44"/>
         <location filename="../src/source/dialog/progressdialog.cpp" line="87"/>
         <source>Task</source>
-        <translation>Task</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="50"/>
         <location filename="../src/source/dialog/progressdialog.cpp" line="98"/>
         <source>Extracting</source>
-        <translation>Extracting</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="177"/>
@@ -1060,13 +1062,13 @@
         <location filename="../src/source/dialog/progressdialog.cpp" line="179"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Cancel</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="179"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">Confirm</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1078,7 +1080,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="320"/>
         <source>Speed</source>
         <comment>compress</comment>
-        <translation type="unfinished">Speed</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="43"/>
@@ -1089,7 +1091,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="56"/>
         <location filename="../src/source/page/progresspage.cpp" line="144"/>
         <source>Calculating...</source>
-        <translation type="unfinished">Calculating...</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="45"/>
@@ -1097,7 +1099,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="326"/>
         <source>Speed</source>
         <comment>delete</comment>
-        <translation type="unfinished">Speed</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="47"/>
@@ -1105,7 +1107,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="332"/>
         <source>Speed</source>
         <comment>rename</comment>
-        <translation type="unfinished">Speed</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="49"/>
@@ -1114,7 +1116,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="348"/>
         <source>Speed</source>
         <comment>convert</comment>
-        <translation type="unfinished">Speed</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="53"/>
@@ -1123,18 +1125,18 @@
         <location filename="../src/source/page/progresspage.cpp" line="340"/>
         <source>Speed</source>
         <comment>uncompress</comment>
-        <translation type="unfinished">Speed</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="56"/>
         <location filename="../src/source/page/progresspage.cpp" line="310"/>
         <source>Time left</source>
-        <translation type="unfinished">Time left</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="115"/>
         <source>Compressing</source>
-        <translation type="unfinished">Compressing</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="117"/>
@@ -1149,7 +1151,7 @@
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="121"/>
         <source>Converting</source>
-        <translation type="unfinished">Converting</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="123"/>
@@ -1160,7 +1162,7 @@
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="125"/>
         <source>Extracting</source>
-        <translation type="unfinished">Extracting</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="136"/>
@@ -1168,27 +1170,27 @@
         <location filename="../src/source/page/progresspage.cpp" line="364"/>
         <source>Pause</source>
         <comment>button</comment>
-        <translation type="unfinished">Pause</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="177"/>
         <location filename="../src/source/page/progresspage.cpp" line="393"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Cancel</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="165"/>
         <location filename="../src/source/page/progresspage.cpp" line="360"/>
         <source>Continue</source>
         <comment>button</comment>
-        <translation type="unfinished">Continue</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="393"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">Confirm</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="382"/>
@@ -1204,7 +1206,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="380"/>
         <location filename="../src/source/page/progresspage.cpp" line="386"/>
         <source>Are you sure you want to stop the compression?</source>
-        <translation type="unfinished">Are you sure you want to stop the compression?</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="388"/>
@@ -1217,37 +1219,42 @@
     <message>
         <location filename="../src/source/tree/datamodel.h" line="56"/>
         <source>Name</source>
-        <translation>Name</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/datamodel.h" line="56"/>
         <source>Time modified</source>
-        <translation>Time modified</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/datamodel.h" line="56"/>
         <source>Type</source>
-        <translation>Type</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/datamodel.h" line="56"/>
         <source>Size</source>
-        <translation>Size</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/mainwindow.cpp" line="3209"/>
+        <source>%1 changed. Do you want to save changes to the archive?</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="10"/>
         <source>General</source>
-        <translation>General</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="11"/>
         <source>Extraction</source>
-        <translation>Extraction</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="12"/>
         <source>Auto create a folder for multiple extracted files</source>
-        <translation>Auto create a folder for multiple extracted files</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="13"/>
@@ -1257,26 +1264,21 @@
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="14"/>
         <source>File Management</source>
-        <translation>File Management</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="15"/>
         <source>Delete files after compression</source>
-        <translation>Delete files after compression</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="16"/>
         <source>Files Associated</source>
-        <translation>Associated Files</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="17"/>
         <source>File Type</source>
-        <translation>File Type</translation>
-    </message>
-    <message>
-        <location filename="../src/source/mainwindow.cpp" line="3173"/>
-        <source>%1 changed. Do you want to save changes to the archive?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1297,28 +1299,28 @@
         <location filename="../src/source/dialog/popupdialog.cpp" line="196"/>
         <location filename="../3rdparty/interface/queries.cpp" line="206"/>
         <source>Another file with the same name already exists, replace it?</source>
-        <translation type="unfinished">Another file with the same name already exists, do you want to replace it?</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="199"/>
         <location filename="../3rdparty/interface/queries.cpp" line="230"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">Replace</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="467"/>
         <location filename="../3rdparty/interface/queries.cpp" line="390"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Cancel</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="468"/>
         <location filename="../3rdparty/interface/queries.cpp" line="391"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="190"/>
@@ -1343,13 +1345,13 @@
         <location filename="../src/source/dialog/popupdialog.cpp" line="620"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Cancel</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="621"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="631"/>
@@ -1360,66 +1362,66 @@
 <context>
     <name>SettingDialog</name>
     <message>
-        <location filename="../src/source/dialog/settingdialog.cpp" line="110"/>
-        <source>Recommended</source>
-        <translation>Recommended</translation>
-    </message>
-    <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="150"/>
         <location filename="../src/source/dialog/settingdialog.cpp" line="179"/>
         <source>Current directory</source>
-        <translation>Current directory</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="109"/>
         <source>Clear All</source>
-        <translation>Clear All</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="108"/>
         <source>Select All</source>
         <comment>button</comment>
-        <translation type="unfinished">Select All</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/source/dialog/settingdialog.cpp" line="110"/>
+        <source>Recommended</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="144"/>
         <source>Extract archives to</source>
-        <translation>Extract archives to</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="150"/>
         <location filename="../src/source/dialog/settingdialog.cpp" line="189"/>
         <source>Other directory</source>
-        <translation>Other directory</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="150"/>
         <location filename="../src/source/dialog/settingdialog.cpp" line="184"/>
         <source>Desktop</source>
-        <translation>Desktop</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="256"/>
         <source>Delete archives after extraction</source>
-        <translation>Delete archives after extraction</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="262"/>
         <location filename="../src/source/dialog/settingdialog.cpp" line="283"/>
         <source>Never</source>
-        <translation>Never</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="262"/>
         <location filename="../src/source/dialog/settingdialog.cpp" line="286"/>
         <source>Ask for confirmation</source>
-        <translation>Ask for confirmation</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="262"/>
         <location filename="../src/source/dialog/settingdialog.cpp" line="289"/>
         <source>Always</source>
-        <translation>Always</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1427,34 +1429,34 @@
     <message>
         <location filename="../src/source/page/successpage.cpp" line="63"/>
         <source>Compression successful</source>
-        <translation type="unfinished">Compression successful</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/successpage.cpp" line="73"/>
         <source>View</source>
-        <translation type="unfinished">View</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/successpage.cpp" line="76"/>
         <source>Back</source>
-        <translation type="unfinished">Back</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>TitleWidget</name>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3636"/>
-        <location filename="../src/source/mainwindow.cpp" line="3691"/>
+        <location filename="../src/source/mainwindow.cpp" line="3673"/>
+        <location filename="../src/source/mainwindow.cpp" line="3728"/>
         <source>Open file</source>
-        <translation type="unfinished">Open file</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3639"/>
+        <location filename="../src/source/mainwindow.cpp" line="3676"/>
         <source>Back</source>
-        <translation type="unfinished">Back</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/source/mainwindow.cpp" line="3695"/>
+        <location filename="../src/source/mainwindow.cpp" line="3732"/>
         <source>File info</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1466,34 +1468,34 @@
         <location filename="../src/source/page/uncompresspage.cpp" line="76"/>
         <location filename="../src/source/page/uncompresspage.cpp" line="105"/>
         <source>Extract to:</source>
-        <translation>Extract to:</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="106"/>
         <source>Extract</source>
         <comment>button</comment>
-        <translation type="unfinished">Extract</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="182"/>
         <source>The default extraction path does not exist, please retry</source>
-        <translation>The default extraction path does not exist, please try again</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="184"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation>You do not have permission to save files here, please change and retry</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="188"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="202"/>
         <source>Find directory</source>
-        <translation>Find directory</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1507,23 +1509,23 @@
         <location filename="../src/source/tree/uncompressview.cpp" line="385"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="611"/>
         <source>Extract</source>
         <comment>提取</comment>
-        <translation type="unfinished">Extract</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="613"/>
         <source>Extract to current directory</source>
-        <translation type="unfinished">Extract to current directory</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="615"/>
         <source>Open</source>
-        <translation type="unfinished">Open</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="617"/>
@@ -1533,12 +1535,12 @@
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="625"/>
         <source>Delete</source>
-        <translation type="unfinished">Delete</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="634"/>
         <source>Open with</source>
-        <translation type="unfinished">Open with</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="638"/>
@@ -1550,13 +1552,13 @@
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Cancel</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">Confirm</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
