@@ -576,7 +576,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1961"/>
         <source>Extraction failed: the file name is too long</source>
-        <translation>Extraheringen misslyckades: filnamnet är för långt</translation>
+        <translation>Uppackningen misslyckades: filnamnet är för långt</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1973"/>
@@ -746,7 +746,7 @@
         <location filename="../src/source/mainwindow.cpp" line="784"/>
         <location filename="../src/source/mainwindow.cpp" line="823"/>
         <source>The file format is not supported by Archive Manager</source>
-        <translation>Filformatet stöds inte av Arkivhanterare</translation>
+        <translation>Arkivhanteraren stöder inte filformatet</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2456"/>
@@ -802,7 +802,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1798"/>
         <source>Adding canceled</source>
-        <translation>Tilläggningen avbröts.</translation>
+        <translation>Det gick inte att lägga till filerna eftersom åtgärden avbröts.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1904"/>
@@ -871,7 +871,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3614"/>
         <source>Time created</source>
-        <translation>Skapandetid</translation>
+        <translation>Skapad</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3615"/>
@@ -896,7 +896,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="819"/>
         <source>Please check the file association type in the settings of Archive Manager</source>
-        <translation>Kontrollera filassociationen i Arkivhanterarens inställningar</translation>
+        <translation>Kontrollera filassociationerna i arkivhanterarens inställningar</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="202"/>
@@ -1327,7 +1327,7 @@
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="376"/>
         <source>Another file with the same name already exists, extract to %1?</source>
-        <translation>En annan fil med samma namn finns redan. Vill du extrahera till %1?</translation>
+        <translation>En annan fil med samma namn finns redan. Vill du packa upp till %1?</translation>
     </message>
 </context>
 <context>
