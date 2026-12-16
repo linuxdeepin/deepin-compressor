@@ -40,12 +40,12 @@
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>Wrong password</source>
-        <translation type="unfinished">Parola eronată</translation>
+        <translation>Parola eronată</translation>
     </message>
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>The password entered is incorrect. Please try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Parola de acces introdusă este incorectă. Vă rugăm să încercați din nou.</translation>
     </message>
 </context>
 <context>
@@ -295,7 +295,7 @@
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="293"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Redenumire</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="298"/>
@@ -714,7 +714,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="372"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>Renumerează</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="488"/>
@@ -767,13 +767,13 @@
         <location filename="../src/source/mainwindow.cpp" line="2174"/>
         <location filename="../src/source/mainwindow.cpp" line="2179"/>
         <source>Failed to create temporary directory, please check and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Crearea directorului temporar a eșuat, verificați și încercați din nou.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2190"/>
         <location filename="../src/source/mainwindow.cpp" line="2200"/>
         <source>Failed to prepare renamed item &quot;%1&quot; for compression, please check permissions and available space.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pregătirea elementului redenumit "%1" pentru comprimare a eșuat, verificați permisiunile și spațiul disponibil.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2252"/>
@@ -789,17 +789,17 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2287"/>
         <source>The compressed volumes already exist</source>
-        <translation type="unfinished"></translation>
+        <translation>Volumurile comprimate există deja</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2291"/>
         <source>No compression support in current directory. Download the files to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nu există suport pentru comprimare în directorul curent. Descărcați fișierele într-un dispozitiv local.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2325"/>
         <source>Can&apos;t open compressed packages in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nu se pot deschide pachetele comprimate în directorul curent. Descărcați pachetul comprimat într-un dispozitiv local.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2335"/>
@@ -810,7 +810,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2370"/>
         <source>No extraction support in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nu există suport pentru extragere în directorul curent. Descărcați pachetul comprimat într-un dispozitiv local.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2569"/>
@@ -1107,7 +1107,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="332"/>
         <source>Speed</source>
         <comment>rename</comment>
-        <translation type="unfinished">Viteză</translation>
+        <translation>Viteză</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="49"/>
@@ -1146,7 +1146,7 @@
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="119"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>Renumerează</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="121"/>
@@ -1339,24 +1339,24 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="569"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Redenumire</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="620"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Anulare</translation>
+        <translation>Anulare</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="621"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="631"/>
         <source>The name already exists</source>
-        <translation type="unfinished"></translation>
+        <translation>Numele există deja</translation>
     </message>
 </context>
 <context>
@@ -1448,17 +1448,17 @@
         <location filename="../src/source/mainwindow.cpp" line="3673"/>
         <location filename="../src/source/mainwindow.cpp" line="3728"/>
         <source>Open file</source>
-        <translation type="unfinished">Deschidere fișier</translation>
+        <translation>Deschidere fișier</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3676"/>
         <source>Back</source>
-        <translation type="unfinished">Înapoi</translation>
+        <translation>Înapoi</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3732"/>
         <source>File info</source>
-        <translation type="unfinished">Informație fișier</translation>
+        <translation>Informație fișier</translation>
     </message>
 </context>
 <context>
@@ -1530,7 +1530,7 @@
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="617"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Redenumire</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="625"/>

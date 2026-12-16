@@ -26,7 +26,7 @@
         <location filename="../src/source/common/calculatesizethread.cpp" line="55"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="123"/>
         <source>%1 does not exist on the disk, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 existiert nicht auf dem Datenträger, bitte prüfen und erneut versuchen</translation>
     </message>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="64"/>
@@ -40,12 +40,12 @@
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>Wrong password</source>
-        <translation type="unfinished">Falsches Passwort</translation>
+        <translation>Falsches Passwort</translation>
     </message>
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>The password entered is incorrect. Please try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das eingegebene Passwort ist falsch. Bitte erneut versuchen.</translation>
     </message>
 </context>
 <context>
@@ -228,7 +228,7 @@
         <location filename="../src/source/page/compresssettingpage.cpp" line="637"/>
         <location filename="../src/source/page/compresssettingpage.cpp" line="665"/>
         <source>%1 does not exist on the disk, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 existiert nicht auf dem Datenträger, bitte prüfen und erneut versuchen</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="643"/>
@@ -494,7 +494,7 @@
         <location filename="../src/source/mainwindow.cpp" line="2309"/>
         <location filename="../src/source/mainwindow.cpp" line="2338"/>
         <source>Plugin error</source>
-        <translation type="unfinished"></translation>
+        <translation>Plugin-Fehler</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1375"/>
@@ -526,7 +526,7 @@
         <location filename="../src/source/mainwindow.cpp" line="1814"/>
         <location filename="../src/source/mainwindow.cpp" line="2358"/>
         <source>Failed to create &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" konnte nicht erstellt werden</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1940"/>
@@ -553,7 +553,7 @@
         <location filename="../src/source/mainwindow.cpp" line="2321"/>
         <location filename="../src/source/mainwindow.cpp" line="2346"/>
         <source>Some volumes are missing</source>
-        <translation type="unfinished"></translation>
+        <translation>Einige Datenträger fehlen</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2350"/>
@@ -654,7 +654,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2279"/>
         <source>Failed to create file</source>
-        <translation type="unfinished"></translation>
+        <translation>Datei konnte nicht erstellt werden</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2272"/>
@@ -767,13 +767,13 @@
         <location filename="../src/source/mainwindow.cpp" line="2174"/>
         <location filename="../src/source/mainwindow.cpp" line="2179"/>
         <source>Failed to create temporary directory, please check and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das temporäre Verzeichnis konnte nicht erstellt werden, bitte prüfen und erneut versuchen.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2190"/>
         <location filename="../src/source/mainwindow.cpp" line="2200"/>
         <source>Failed to prepare renamed item &quot;%1&quot; for compression, please check permissions and available space.</source>
-        <translation type="unfinished"></translation>
+        <translation>Das umbenannte Element "%1" konnte nicht zur Komprimierung vorbereitet werden, bitte Berechtigungen und verfügbaren Speicherplatz prüfen.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2252"/>
@@ -794,12 +794,12 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2291"/>
         <source>No compression support in current directory. Download the files to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine Komprimierungsunterstützung im aktuellen Verzeichnis. Laden Sie die Dateien auf ein lokales Gerät herunter.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2325"/>
         <source>Can&apos;t open compressed packages in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Komprimierte Pakete können im aktuellen Verzeichnis nicht geöffnet werden. Laden Sie das komprimierte Paket auf ein lokales Gerät herunter.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2335"/>
@@ -810,7 +810,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2370"/>
         <source>No extraction support in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Keine Entpackunterstützung im aktuellen Verzeichnis. Laden Sie das komprimierte Paket auf ein lokales Gerät herunter.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2569"/>

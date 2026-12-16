@@ -40,12 +40,12 @@
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>Wrong password</source>
-        <translation type="unfinished">Погрешна лозинка</translation>
+        <translation>Погрешна лозинка</translation>
     </message>
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>The password entered is incorrect. Please try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Унета лозинка је нетачна. Покушајте поново.</translation>
     </message>
 </context>
 <context>
@@ -101,7 +101,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="226"/>
         <source>CPU threads</source>
-        <translation type="unfinished"></translation>
+        <translation>Процесорни нити</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="228"/>
@@ -157,22 +157,22 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>Single thread</source>
-        <translation type="unfinished"></translation>
+        <translation>Једна нит</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>2 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>2 нити</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>4 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>4 нити</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>8 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>8 нити</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="270"/>
@@ -295,7 +295,7 @@
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="293"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Преименуј</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="298"/>
@@ -520,7 +520,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1778"/>
         <source>Extraction failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>Извлакање неуспешно: назив датотеке је превелик</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1814"/>
@@ -531,7 +531,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1940"/>
         <source>Open failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>Отворење неуспешно: назив датотеке је превелик</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2248"/>
@@ -541,7 +541,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2254"/>
         <source>The file name is too long, so the first 60 characters have been intercepted as the file name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Назив датотеке је превелик, тако да су први 60 карактера узети као назив датотеке.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2283"/>
@@ -565,12 +565,12 @@
         <location filename="../src/source/mainwindow.cpp" line="2354"/>
         <location filename="../src/source/mainwindow.cpp" line="2382"/>
         <source>The file name is too long. Keep the name within 60 characters please.</source>
-        <translation type="unfinished"></translation>
+        <translation>Назив датотеке је превелик. Молимо вас, задржи назив унутар 60 карактера.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2379"/>
         <source>Conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Превод неуспешан</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2577"/>
@@ -714,7 +714,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="372"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>Преименуј</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="488"/>
@@ -767,13 +767,13 @@
         <location filename="../src/source/mainwindow.cpp" line="2174"/>
         <location filename="../src/source/mainwindow.cpp" line="2179"/>
         <source>Failed to create temporary directory, please check and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Креирање привременог директоријума није успело, проверите и покушајте поново.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2190"/>
         <location filename="../src/source/mainwindow.cpp" line="2200"/>
         <source>Failed to prepare renamed item &quot;%1&quot; for compression, please check permissions and available space.</source>
-        <translation type="unfinished"></translation>
+        <translation>Припрема преименоване ставке "%1" за компресију није успела, проверите дозволе и доступан простор.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2252"/>
@@ -789,17 +789,17 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2287"/>
         <source>The compressed volumes already exist</source>
-        <translation type="unfinished"></translation>
+        <translation>Скомпресовани томови већ постоје</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2291"/>
         <source>No compression support in current directory. Download the files to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Компресија није подржана у текућем директоријуму. Преузмите датотеке на локални уређај.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2325"/>
         <source>Can&apos;t open compressed packages in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Није могуће отворити компресоване пакете у текућем директоријуму. Преузмите компресовани пакет на локални уређај.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2335"/>
@@ -810,7 +810,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2370"/>
         <source>No extraction support in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Екстракција није подржана у текућем директоријуму. Преузмите компресовани пакет на локални уређај.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2569"/>
@@ -1107,7 +1107,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="332"/>
         <source>Speed</source>
         <comment>rename</comment>
-        <translation type="unfinished">Брзина</translation>
+        <translation>Брзина</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="49"/>
@@ -1146,7 +1146,7 @@
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="119"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>Преименуј</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="121"/>
@@ -1339,24 +1339,24 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="569"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Преименуј</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="620"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Откажи</translation>
+        <translation>Откажи</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="621"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">У реду</translation>
+        <translation>У реду</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="631"/>
         <source>The name already exists</source>
-        <translation type="unfinished"></translation>
+        <translation>Име већ постоји</translation>
     </message>
 </context>
 <context>
@@ -1448,17 +1448,17 @@
         <location filename="../src/source/mainwindow.cpp" line="3673"/>
         <location filename="../src/source/mainwindow.cpp" line="3728"/>
         <source>Open file</source>
-        <translation type="unfinished">Отвори датотеку</translation>
+        <translation>Отвори датотеку</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3676"/>
         <source>Back</source>
-        <translation type="unfinished">Назад</translation>
+        <translation>Назад</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3732"/>
         <source>File info</source>
-        <translation type="unfinished">Својства датотеке</translation>
+        <translation>Својства датотеке</translation>
     </message>
 </context>
 <context>
@@ -1530,7 +1530,7 @@
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="617"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Преименуј</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="625"/>

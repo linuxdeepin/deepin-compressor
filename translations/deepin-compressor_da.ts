@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="422"/>
         <source>Add files to the current archive</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilføj filer til den aktuelle arkiv</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="427"/>
         <source>Use password</source>
-        <translation type="unfinished"></translation>
+        <translation>Brug adgangskode</translation>
     </message>
 </context>
 <context>
@@ -20,19 +20,19 @@
         <location filename="../src/source/common/calculatesizethread.cpp" line="53"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="121"/>
         <source>The original file of %1 does not exist, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Den oprindelige fil %1 findes ikke, venligst tjek og prøv igen</translation>
     </message>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="55"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="123"/>
         <source>%1 does not exist on the disk, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>'%1 findes ikke på disken, venligst tjek og prøv igen'</translation>
     </message>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="64"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="132"/>
         <source>You do not have permission to compress %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Du har ikke tilladelse til at komprimere %1</translation>
     </message>
 </context>
 <context>
@@ -40,12 +40,12 @@
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>Wrong password</source>
-        <translation type="unfinished">Forkert adgangskode</translation>
+        <translation>Forkert adgangskode</translation>
     </message>
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>The password entered is incorrect. Please try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det indtastede kodeord er forkert. Prøv igen.</translation>
     </message>
 </context>
 <context>
@@ -53,7 +53,7 @@
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="219"/>
         <source>Updating the comment...</source>
-        <translation type="unfinished"></translation>
+        <translation>Opdaterer kommentaren...</translation>
     </message>
 </context>
 <context>
@@ -72,7 +72,7 @@
         <location filename="../src/source/page/compresspage.cpp" line="106"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -81,208 +81,208 @@
         <location filename="../src/source/page/compresssettingpage.cpp" line="137"/>
         <location filename="../src/source/page/compresssettingpage.cpp" line="239"/>
         <source>New Archive</source>
-        <translation type="unfinished"></translation>
+        <translation>Nyt Arkiv</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="217"/>
         <source>Advanced Options</source>
-        <translation type="unfinished">Avancerede valgmuligheder</translation>
+        <translation>Avancerede indstillinger</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="221"/>
         <source>Compression method</source>
-        <translation type="unfinished"></translation>
+        <translation>Komprimeringsmetode</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="224"/>
         <source>Encrypt the archive</source>
-        <translation type="unfinished">Kryptér arkivet</translation>
+        <translation>Kryptér arkivet</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="226"/>
         <source>CPU threads</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU-tråde</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="228"/>
         <source>Encrypt the file list too</source>
-        <translation type="unfinished">Kryptér også fillisten</translation>
+        <translation>Kryptér også fillisten</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="230"/>
         <source>Split to volumes</source>
-        <translation type="unfinished">Opdel i bind</translation>
+        <translation>Opdel i diske</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="232"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>Kommentar</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="234"/>
         <source>Compress</source>
         <comment>button</comment>
-        <translation type="unfinished">Komprimer</translation>
+        <translation>Komprimér</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Store</source>
-        <translation type="unfinished"></translation>
+        <translation>Lagre</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Fastest</source>
-        <translation type="unfinished"></translation>
+        <translation>Hurtigst</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Fast</source>
-        <translation type="unfinished"></translation>
+        <translation>Hurtig</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>Normal</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Good</source>
-        <translation type="unfinished"></translation>
+        <translation>God</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Best</source>
-        <translation type="unfinished"></translation>
+        <translation>Bedst</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>Single thread</source>
-        <translation type="unfinished"></translation>
+        <translation>Enkelt tråd</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>2 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>2 tråde</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>4 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>4 tråde</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>8 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>8 tråde</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="270"/>
         <source>Support zip, 7z type only</source>
-        <translation type="unfinished">Understøt kun type zip, 7z</translation>
+        <translation>Understøtter kun zip- og 7z-typer</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="273"/>
         <source>Support 7z type only</source>
-        <translation type="unfinished">Understøt kun type 7z</translation>
+        <translation>Understøtter kun 7z-type</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="285"/>
         <source>Enter up to %1 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Indtast op til %1 tegn</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="306"/>
         <source>Name</source>
-        <translation type="unfinished">Navn</translation>
+        <translation>Navn</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="307"/>
         <source>Save to</source>
-        <translation type="unfinished">Gem til</translation>
+        <translation>Gem til</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="604"/>
         <source>Invalid file name</source>
-        <translation type="unfinished">Ugyldigt filnavn</translation>
+        <translation>Ugyldigt filnavn</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="610"/>
         <source>Please enter the path</source>
-        <translation type="unfinished">Indtast venligst stien</translation>
+        <translation>Indtast venligst stien</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="615"/>
         <source>The path does not exist, please retry</source>
-        <translation type="unfinished">Stien findes ikke — prøv venligst igen</translation>
+        <translation>Stien findes ikke, prøv igen</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="620"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation type="unfinished"></translation>
+        <translation>Du har ikke tilladelse til at gemme filer her, venligst ændr og prøv igen</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="628"/>
         <source>Too many volumes, please change and retry</source>
-        <translation type="unfinished"></translation>
+        <translation>For mange volumener, venligst ændr og prøv igen</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="637"/>
         <location filename="../src/source/page/compresssettingpage.cpp" line="665"/>
         <source>%1 does not exist on the disk, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>'%1 findes ikke på disken, venligst tjek og prøv igen'</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="643"/>
         <location filename="../src/source/page/compresssettingpage.cpp" line="672"/>
         <source>You do not have permission to compress %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Du har ikke tilladelse til at komprimere %1</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="663"/>
         <source>The original file of %1 does not exist, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Den oprindelige fil %1 findes ikke, venligst tjek og prøv igen</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="698"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">Erstat</translation>
+        <translation>Erstat</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="846"/>
         <source>Total size: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>'Total størrelse: %1'</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="866"/>
         <source>The name is the same as that of the compressed archive, please use another one</source>
-        <translation type="unfinished"></translation>
+        <translation>Navnet er det samme som det komprimerede arkivs, venligst brug et andet</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="874"/>
         <source>The password for ZIP volumes cannot be in Chinese</source>
-        <translation type="unfinished"></translation>
+        <translation>Adgangskoden for ZIP-volumener må ikke være på kinesisk</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
         <source>Another file with the same name already exists, replace it?</source>
-        <translation type="unfinished">Der findes allerede en anden fil med det samme navn — erstat den?</translation>
+        <translation>En anden fil med samme navn findes allerede, skal den erstattes?</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="978"/>
         <source>Only Chinese and English characters and some symbols are supported</source>
-        <translation type="unfinished"></translation>
+        <translation>Kinesiske og engelske tegn samt nogle symboler understøttes</translation>
     </message>
 </context>
 <context>
@@ -290,62 +290,62 @@
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="280"/>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>Åbn</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="293"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Omdøb</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="298"/>
         <source>Delete</source>
-        <translation type="unfinished">Slet</translation>
+        <translation>Slet</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="301"/>
         <source>Open with</source>
-        <translation type="unfinished"></translation>
+        <translation>Åbn med</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="305"/>
         <location filename="../src/source/tree/compressview.cpp" line="490"/>
         <source>Select default program</source>
-        <translation type="unfinished"></translation>
+        <translation>Vælg standardprogram</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="348"/>
         <source>It will permanently delete the file(s). Are you sure you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>Det vil permanent slette filen(e). Er du sikker på, at du vil fortsætte?</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="348"/>
         <location filename="../src/source/tree/compressview.cpp" line="464"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="348"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">Bekræft</translation>
+        <translation>Bekræft</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="465"/>
         <source>Add</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Tilføj</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="463"/>
         <source>Do you want to add the archive to the list or open it in new window?</source>
-        <translation type="unfinished"></translation>
+        <translation>Vil du tilføje arkivet til listen eller åbne det i et nyt vindue?</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="466"/>
         <source>Open in new window</source>
-        <translation type="unfinished"></translation>
+        <translation>Åbn i nyt vindue</translation>
     </message>
 </context>
 <context>
@@ -353,24 +353,24 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="296"/>
         <source>Changes to archives in this file type are not supported. Please convert the archive format to save the changes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ændringer i arkiver af denne filtype understøttes ikke. Venligst konverter arkivformatet for at gemme ændringerne.</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="304"/>
         <source>Convert the format to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Konverter formatet til:</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="328"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="329"/>
         <source>Convert</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Konverter</translation>
     </message>
 </context>
 <context>
@@ -378,7 +378,7 @@
     <message>
         <location filename="../src/source/tree/datamodel.cpp" line="68"/>
         <source>item(s)</source>
-        <translation type="unfinished">element(er)</translation>
+        <translation>element(er)</translation>
     </message>
 </context>
 <context>
@@ -387,23 +387,23 @@
         <location filename="../src/source/page/failurepage.cpp" line="71"/>
         <source>Extraction failed</source>
         <comment>解压失败</comment>
-        <translation type="unfinished">Udpakning mislykkedes</translation>
+        <translation>Udpakning mislykkedes</translation>
     </message>
     <message>
         <location filename="../src/source/page/failurepage.cpp" line="84"/>
         <source>Damaged file, unable to extract</source>
-        <translation type="unfinished">Beskadiget fil — kan ikke udpakke</translation>
+        <translation>Beskadiget fil, kan ikke udpakke</translation>
     </message>
     <message>
         <location filename="../src/source/page/failurepage.cpp" line="89"/>
         <source>Retry</source>
         <comment>button</comment>
-        <translation type="unfinished">Prøv igen</translation>
+        <translation>Prøv igen</translation>
     </message>
     <message>
         <location filename="../src/source/page/failurepage.cpp" line="92"/>
         <source>Back</source>
-        <translation type="unfinished">Tilbage</translation>
+        <translation>Tilbage</translation>
     </message>
 </context>
 <context>
@@ -424,18 +424,18 @@
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="510"/>
         <source>The archive is damaged</source>
-        <translation type="unfinished"></translation>
+        <translation>Arkivet er skadet</translation>
     </message>
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="513"/>
         <source>Open as read-only</source>
-        <translation type="unfinished"></translation>
+        <translation>Åbn som læsbar</translation>
     </message>
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="514"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
 </context>
 <context>
@@ -443,7 +443,7 @@
     <message>
         <location filename="../src/source/page/loadingpage.cpp" line="49"/>
         <source>Loading, please wait...</source>
-        <translation type="unfinished"></translation>
+        <translation>Indlæser, venligst vent...</translation>
     </message>
 </context>
 <context>
@@ -481,7 +481,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="379"/>
         <source>Converting</source>
-        <translation type="unfinished"></translation>
+        <translation>Konverterer</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2248"/>
@@ -491,7 +491,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1484"/>
         <source>Do you want to delete the archive?</source>
-        <translation type="unfinished"></translation>
+        <translation>Vil du slette arkivet?</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="583"/>
@@ -506,7 +506,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="165"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation type="unfinished"></translation>
+        <translation>Du har ikke tilladelse til at gemme filer her, venligst ændr og prøv igen</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="165"/>
@@ -524,12 +524,12 @@
         <location filename="../src/source/mainwindow.cpp" line="3041"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="344"/>
         <source>Adding files to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilføjer filer i %1</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="351"/>
@@ -544,25 +544,25 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="365"/>
         <source>Deleting</source>
-        <translation type="unfinished"></translation>
+        <translation>Sletter</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="488"/>
         <location filename="../src/source/mainwindow.cpp" line="653"/>
         <source>You do not have permission to load %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Du har ikke tilladelse til at indlæse %1</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="543"/>
         <location filename="../src/source/mainwindow.cpp" line="2625"/>
         <location filename="../src/source/mainwindow.cpp" line="3182"/>
         <source>Loading, please wait...</source>
-        <translation type="unfinished"></translation>
+        <translation>Indlæser, venligst vent...</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="619"/>
         <source>Are you sure you want to stop the ongoing task?</source>
-        <translation type="unfinished"></translation>
+        <translation>Er du sikker på, at du vil stoppe den pågærende opgave?</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="619"/>
@@ -571,33 +571,33 @@
         <location filename="../src/source/mainwindow.cpp" line="3212"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="619"/>
         <location filename="../src/source/mainwindow.cpp" line="1484"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">Bekræft</translation>
+        <translation>Bekræft</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1381"/>
         <location filename="../src/source/mainwindow.cpp" line="1508"/>
         <location filename="../src/source/mainwindow.cpp" line="1524"/>
         <source>Updating, please wait...</source>
-        <translation type="unfinished"></translation>
+        <translation>Opdaterer, venligst vent...</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1423"/>
         <source>Extraction successful</source>
         <comment>提取成功</comment>
-        <translation type="unfinished">Udpakning lykkedes</translation>
+        <translation>Udpakning gennemført</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1634"/>
         <source>Extraction canceled</source>
         <comment>取消提取</comment>
-        <translation type="unfinished"></translation>
+        <translation>Ekstraktion annulleret</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1799"/>
@@ -605,33 +605,33 @@
         <location filename="../src/source/mainwindow.cpp" line="2313"/>
         <location filename="../src/source/mainwindow.cpp" line="2342"/>
         <source>The archive is damaged</source>
-        <translation type="unfinished"></translation>
+        <translation>Arkivet er skadet</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1809"/>
         <source>File name too long</source>
-        <translation type="unfinished"></translation>
+        <translation>Filnavn for langt</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1940"/>
         <source>Open failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>Åbning fejlede: filnavnet er for langt</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2252"/>
         <source>Extraction successful</source>
         <comment>解压成功</comment>
-        <translation type="unfinished">Udpakning lykkedes</translation>
+        <translation>Udpakning gennemført</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2254"/>
         <source>The file name is too long, so the first 60 characters have been intercepted as the file name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Filnavnet er for langt, så de første 60 tegn er blevet afbrudt som filnavn.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2279"/>
         <source>Failed to create file</source>
-        <translation type="unfinished"></translation>
+        <translation>Fejl ved oprettelse af fil</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2272"/>
@@ -642,12 +642,12 @@
         <location filename="../src/source/mainwindow.cpp" line="2718"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">Erstat</translation>
+        <translation>Erstat</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2876"/>
         <source>You cannot add files to archives in this file type</source>
-        <translation type="unfinished"></translation>
+        <translation>Du kan ikke tilføje filer til arkiver af denne filtype</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2782"/>
@@ -657,7 +657,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2306"/>
         <source>Open failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Åbning mislykkedes</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1717"/>
@@ -672,59 +672,59 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2258"/>
         <source>Conversion successful</source>
-        <translation type="unfinished"></translation>
+        <translation>Konvertering lykkedes</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2295"/>
         <location filename="../src/source/mainwindow.cpp" line="2354"/>
         <location filename="../src/source/mainwindow.cpp" line="2382"/>
         <source>The file name is too long. Keep the name within 60 characters please.</source>
-        <translation type="unfinished"></translation>
+        <translation>Filnavnet er for langt. Hold navnet inden for 60 tegn, venligst.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2379"/>
         <source>Conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Konvertering mislykkedes</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2569"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Luk</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2573"/>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation>Hjælp</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2581"/>
         <source>Delete</source>
-        <translation type="unfinished">Slet</translation>
+        <translation>Slet</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2589"/>
         <source>Display shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis genveje</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2601"/>
         <source>Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Genveje</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3366"/>
         <source>File info</source>
-        <translation type="unfinished"></translation>
+        <translation>Filinfo</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="386"/>
         <source>Updating comments</source>
-        <translation type="unfinished"></translation>
+        <translation>Opdatering af kommentarer</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="372"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>Omdøber</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="553"/>
@@ -732,186 +732,186 @@
         <location filename="../src/source/mainwindow.cpp" line="2309"/>
         <location filename="../src/source/mainwindow.cpp" line="2338"/>
         <source>Plugin error</source>
-        <translation type="unfinished"></translation>
+        <translation>Plugin-fejl</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="647"/>
         <source>No such file or directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen fil eller mappe</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="662"/>
         <location filename="../src/source/mainwindow.cpp" line="695"/>
         <source>The file format is not supported by Archive Manager</source>
-        <translation type="unfinished"></translation>
+        <translation>Filformatet understøttes ikke af Archive Manager</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1375"/>
         <source>Adding successful</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilføjelse lykkedes</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1407"/>
         <location filename="../src/source/mainwindow.cpp" line="2362"/>
         <source>No data in it</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen data i det</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1613"/>
         <source>Adding canceled</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilføjelse annulleret</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1721"/>
         <source>Adding failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilføjelse mislykkedes</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1778"/>
         <source>Extraction failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>Ekstraktion fejlet: filnavnet er for langt</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1814"/>
         <location filename="../src/source/mainwindow.cpp" line="2358"/>
         <source>Failed to create &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Fejl ved oprettelse af "%1"</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2174"/>
         <location filename="../src/source/mainwindow.cpp" line="2179"/>
         <source>Failed to create temporary directory, please check and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke oprette midlertidig mappe, tjek og prøv igen.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2190"/>
         <location filename="../src/source/mainwindow.cpp" line="2200"/>
         <source>Failed to prepare renamed item &quot;%1&quot; for compression, please check permissions and available space.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke forberede det omdøbte element "%1" til komprimering, tjek tilladelser og ledig plads.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2283"/>
         <location filename="../src/source/mainwindow.cpp" line="2366"/>
         <source>Insufficient disk space</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilstrækkeligt diskplads</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2287"/>
         <source>The compressed volumes already exist</source>
-        <translation type="unfinished"></translation>
+        <translation>De komprimerede volumer findes allerede</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2291"/>
         <source>No compression support in current directory. Download the files to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen komprimeringsunderstøttelse i den aktuelle mappe. Download filerne til en lokal enhed.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2321"/>
         <location filename="../src/source/mainwindow.cpp" line="2346"/>
         <source>Some volumes are missing</source>
-        <translation type="unfinished"></translation>
+        <translation>Nogle volumer mangler</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2325"/>
         <source>Can&apos;t open compressed packages in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kan ikke åbne komprimerede pakker i den aktuelle mappe. Download den komprimerede pakke til en lokal enhed.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2335"/>
         <source>Extraction failed</source>
         <comment>解压失败</comment>
-        <translation type="unfinished">Udpakning mislykkedes</translation>
+        <translation>Udpakning mislykkedes</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2350"/>
         <source>Wrong password, please retry</source>
-        <translation type="unfinished"></translation>
+        <translation>Forkert adgangskode, prøv igen</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2370"/>
         <source>No extraction support in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen udpakningsunderstøttelse i den aktuelle mappe. Download den komprimerede pakke til en lokal enhed.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2577"/>
         <source>Select file</source>
-        <translation type="unfinished"></translation>
+        <translation>Vælg fil</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2710"/>
         <source>The name is the same as that of the compressed archive, please use another one</source>
-        <translation type="unfinished"></translation>
+        <translation>Navnet er det samme som det komprimerede arkivs, venligst brug et andet</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2718"/>
         <source>Another file with the same name already exists, replace it?</source>
-        <translation type="unfinished">Der findes allerede en anden fil med det samme navn — erstat den?</translation>
+        <translation>En anden fil med samme navn findes allerede, skal den erstattes?</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2861"/>
         <source>You cannot add the archive to itself</source>
-        <translation type="unfinished"></translation>
+        <translation>Du kan ikke tilføje arkivet til sig selv</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3212"/>
         <source>Update</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Opdater</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3390"/>
         <source>Basic info</source>
-        <translation type="unfinished"></translation>
+        <translation>Grundlæggende info</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3406"/>
         <source>Size</source>
-        <translation type="unfinished">Størrelse</translation>
+        <translation>Størrelse</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3407"/>
         <source>Type</source>
-        <translation type="unfinished">Type</translation>
+        <translation>Type</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3408"/>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation>Placering</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3409"/>
         <source>Time created</source>
-        <translation type="unfinished"></translation>
+        <translation>Oprettelsestidspunkt</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3410"/>
         <source>Time accessed</source>
-        <translation type="unfinished"></translation>
+        <translation>Adgangstidspunkt</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3411"/>
         <source>Time modified</source>
-        <translation type="unfinished">Ændringstidspunkt</translation>
+        <translation>Ændringstidspunkt</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3421"/>
         <source>Archive</source>
-        <translation type="unfinished">Arkiv</translation>
+        <translation>Arkiv</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3452"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>Kommentar</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3491"/>
         <source>Enter up to %1 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Indtast op til %1 tegn</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="692"/>
         <source>Please check the file association type in the settings of Archive Manager</source>
-        <translation type="unfinished"></translation>
+        <translation>Tjek venligst filtilknytningstypen i indstillingerne for Archive Manager</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2537"/>
@@ -978,39 +978,39 @@
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="265"/>
         <source>Open with</source>
-        <translation type="unfinished"></translation>
+        <translation>Åbn med</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="285"/>
         <source>Add other programs</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilføj andre programmer</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="286"/>
         <source>Set as default</source>
-        <translation type="unfinished"></translation>
+        <translation>Sæt som standard</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="288"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="289"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">Bekræft</translation>
+        <translation>Bekræft</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="293"/>
         <source>Recommended Applications</source>
-        <translation type="unfinished"></translation>
+        <translation>Anbefalede programmer</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="295"/>
         <source>Other Applications</source>
-        <translation type="unfinished"></translation>
+        <translation>Andre programmer</translation>
     </message>
 </context>
 <context>
@@ -1018,7 +1018,7 @@
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="379"/>
         <source>Encrypted file, please enter the password</source>
-        <translation type="unfinished">Krypteret fil — indtast venligst adgangskoden</translation>
+        <translation>Krypteret fil, indtast venligst kodeordet</translation>
     </message>
 </context>
 <context>
@@ -1026,12 +1026,12 @@
     <message>
         <location filename="../src/source/tree/treeheaderview.cpp" line="37"/>
         <source>Current path:</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuel sti:</translation>
     </message>
     <message>
         <location filename="../src/source/tree/treeheaderview.cpp" line="45"/>
         <source>Back to: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilbage til: %1</translation>
     </message>
 </context>
 <context>
@@ -1056,19 +1056,19 @@
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="177"/>
         <source>Are you sure you want to stop the extraction?</source>
-        <translation type="unfinished">Er du sikker på, at du vil stoppe udpakningen?</translation>
+        <translation>Er du sikker på, at du vil stoppe udpakningen?</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="179"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="179"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">Bekræft</translation>
+        <translation>Bekræft</translation>
     </message>
 </context>
 <context>
@@ -1080,7 +1080,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="320"/>
         <source>Speed</source>
         <comment>compress</comment>
-        <translation type="unfinished"></translation>
+        <translation>Hastighed</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="43"/>
@@ -1091,7 +1091,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="56"/>
         <location filename="../src/source/page/progresspage.cpp" line="144"/>
         <source>Calculating...</source>
-        <translation type="unfinished">Udregner ...</translation>
+        <translation>Beregner...</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="45"/>
@@ -1099,7 +1099,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="326"/>
         <source>Speed</source>
         <comment>delete</comment>
-        <translation type="unfinished"></translation>
+        <translation>Hastighed</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="47"/>
@@ -1107,7 +1107,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="332"/>
         <source>Speed</source>
         <comment>rename</comment>
-        <translation type="unfinished"></translation>
+        <translation>Hastighed</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="49"/>
@@ -1116,7 +1116,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="348"/>
         <source>Speed</source>
         <comment>convert</comment>
-        <translation type="unfinished"></translation>
+        <translation>Hastighed</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="53"/>
@@ -1125,44 +1125,44 @@
         <location filename="../src/source/page/progresspage.cpp" line="340"/>
         <source>Speed</source>
         <comment>uncompress</comment>
-        <translation type="unfinished"></translation>
+        <translation>Hastighed</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="56"/>
         <location filename="../src/source/page/progresspage.cpp" line="310"/>
         <source>Time left</source>
-        <translation type="unfinished"></translation>
+        <translation>Tid tilbage</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="115"/>
         <source>Compressing</source>
-        <translation type="unfinished">Komprimerer</translation>
+        <translation>Komprimerer</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="117"/>
         <source>Deleting</source>
-        <translation type="unfinished"></translation>
+        <translation>Sletter</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="119"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>Omdøber</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="121"/>
         <source>Converting</source>
-        <translation type="unfinished"></translation>
+        <translation>Konverterer</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="123"/>
         <location filename="../src/source/page/progresspage.cpp" line="142"/>
         <source>Updating the comment...</source>
-        <translation type="unfinished"></translation>
+        <translation>Opdaterer kommentaren...</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="125"/>
         <source>Extracting</source>
-        <translation type="unfinished">Udpakker</translation>
+        <translation>Udpakker</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="136"/>
@@ -1170,48 +1170,48 @@
         <location filename="../src/source/page/progresspage.cpp" line="364"/>
         <source>Pause</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Pause</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="177"/>
         <location filename="../src/source/page/progresspage.cpp" line="393"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="165"/>
         <location filename="../src/source/page/progresspage.cpp" line="360"/>
         <source>Continue</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Fortsæt</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="393"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">Bekræft</translation>
+        <translation>Bekræft</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="382"/>
         <source>Are you sure you want to stop the decompression?</source>
-        <translation type="unfinished"></translation>
+        <translation>Er du sikker på, at du vil afslutte dekomprimeringen?</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="384"/>
         <source>Are you sure you want to stop the deletion?</source>
-        <translation type="unfinished"></translation>
+        <translation>Er du sikker på, at du vil afslutte sletningen?</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="380"/>
         <location filename="../src/source/page/progresspage.cpp" line="386"/>
         <source>Are you sure you want to stop the compression?</source>
-        <translation type="unfinished">Er du sikker på, at du vil stoppe komprimeringen?</translation>
+        <translation>Er du sikker på, at du vil stoppe komprimeringen?</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="388"/>
         <source>Are you sure you want to stop the conversion?</source>
-        <translation type="unfinished"></translation>
+        <translation>Er du sikker på, at du vil afslutte konverteringen?</translation>
     </message>
 </context>
 <context>
@@ -1254,17 +1254,17 @@
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="13"/>
         <source>Show extracted files when completed</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis udtrukne filer, når færdig</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="14"/>
         <source>File Management</source>
-        <translation type="unfinished"></translation>
+        <translation>Filhåndtering</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="15"/>
         <source>Delete files after compression</source>
-        <translation type="unfinished"></translation>
+        <translation>Slet filer efter komprimering</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="16"/>
@@ -1279,7 +1279,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3209"/>
         <source>%1 changed. Do you want to save changes to the archive?</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 er ændret. Vil du gem ændringerne i arkivet?</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="192"/>
@@ -1287,51 +1287,51 @@
         <location filename="../3rdparty/interface/queries.cpp" line="229"/>
         <source>Skip</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Spring over</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="193"/>
         <source>Merge</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Sammenføj</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="196"/>
         <location filename="../3rdparty/interface/queries.cpp" line="206"/>
         <source>Another file with the same name already exists, replace it?</source>
-        <translation type="unfinished">Der findes allerede en anden fil med det samme navn — erstat den?</translation>
+        <translation>En anden fil med samme navn findes allerede, skal den erstattes?</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="199"/>
         <location filename="../3rdparty/interface/queries.cpp" line="230"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">Erstat</translation>
+        <translation>Erstat</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="467"/>
         <location filename="../3rdparty/interface/queries.cpp" line="390"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="468"/>
         <location filename="../3rdparty/interface/queries.cpp" line="391"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="190"/>
         <source>Another folder with the same name already exists, replace it?</source>
-        <translation type="unfinished"></translation>
+        <translation>En anden mappe med samme navn findes allerede, skal den erstattes?</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="202"/>
         <location filename="../3rdparty/interface/queries.cpp" line="211"/>
         <source>Apply to all</source>
-        <translation type="unfinished"></translation>
+        <translation>Sæt til alle</translation>
     </message>
 </context>
 <context>
@@ -1339,24 +1339,24 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="569"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Omdøb</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="620"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="621"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="631"/>
         <source>The name already exists</source>
-        <translation type="unfinished"></translation>
+        <translation>Navnet findes allerede</translation>
     </message>
 </context>
 <context>
@@ -1376,12 +1376,12 @@
         <location filename="../src/source/dialog/settingdialog.cpp" line="108"/>
         <source>Select All</source>
         <comment>button</comment>
-        <translation type="unfinished">Vælg alle</translation>
+        <translation>Markér alt</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="110"/>
         <source>Recommended</source>
-        <translation type="unfinished"></translation>
+        <translation>Anbefalet</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="144"/>
@@ -1403,25 +1403,25 @@
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="256"/>
         <source>Delete archives after extraction</source>
-        <translation type="unfinished"></translation>
+        <translation>Slet arkiver efter ekstraktion</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="262"/>
         <location filename="../src/source/dialog/settingdialog.cpp" line="283"/>
         <source>Never</source>
-        <translation type="unfinished"></translation>
+        <translation>Aldrig</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="262"/>
         <location filename="../src/source/dialog/settingdialog.cpp" line="286"/>
         <source>Ask for confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>Spørg efter bekræftelse</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="262"/>
         <location filename="../src/source/dialog/settingdialog.cpp" line="289"/>
         <source>Always</source>
-        <translation type="unfinished"></translation>
+        <translation>Altid</translation>
     </message>
 </context>
 <context>
@@ -1429,17 +1429,17 @@
     <message>
         <location filename="../src/source/page/successpage.cpp" line="63"/>
         <source>Compression successful</source>
-        <translation type="unfinished">Komprimering lykkedes</translation>
+        <translation>Komprimering lykkedes</translation>
     </message>
     <message>
         <location filename="../src/source/page/successpage.cpp" line="73"/>
         <source>View</source>
-        <translation type="unfinished">Vis</translation>
+        <translation>Vis</translation>
     </message>
     <message>
         <location filename="../src/source/page/successpage.cpp" line="76"/>
         <source>Back</source>
-        <translation type="unfinished">Tilbage</translation>
+        <translation>Tilbage</translation>
     </message>
 </context>
 <context>
@@ -1448,17 +1448,17 @@
         <location filename="../src/source/mainwindow.cpp" line="3673"/>
         <location filename="../src/source/mainwindow.cpp" line="3728"/>
         <source>Open file</source>
-        <translation type="unfinished">Åbn fil</translation>
+        <translation>Åbn fil</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3676"/>
         <source>Back</source>
-        <translation type="unfinished">Tilbage</translation>
+        <translation>Tilbage</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3732"/>
         <source>File info</source>
-        <translation type="unfinished"></translation>
+        <translation>Filinfo</translation>
     </message>
 </context>
 <context>
@@ -1474,23 +1474,23 @@
         <location filename="../src/source/page/uncompresspage.cpp" line="106"/>
         <source>Extract</source>
         <comment>button</comment>
-        <translation type="unfinished">Udpak</translation>
+        <translation>Udpak</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="182"/>
         <source>The default extraction path does not exist, please retry</source>
-        <translation type="unfinished">Standardudpakningsstien findes ikke — prøv venligst igen</translation>
+        <translation>Standardudpakningsstien findes ikke, prøv igen</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="184"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation type="unfinished"></translation>
+        <translation>Du har ikke tilladelse til at gemme filer her, venligst ændr og prøv igen</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="188"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="202"/>
@@ -1503,67 +1503,67 @@
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="385"/>
         <source>You cannot add the archive to itself</source>
-        <translation type="unfinished"></translation>
+        <translation>Du kan ikke tilføje arkivet til sig selv</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="385"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="611"/>
         <source>Extract</source>
         <comment>提取</comment>
-        <translation type="unfinished">Udpak</translation>
+        <translation>Udpak</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="613"/>
         <source>Extract to current directory</source>
-        <translation type="unfinished">Udpak til nuværende mappe</translation>
+        <translation>Udpak til aktuel mappe</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="615"/>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>Åbn</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="617"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Omdøb</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="625"/>
         <source>Delete</source>
-        <translation type="unfinished">Slet</translation>
+        <translation>Slet</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="634"/>
         <source>Open with</source>
-        <translation type="unfinished"></translation>
+        <translation>Åbn med</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="638"/>
         <location filename="../src/source/tree/uncompressview.cpp" line="784"/>
         <source>Select default program</source>
-        <translation type="unfinished"></translation>
+        <translation>Vælg standardprogram</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Annuller</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">Bekræft</translation>
+        <translation>Bekræft</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
         <source>Do you want to delete the selected file(s)?</source>
-        <translation type="unfinished"></translation>
+        <translation>Vil du slette de valgte fil(er)?</translation>
     </message>
 </context>
 </TS>
