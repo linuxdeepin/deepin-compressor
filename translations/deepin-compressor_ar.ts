@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="422"/>
         <source>Add files to the current archive</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة ملفات إلى الأرشيف الحالي</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="427"/>
         <source>Use password</source>
-        <translation type="unfinished"></translation>
+        <translation>استخدام كلمة مرور</translation>
     </message>
 </context>
 <context>
@@ -20,19 +20,19 @@
         <location filename="../src/source/common/calculatesizethread.cpp" line="53"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="121"/>
         <source>The original file of %1 does not exist, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>الملف الأصلي لـ %1 لا موجود، يرجى التحقق وإعادة المحاولة</translation>
     </message>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="55"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="123"/>
         <source>%1 does not exist on the disk, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>'%1 لا موجود على القرص، يرجى التحقق وإعادة المحاولة'</translation>
     </message>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="64"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="132"/>
         <source>You do not have permission to compress %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ليس لديك صلاحية لضغط %1</translation>
     </message>
 </context>
 <context>
@@ -40,12 +40,12 @@
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>Wrong password</source>
-        <translation type="unfinished">كلمة سر خاطىة</translation>
+        <translation>كلمة سر خاطىة</translation>
     </message>
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>The password entered is incorrect. Please try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>كلمة المرور التي تم إدخالها غير صحيحة. يرجى المحاولة مرة أخرى.</translation>
     </message>
 </context>
 <context>
@@ -53,7 +53,7 @@
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="219"/>
         <source>Updating the comment...</source>
-        <translation type="unfinished"></translation>
+        <translation>إبقاء</translation>
     </message>
 </context>
 <context>
@@ -72,7 +72,7 @@
         <location filename="../src/source/page/compresspage.cpp" line="106"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">موافق</translation>
+        <translation>حسناً</translation>
     </message>
 </context>
 <context>
@@ -81,208 +81,208 @@
         <location filename="../src/source/page/compresssettingpage.cpp" line="137"/>
         <location filename="../src/source/page/compresssettingpage.cpp" line="239"/>
         <source>New Archive</source>
-        <translation type="unfinished"></translation>
+        <translation>أرشيف جديد</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="217"/>
         <source>Advanced Options</source>
-        <translation type="unfinished">الخيارات المتقدمة</translation>
+        <translation>خيارات متقدمة</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="221"/>
         <source>Compression method</source>
-        <translation type="unfinished"></translation>
+        <translation>طريقة الضغط</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="224"/>
         <source>Encrypt the archive</source>
-        <translation type="unfinished">تشفير اﻵرشيف</translation>
+        <translation>تشفير الأرشيف</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="226"/>
         <source>CPU threads</source>
-        <translation type="unfinished"></translation>
+        <translation>خيوط المعالج</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="228"/>
         <source>Encrypt the file list too</source>
-        <translation type="unfinished">تشفير قائمة الملفات أيضاً</translation>
+        <translation>تشفير قائمة الملفات أيضاً</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="230"/>
         <source>Split to volumes</source>
-        <translation type="unfinished">تقسيم إلى كتل</translation>
+        <translation>تقسيم إلى أجزاء</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="232"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>تعليق</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="234"/>
         <source>Compress</source>
         <comment>button</comment>
-        <translation type="unfinished">ضغط</translation>
+        <translation>ضغط</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Store</source>
-        <translation type="unfinished"></translation>
+        <translation>تخزين</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Fastest</source>
-        <translation type="unfinished"></translation>
+        <translation>الأسرع</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Fast</source>
-        <translation type="unfinished"></translation>
+        <translation>سريع</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>عادي</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Good</source>
-        <translation type="unfinished"></translation>
+        <translation>جيد</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Best</source>
-        <translation type="unfinished"></translation>
+        <translation>أفضل</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>Single thread</source>
-        <translation type="unfinished"></translation>
+        <translation>خيط واحد</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>2 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>2 خيوط</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>4 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>4 خيوط</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>8 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>8 خيوط</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="270"/>
         <source>Support zip, 7z type only</source>
-        <translation type="unfinished">يدعم ملفات zip و 7z tr فقط</translation>
+        <translation>يدعم نوعي zip و 7z فقط</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="273"/>
         <source>Support 7z type only</source>
-        <translation type="unfinished">يدعم ملف 7z فقط</translation>
+        <translation>يدعم نوع 7z فقط</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="285"/>
         <source>Enter up to %1 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>أدخل حتى %1 حرف</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="306"/>
         <source>Name</source>
-        <translation type="unfinished">الاسم</translation>
+        <translation>الاسم</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="307"/>
         <source>Save to</source>
-        <translation type="unfinished">حفظ إلى</translation>
+        <translation>حفظ إلى</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="604"/>
         <source>Invalid file name</source>
-        <translation type="unfinished">اسم الملف غير صالح</translation>
+        <translation>اسم ملف غير صالح</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="610"/>
         <source>Please enter the path</source>
-        <translation type="unfinished">الرجاء إدخال المسار</translation>
+        <translation>الرجاء إدخال المسار</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="615"/>
         <source>The path does not exist, please retry</source>
-        <translation type="unfinished">المسار غير موجود ، يرجى إعادة المحاولة</translation>
+        <translation>المسار غير موجود، الرجاء إعادة المحاولة</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="620"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation type="unfinished"></translation>
+        <translation>ليس لديك إذن لحفظ الملفات هنا، يرجى تعديل المسار وحاول مرة أخرى</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="628"/>
         <source>Too many volumes, please change and retry</source>
-        <translation type="unfinished"></translation>
+        <translation>عددolumes كبير جدًا، يرجى التغيير وإعادة المحاولة</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="637"/>
         <location filename="../src/source/page/compresssettingpage.cpp" line="665"/>
         <source>%1 does not exist on the disk, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>'%1 لا موجود على القرص، يرجى التحقق وإعادة المحاولة'</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="643"/>
         <location filename="../src/source/page/compresssettingpage.cpp" line="672"/>
         <source>You do not have permission to compress %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ليس لديك صلاحية لضغط %1</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="663"/>
         <source>The original file of %1 does not exist, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>الملف الأصلي لـ %1 لا موجود، يرجى التحقق وإعادة المحاولة</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="698"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">موافق</translation>
+        <translation>حسناً</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">إلغاء</translation>
+        <translation>إلغاء</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">استبدال</translation>
+        <translation>استبدال</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="846"/>
         <source>Total size: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>'المجموع: %1'</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="866"/>
         <source>The name is the same as that of the compressed archive, please use another one</source>
-        <translation type="unfinished"></translation>
+        <translation>اسم الملف هو نفسه للارشيف المضغوط، من فضلك استخدم اسمًا آخر</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="874"/>
         <source>The password for ZIP volumes cannot be in Chinese</source>
-        <translation type="unfinished"></translation>
+        <translation>كلمة المرور لـ ZIP volumes لا يمكن أن تكون باللغة الصينية</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
         <source>Another file with the same name already exists, replace it?</source>
-        <translation type="unfinished">يوجد ملف آخر بنفس الاسم بالفعل ، هل تريد استبداله ؟</translation>
+        <translation>يوجد ملف آخر بنفس الاسم بالفعل، هل تريد استبداله؟</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="978"/>
         <source>Only Chinese and English characters and some symbols are supported</source>
-        <translation type="unfinished"></translation>
+        <translation>يتم دعم فقط الأحرف الصينية والإنجليزية وبعض الرموز</translation>
     </message>
 </context>
 <context>
@@ -290,62 +290,62 @@
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="280"/>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="293"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة تسمية</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="298"/>
         <source>Delete</source>
-        <translation type="unfinished">حذف</translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="301"/>
         <source>Open with</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح باستخدام</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="305"/>
         <location filename="../src/source/tree/compressview.cpp" line="490"/>
         <source>Select default program</source>
-        <translation type="unfinished"></translation>
+        <translation>تعيين كبرنامج افتراضي</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="348"/>
         <source>It will permanently delete the file(s). Are you sure you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>سوف يتم حذف الملفات بشكل دائم. هل أنت متأكد من أنك تريد الاستمرار?</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="348"/>
         <location filename="../src/source/tree/compressview.cpp" line="464"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">إلغاء</translation>
+        <translation>إلغاء</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="348"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">التأكيد</translation>
+        <translation>تأكيد</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="465"/>
         <source>Add</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>إضافة</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="463"/>
         <source>Do you want to add the archive to the list or open it in new window?</source>
-        <translation type="unfinished"></translation>
+        <translation>هل ترغب في إضافة الملف إلى القائمة أم فتحه في نافذة جديدة؟</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="466"/>
         <source>Open in new window</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح في نافذة جديدة</translation>
     </message>
 </context>
 <context>
@@ -353,24 +353,24 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="296"/>
         <source>Changes to archives in this file type are not supported. Please convert the archive format to save the changes.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يدعم هذا النوع من الملفات التعديل. الرجاء تحويل تنسيق الملف للحفاظ على التعديلات.</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="304"/>
         <source>Convert the format to:</source>
-        <translation type="unfinished"></translation>
+        <translation>تحويل التنسيق إلى:</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="328"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">إلغاء</translation>
+        <translation>إلغاء</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="329"/>
         <source>Convert</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>تحويل</translation>
     </message>
 </context>
 <context>
@@ -378,7 +378,7 @@
     <message>
         <location filename="../src/source/tree/datamodel.cpp" line="68"/>
         <source>item(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>ملف(ات)</translation>
     </message>
 </context>
 <context>
@@ -387,23 +387,23 @@
         <location filename="../src/source/page/failurepage.cpp" line="71"/>
         <source>Extraction failed</source>
         <comment>解压失败</comment>
-        <translation type="unfinished">فشل الاستخراج</translation>
+        <translation>فشل الاستخراج</translation>
     </message>
     <message>
         <location filename="../src/source/page/failurepage.cpp" line="84"/>
         <source>Damaged file, unable to extract</source>
-        <translation type="unfinished">ملف تالف ، تعذر استخراجه</translation>
+        <translation>ملف تالف، تعذر استخراجه</translation>
     </message>
     <message>
         <location filename="../src/source/page/failurepage.cpp" line="89"/>
         <source>Retry</source>
         <comment>button</comment>
-        <translation type="unfinished">إعادة المحاولة</translation>
+        <translation>إعادة المحاولة</translation>
     </message>
     <message>
         <location filename="../src/source/page/failurepage.cpp" line="92"/>
         <source>Back</source>
-        <translation type="unfinished">رجوع</translation>
+        <translation>رجوع</translation>
     </message>
 </context>
 <context>
@@ -424,18 +424,18 @@
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="510"/>
         <source>The archive is damaged</source>
-        <translation type="unfinished"></translation>
+        <translation>الملف مُدَمَّر</translation>
     </message>
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="513"/>
         <source>Open as read-only</source>
-        <translation type="unfinished"></translation>
+        <translation>افتح كقراء فقط</translation>
     </message>
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="514"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">إلغاء</translation>
+        <translation>إلغاء</translation>
     </message>
 </context>
 <context>
@@ -443,7 +443,7 @@
     <message>
         <location filename="../src/source/page/loadingpage.cpp" line="49"/>
         <source>Loading, please wait...</source>
-        <translation type="unfinished"></translation>
+        <translation>جار التحميل، من فضلك انتظر...</translation>
     </message>
 </context>
 <context>
@@ -481,7 +481,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="379"/>
         <source>Converting</source>
-        <translation type="unfinished"></translation>
+        <translation>تحديث التعليق...</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2248"/>
@@ -491,7 +491,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1484"/>
         <source>Do you want to delete the archive?</source>
-        <translation type="unfinished"></translation>
+        <translation>هل ترغب في حذف الملف؟</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="583"/>
@@ -506,7 +506,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="165"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation type="unfinished"></translation>
+        <translation>ليس لديك إذن لحفظ الملفات هنا، يرجى تعديل المسار وحاول مرة أخرى</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="165"/>
@@ -524,12 +524,12 @@
         <location filename="../src/source/mainwindow.cpp" line="3041"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">موافق</translation>
+        <translation>حسناً</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="344"/>
         <source>Adding files to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>جار إضافة الملفات إلى %1</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="351"/>
@@ -544,25 +544,25 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="365"/>
         <source>Deleting</source>
-        <translation type="unfinished"></translation>
+        <translation>الإسماع</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="488"/>
         <location filename="../src/source/mainwindow.cpp" line="653"/>
         <source>You do not have permission to load %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ليس لديك إذن لتحميل %1</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="543"/>
         <location filename="../src/source/mainwindow.cpp" line="2625"/>
         <location filename="../src/source/mainwindow.cpp" line="3182"/>
         <source>Loading, please wait...</source>
-        <translation type="unfinished"></translation>
+        <translation>جار التحميل، من فضلك انتظر...</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="619"/>
         <source>Are you sure you want to stop the ongoing task?</source>
-        <translation type="unfinished"></translation>
+        <translation>هل أنت متأكد من أنك تريد التوقف عن المهمة الجارية؟</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="619"/>
@@ -571,33 +571,33 @@
         <location filename="../src/source/mainwindow.cpp" line="3212"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">إلغاء</translation>
+        <translation>إلغاء</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="619"/>
         <location filename="../src/source/mainwindow.cpp" line="1484"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">التأكيد</translation>
+        <translation>تأكيد</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1381"/>
         <location filename="../src/source/mainwindow.cpp" line="1508"/>
         <location filename="../src/source/mainwindow.cpp" line="1524"/>
         <source>Updating, please wait...</source>
-        <translation type="unfinished"></translation>
+        <translation>جار التحديث، من فضلك انتظر...</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1423"/>
         <source>Extraction successful</source>
         <comment>提取成功</comment>
-        <translation type="unfinished">تم الاستخراج بنجاح</translation>
+        <translation>تم الاستخراج بنجاح</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1634"/>
         <source>Extraction canceled</source>
         <comment>取消提取</comment>
-        <translation type="unfinished"></translation>
+        <translation>تم إلغاء الاستخراج</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1799"/>
@@ -605,33 +605,33 @@
         <location filename="../src/source/mainwindow.cpp" line="2313"/>
         <location filename="../src/source/mainwindow.cpp" line="2342"/>
         <source>The archive is damaged</source>
-        <translation type="unfinished"></translation>
+        <translation>الملف مُدَمَّر</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1809"/>
         <source>File name too long</source>
-        <translation type="unfinished"></translation>
+        <translation>اسم الملف طويل جداً</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1940"/>
         <source>Open failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل الفتح: اسم الملف طويل جداً</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2252"/>
         <source>Extraction successful</source>
         <comment>解压成功</comment>
-        <translation type="unfinished">تم الاستخراج بنجاح</translation>
+        <translation>تم الاستخراج بنجاح</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2254"/>
         <source>The file name is too long, so the first 60 characters have been intercepted as the file name.</source>
-        <translation type="unfinished"></translation>
+        <translation>اسم الملف طويل جداً، لذلك تم التقاط أول 60 حرفًا كاسم للملف.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2279"/>
         <source>Failed to create file</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل في إنشاء الملف</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2272"/>
@@ -642,12 +642,12 @@
         <location filename="../src/source/mainwindow.cpp" line="2718"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">استبدال</translation>
+        <translation>استبدال</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2876"/>
         <source>You cannot add files to archives in this file type</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكنك إضافة ملفات إلى أرشيفات بهذا نوع الملف</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2782"/>
@@ -657,7 +657,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2306"/>
         <source>Open failed</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل في الفتح</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1717"/>
@@ -672,59 +672,59 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2258"/>
         <source>Conversion successful</source>
-        <translation type="unfinished"></translation>
+        <translation>التحويل ناجح</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2295"/>
         <location filename="../src/source/mainwindow.cpp" line="2354"/>
         <location filename="../src/source/mainwindow.cpp" line="2382"/>
         <source>The file name is too long. Keep the name within 60 characters please.</source>
-        <translation type="unfinished"></translation>
+        <translation>اسم الملف طويل جدًا. من فضلك احتفظ بالاسم ضمن 60 حرفًا</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2379"/>
         <source>Conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل في التحويل</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2569"/>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>إغلاق</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2573"/>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation>مساعدة</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2581"/>
         <source>Delete</source>
-        <translation type="unfinished">حذف</translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2589"/>
         <source>Display shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض الاختصارات</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2601"/>
         <source>Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>الاختصارات</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3366"/>
         <source>File info</source>
-        <translation type="unfinished"></translation>
+        <translation>معلومات الملف</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="386"/>
         <source>Updating comments</source>
-        <translation type="unfinished"></translation>
+        <translation>تحديث التعليقات</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="372"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>التحويل</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="553"/>
@@ -732,186 +732,186 @@
         <location filename="../src/source/mainwindow.cpp" line="2309"/>
         <location filename="../src/source/mainwindow.cpp" line="2338"/>
         <source>Plugin error</source>
-        <translation type="unfinished"></translation>
+        <translation>خطأ في المُسند</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="647"/>
         <source>No such file or directory</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يوجد ملف أو دليل بهذا الاسم</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="662"/>
         <location filename="../src/source/mainwindow.cpp" line="695"/>
         <source>The file format is not supported by Archive Manager</source>
-        <translation type="unfinished"></translation>
+        <translation>تنسيق الملف غير مدعوم من قبل مدير الأرشيف</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1375"/>
         <source>Adding successful</source>
-        <translation type="unfinished"></translation>
+        <translation>تمت الإضافة بنجاح</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1407"/>
         <location filename="../src/source/mainwindow.cpp" line="2362"/>
         <source>No data in it</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يوجد بيانات داخلها</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1613"/>
         <source>Adding canceled</source>
-        <translation type="unfinished"></translation>
+        <translation>تم إلغاء الإضافة</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1721"/>
         <source>Adding failed</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل في الإضافة</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1778"/>
         <source>Extraction failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل في الاستخراج: اسم الملف طويل جدًا</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1814"/>
         <location filename="../src/source/mainwindow.cpp" line="2358"/>
         <source>Failed to create &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل في إنشاء "%1"</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2174"/>
         <location filename="../src/source/mainwindow.cpp" line="2179"/>
         <source>Failed to create temporary directory, please check and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل في إنشاء الدليل المؤقت، الرجاء التحقق وإعادة المحاولة.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2190"/>
         <location filename="../src/source/mainwindow.cpp" line="2200"/>
         <source>Failed to prepare renamed item &quot;%1&quot; for compression, please check permissions and available space.</source>
-        <translation type="unfinished"></translation>
+        <translation>فشل في تحضير العنصر المعاد تسميته "%1" للضغط، الرجاء التحقق من الصلاحيات والمساحة المتاحة.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2283"/>
         <location filename="../src/source/mainwindow.cpp" line="2366"/>
         <source>Insufficient disk space</source>
-        <translation type="unfinished"></translation>
+        <translation>مساحة القرص غير كافية</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2287"/>
         <source>The compressed volumes already exist</source>
-        <translation type="unfinished"></translation>
+        <translation>الوحدات المضغوطة موجودة بالفعل</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2291"/>
         <source>No compression support in current directory. Download the files to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يوجد دعم للضغط في الدليل الحالي. قم بتنزيل الملفات إلى جهاز محلي.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2321"/>
         <location filename="../src/source/mainwindow.cpp" line="2346"/>
         <source>Some volumes are missing</source>
-        <translation type="unfinished"></translation>
+        <translation>بعض الوحدات مفقودة</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2325"/>
         <source>Can&apos;t open compressed packages in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>تعذر فتح الحزم المضغوطة في الدليل الحالي. قم بتنزيل الحزمة المضغوطة إلى جهاز محلي.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2335"/>
         <source>Extraction failed</source>
         <comment>解压失败</comment>
-        <translation type="unfinished">فشل الاستخراج</translation>
+        <translation>فشل الاستخراج</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2350"/>
         <source>Wrong password, please retry</source>
-        <translation type="unfinished"></translation>
+        <translation>كلمة المرور خاطئة، من فضلك حاول مرة أخرى</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2370"/>
         <source>No extraction support in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يوجد دعم للاستخراج في الدليل الحالي. قم بتنزيل الحزمة المضغوطة إلى جهاز محلي.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2577"/>
         <source>Select file</source>
-        <translation type="unfinished"></translation>
+        <translation>اختر ملفًا</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2710"/>
         <source>The name is the same as that of the compressed archive, please use another one</source>
-        <translation type="unfinished"></translation>
+        <translation>اسم الملف هو نفسه للارشيف المضغوط، من فضلك استخدم اسمًا آخر</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2718"/>
         <source>Another file with the same name already exists, replace it?</source>
-        <translation type="unfinished">يوجد ملف آخر بنفس الاسم بالفعل ، هل تريد استبداله ؟</translation>
+        <translation>يوجد ملف آخر بنفس الاسم بالفعل، هل تريد استبداله؟</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2861"/>
         <source>You cannot add the archive to itself</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكنك إضافة الملف الأرشيفي إلى نفسه</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3212"/>
         <source>Update</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>تحديث</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3390"/>
         <source>Basic info</source>
-        <translation type="unfinished"></translation>
+        <translation>المعلومات الأساسية</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3406"/>
         <source>Size</source>
-        <translation type="unfinished">الحجم</translation>
+        <translation>الحجم</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3407"/>
         <source>Type</source>
-        <translation type="unfinished">النوع</translation>
+        <translation>النوع</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3408"/>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation>المكان</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3409"/>
         <source>Time created</source>
-        <translation type="unfinished"></translation>
+        <translation>وقت الإنشاء</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3410"/>
         <source>Time accessed</source>
-        <translation type="unfinished"></translation>
+        <translation>وقت الدخول</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3411"/>
         <source>Time modified</source>
-        <translation type="unfinished">وقت التعديل</translation>
+        <translation>وقت التعديل</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3421"/>
         <source>Archive</source>
-        <translation type="unfinished">أرشيف</translation>
+        <translation>أرشيف</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3452"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>تعليق</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3491"/>
         <source>Enter up to %1 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>أدخل حتى %1 حرف</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="692"/>
         <source>Please check the file association type in the settings of Archive Manager</source>
-        <translation type="unfinished"></translation>
+        <translation>يرجى التحقق من نوع ارتباط الملف في إعدادات مدير الملفات</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2537"/>
@@ -978,39 +978,39 @@
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="265"/>
         <source>Open with</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح باستخدام</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="285"/>
         <source>Add other programs</source>
-        <translation type="unfinished"></translation>
+        <translation>إضافة برامج آخرى</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="286"/>
         <source>Set as default</source>
-        <translation type="unfinished"></translation>
+        <translation>تعيين كافتراضي</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="288"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">إلغاء</translation>
+        <translation>إلغاء</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="289"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">التأكيد</translation>
+        <translation>تأكيد</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="293"/>
         <source>Recommended Applications</source>
-        <translation type="unfinished"></translation>
+        <translation>تطبيقات موصى بها</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="295"/>
         <source>Other Applications</source>
-        <translation type="unfinished"></translation>
+        <translation>تطبيقات أخرى</translation>
     </message>
 </context>
 <context>
@@ -1018,7 +1018,7 @@
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="379"/>
         <source>Encrypted file, please enter the password</source>
-        <translation type="unfinished">الملف مشفر ، يرجى إدخال كلمة المرور</translation>
+        <translation>ملف مشفر، الرجاء إدخال كلمة المرور</translation>
     </message>
 </context>
 <context>
@@ -1026,12 +1026,12 @@
     <message>
         <location filename="../src/source/tree/treeheaderview.cpp" line="37"/>
         <source>Current path:</source>
-        <translation type="unfinished"></translation>
+        <translation>مسار الحالي:</translation>
     </message>
     <message>
         <location filename="../src/source/tree/treeheaderview.cpp" line="45"/>
         <source>Back to: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>العودة إلى: %1</translation>
     </message>
 </context>
 <context>
@@ -1056,19 +1056,19 @@
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="177"/>
         <source>Are you sure you want to stop the extraction?</source>
-        <translation type="unfinished">هل أنت متأكد من أنك تريد إيقاف الاستخراج؟</translation>
+        <translation>هل أنت متأكد من أنك تريد إيقاف الاستخراج؟</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="179"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">إلغاء</translation>
+        <translation>إلغاء</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="179"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">التأكيد</translation>
+        <translation>تأكيد</translation>
     </message>
 </context>
 <context>
@@ -1080,7 +1080,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="320"/>
         <source>Speed</source>
         <comment>compress</comment>
-        <translation type="unfinished"></translation>
+        <translation>الوقت المتبقي</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="43"/>
@@ -1091,7 +1091,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="56"/>
         <location filename="../src/source/page/progresspage.cpp" line="144"/>
         <source>Calculating...</source>
-        <translation type="unfinished">يتم الحساب ...</translation>
+        <translation>جاري الحساب...</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="45"/>
@@ -1099,7 +1099,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="326"/>
         <source>Speed</source>
         <comment>delete</comment>
-        <translation type="unfinished"></translation>
+        <translation>الوقت المتبقي</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="47"/>
@@ -1107,7 +1107,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="332"/>
         <source>Speed</source>
         <comment>rename</comment>
-        <translation type="unfinished"></translation>
+        <translation>الوقت المتبقي</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="49"/>
@@ -1116,7 +1116,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="348"/>
         <source>Speed</source>
         <comment>convert</comment>
-        <translation type="unfinished"></translation>
+        <translation>الوقت المتبقي</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="53"/>
@@ -1125,44 +1125,44 @@
         <location filename="../src/source/page/progresspage.cpp" line="340"/>
         <source>Speed</source>
         <comment>uncompress</comment>
-        <translation type="unfinished"></translation>
+        <translation>الوقت المتبقي</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="56"/>
         <location filename="../src/source/page/progresspage.cpp" line="310"/>
         <source>Time left</source>
-        <translation type="unfinished"></translation>
+        <translation>الحذف</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="115"/>
         <source>Compressing</source>
-        <translation type="unfinished">يتم الضغط</translation>
+        <translation>يتم الضغط</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="117"/>
         <source>Deleting</source>
-        <translation type="unfinished"></translation>
+        <translation>الإسماع</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="119"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>التحويل</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="121"/>
         <source>Converting</source>
-        <translation type="unfinished"></translation>
+        <translation>تحديث التعليق...</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="123"/>
         <location filename="../src/source/page/progresspage.cpp" line="142"/>
         <source>Updating the comment...</source>
-        <translation type="unfinished"></translation>
+        <translation>إبقاء</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="125"/>
         <source>Extracting</source>
-        <translation type="unfinished">يتم الاستخراج</translation>
+        <translation>يتم الاستخراج</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="136"/>
@@ -1170,48 +1170,48 @@
         <location filename="../src/source/page/progresspage.cpp" line="364"/>
         <source>Pause</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>إيقاف مؤقت</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="177"/>
         <location filename="../src/source/page/progresspage.cpp" line="393"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">إلغاء</translation>
+        <translation>إلغاء</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="165"/>
         <location filename="../src/source/page/progresspage.cpp" line="360"/>
         <source>Continue</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>تأكيد</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="393"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">التأكيد</translation>
+        <translation>تأكيد</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="382"/>
         <source>Are you sure you want to stop the decompression?</source>
-        <translation type="unfinished"></translation>
+        <translation>هل أنت متأكد من التوقف عن الحذف؟</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="384"/>
         <source>Are you sure you want to stop the deletion?</source>
-        <translation type="unfinished"></translation>
+        <translation>هل أنت متأكد من التوقف عن التحويل؟</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="380"/>
         <location filename="../src/source/page/progresspage.cpp" line="386"/>
         <source>Are you sure you want to stop the compression?</source>
-        <translation type="unfinished">هل أنت متأكد من أنك تريد إيقاف الضغط ؟</translation>
+        <translation>هل أنت متأكد من أنك تريد إيقاف الضغط؟</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="388"/>
         <source>Are you sure you want to stop the conversion?</source>
-        <translation type="unfinished"></translation>
+        <translation>عرض الملفات المُستخرجة عند الانتهاء</translation>
     </message>
 </context>
 <context>
@@ -1254,17 +1254,17 @@
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="13"/>
         <source>Show extracted files when completed</source>
-        <translation type="unfinished"></translation>
+        <translation>إدارة الملفات</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="14"/>
         <source>File Management</source>
-        <translation type="unfinished"></translation>
+        <translation>إدارة الملفات</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="15"/>
         <source>Delete files after compression</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف الملفات بعد الضغط</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="16"/>
@@ -1279,7 +1279,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3209"/>
         <source>%1 changed. Do you want to save changes to the archive?</source>
-        <translation type="unfinished"></translation>
+        <translation>'%1 تغيّر. هل تريد حفظ التغييرات في الملف الأرشيفي؟'</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="192"/>
@@ -1287,51 +1287,51 @@
         <location filename="../3rdparty/interface/queries.cpp" line="229"/>
         <source>Skip</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>تخطي</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="193"/>
         <source>Merge</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>دمج</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="196"/>
         <location filename="../3rdparty/interface/queries.cpp" line="206"/>
         <source>Another file with the same name already exists, replace it?</source>
-        <translation type="unfinished">يوجد ملف آخر بنفس الاسم بالفعل ، هل تريد استبداله ؟</translation>
+        <translation>يوجد ملف آخر بنفس الاسم بالفعل، هل تريد استبداله؟</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="199"/>
         <location filename="../3rdparty/interface/queries.cpp" line="230"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">استبدال</translation>
+        <translation>استبدال</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="467"/>
         <location filename="../3rdparty/interface/queries.cpp" line="390"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">إلغاء</translation>
+        <translation>إلغاء</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="468"/>
         <location filename="../3rdparty/interface/queries.cpp" line="391"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">موافق</translation>
+        <translation>حسناً</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="190"/>
         <source>Another folder with the same name already exists, replace it?</source>
-        <translation type="unfinished"></translation>
+        <translation>مجلد آخر بنفس الاسم موجود بالفعل، هل تريد استبداله؟</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="202"/>
         <location filename="../3rdparty/interface/queries.cpp" line="211"/>
         <source>Apply to all</source>
-        <translation type="unfinished"></translation>
+        <translation>تطبيق على جميع</translation>
     </message>
 </context>
 <context>
@@ -1339,24 +1339,24 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="569"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة تسمية</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="620"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">إلغاء</translation>
+        <translation>إلغاء</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="621"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">موافق</translation>
+        <translation>حسناً</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="631"/>
         <source>The name already exists</source>
-        <translation type="unfinished"></translation>
+        <translation>الاسم موجود بالفعل</translation>
     </message>
 </context>
 <context>
@@ -1364,7 +1364,7 @@
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="110"/>
         <source>Recommended</source>
-        <translation type="unfinished"></translation>
+        <translation>موصى به</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="150"/>
@@ -1381,7 +1381,7 @@
         <location filename="../src/source/dialog/settingdialog.cpp" line="108"/>
         <source>Select All</source>
         <comment>button</comment>
-        <translation type="unfinished">تحديد الكل</translation>
+        <translation>اختر الكل</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="144"/>
@@ -1403,25 +1403,25 @@
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="256"/>
         <source>Delete archives after extraction</source>
-        <translation type="unfinished"></translation>
+        <translation>حذف الأرشيفات بعد الاستخراج</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="262"/>
         <location filename="../src/source/dialog/settingdialog.cpp" line="283"/>
         <source>Never</source>
-        <translation type="unfinished"></translation>
+        <translation>أبداً</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="262"/>
         <location filename="../src/source/dialog/settingdialog.cpp" line="286"/>
         <source>Ask for confirmation</source>
-        <translation type="unfinished"></translation>
+        <translation>طلب التأكيد</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="262"/>
         <location filename="../src/source/dialog/settingdialog.cpp" line="289"/>
         <source>Always</source>
-        <translation type="unfinished"></translation>
+        <translation>بشكل دائم</translation>
     </message>
 </context>
 <context>
@@ -1429,17 +1429,17 @@
     <message>
         <location filename="../src/source/page/successpage.cpp" line="63"/>
         <source>Compression successful</source>
-        <translation type="unfinished">تم الضغط بنجاح</translation>
+        <translation>تم الضغط بنجاح</translation>
     </message>
     <message>
         <location filename="../src/source/page/successpage.cpp" line="73"/>
         <source>View</source>
-        <translation type="unfinished">عرض</translation>
+        <translation>عرض</translation>
     </message>
     <message>
         <location filename="../src/source/page/successpage.cpp" line="76"/>
         <source>Back</source>
-        <translation type="unfinished">رجوع</translation>
+        <translation>رجوع</translation>
     </message>
 </context>
 <context>
@@ -1448,17 +1448,17 @@
         <location filename="../src/source/mainwindow.cpp" line="3673"/>
         <location filename="../src/source/mainwindow.cpp" line="3728"/>
         <source>Open file</source>
-        <translation type="unfinished">فتح ملف</translation>
+        <translation>فتح الملف</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3676"/>
         <source>Back</source>
-        <translation type="unfinished">رجوع</translation>
+        <translation>رجوع</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3732"/>
         <source>File info</source>
-        <translation type="unfinished"></translation>
+        <translation>معلومات الملف</translation>
     </message>
 </context>
 <context>
@@ -1474,23 +1474,23 @@
         <location filename="../src/source/page/uncompresspage.cpp" line="106"/>
         <source>Extract</source>
         <comment>button</comment>
-        <translation type="unfinished">استخراج</translation>
+        <translation>استخراج</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="182"/>
         <source>The default extraction path does not exist, please retry</source>
-        <translation type="unfinished">مسار الاستخراج الافتراضي غير موجود ، يرجى إعادة المحاولة</translation>
+        <translation>مسار الاستخراج الافتراضي غير موجود، الرجاء إعادة المحاولة</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="184"/>
         <source>You do not have permission to save files here, please change and retry</source>
-        <translation type="unfinished"></translation>
+        <translation>ليس لديك إذن لحفظ الملفات هنا، يرجى تعديل المسار وحاول مرة أخرى</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="188"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">موافق</translation>
+        <translation>حسناً</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="202"/>
@@ -1503,67 +1503,67 @@
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="385"/>
         <source>You cannot add the archive to itself</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يمكنك إضافة الملف الأرشيفي إلى نفسه</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="385"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">موافق</translation>
+        <translation>حسناً</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="611"/>
         <source>Extract</source>
         <comment>提取</comment>
-        <translation type="unfinished">استخراج</translation>
+        <translation>استخراج</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="613"/>
         <source>Extract to current directory</source>
-        <translation type="unfinished">استخراج إلى الدليل الحالي</translation>
+        <translation>استخراج إلى الدليل الحالي</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="615"/>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="617"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة تسمية</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="625"/>
         <source>Delete</source>
-        <translation type="unfinished">حذف</translation>
+        <translation>حذف</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="634"/>
         <source>Open with</source>
-        <translation type="unfinished"></translation>
+        <translation>فتح باستخدام</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="638"/>
         <location filename="../src/source/tree/uncompressview.cpp" line="784"/>
         <source>Select default program</source>
-        <translation type="unfinished"></translation>
+        <translation>تعيين كبرنامج افتراضي</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">إلغاء</translation>
+        <translation>إلغاء</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">التأكيد</translation>
+        <translation>تأكيد</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
         <source>Do you want to delete the selected file(s)?</source>
-        <translation type="unfinished"></translation>
+        <translation>هل تريد حذف العناصرين(ات) المحدد(ة)؟</translation>
     </message>
 </context>
 </TS>

@@ -40,12 +40,12 @@
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>Wrong password</source>
-        <translation type="unfinished">གསང་ཨང་ནོར་འདུག</translation>
+        <translation>གསང་ཨང་ནོར་བ།</translation>
     </message>
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>The password entered is incorrect. Please try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>འཇུག་པའི་གསང་ཨང་ནོར་བ། བསྐྱར་ཚོད་བྱེད་རོགས།</translation>
     </message>
 </context>
 <context>
@@ -162,17 +162,17 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>2 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>རྒྱུད་ཐིག་ 2</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>4 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>རྒྱུད་ཐིག་ 4</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>8 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>རྒྱུད་ཐིག་ 8</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="270"/>
@@ -295,7 +295,7 @@
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="293"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>མིང་བསྒྱུར།</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="298"/>
@@ -520,7 +520,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1778"/>
         <source>Extraction failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>གྲོལ་མ་གྲུབ། ཡིག་ཆའི་མིང་རིང་དྲགས་པོ།</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1814"/>
@@ -531,7 +531,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1940"/>
         <source>Open failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>ཁ་ཕྱེ་མ་གྲུབ། ཡིག་ཆའི་མིང་རིང་དྲགས་པོ།</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2248"/>
@@ -541,7 +541,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2254"/>
         <source>The file name is too long, so the first 60 characters have been intercepted as the file name.</source>
-        <translation type="unfinished"></translation>
+        <translation>ཡིག་ཆའི་མིང་རིང་དྲགས་པས། ཐོག་མའི་ཡིག་རྟགས་ 60 ཙམ་ཡིག་ཆའི་མིང་དུ་བཅད་ཟིན།</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2283"/>
@@ -565,12 +565,12 @@
         <location filename="../src/source/mainwindow.cpp" line="2354"/>
         <location filename="../src/source/mainwindow.cpp" line="2382"/>
         <source>The file name is too long. Keep the name within 60 characters please.</source>
-        <translation type="unfinished"></translation>
+        <translation>ཡིག་ཆའི་མིང་རིང་དྲགས་པོ། མིང་དེ་ཡིག་རྟགས་ 60 གི་ནང་དུ་བཞག་རོགས།</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2379"/>
         <source>Conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>བསྒྱུར་མ་གྲུབ།</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2577"/>
@@ -714,7 +714,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="372"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>མིང་བསྒྱུར་བཞིན་པ།</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="488"/>
@@ -767,13 +767,13 @@
         <location filename="../src/source/mainwindow.cpp" line="2174"/>
         <location filename="../src/source/mainwindow.cpp" line="2179"/>
         <source>Failed to create temporary directory, please check and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>གནས་སྐབས་ཕྱོགས་ཁོངས་བཟོ་མ་གྲུབ། ཞིབ་བཤེར་བྱས་ཏེ་བསྐྱར་ཚོད་བྱེད་རོགས།</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2190"/>
         <location filename="../src/source/mainwindow.cpp" line="2200"/>
         <source>Failed to prepare renamed item &quot;%1&quot; for compression, please check permissions and available space.</source>
-        <translation type="unfinished"></translation>
+        <translation>བསྡུས་ནས་མིང་བསྒྱུར་བའི་རྣམ་གྲངས་ "%1" གྲ་སྒྲིག་མ་གྲུབ། དབང་ཆ་དང་ལུས་པའི་ནང་སྟོང་ཞིབ་བཤེར་བྱེད་རོགས།</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2252"/>
@@ -789,17 +789,17 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2287"/>
         <source>The compressed volumes already exist</source>
-        <translation type="unfinished"></translation>
+        <translation>བསྡུས་ཟིན་པའི་ཚད་གཞི་དེ་དག་ཡོད་ཟིན།</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2291"/>
         <source>No compression support in current directory. Download the files to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>ད་ལྟའི་ཕྱོགས་ཁོངས་ནང་བསྡུས་ནས་རྒྱབ་སྐྱོར་མེད། ཡིག་ཆ་དེ་དག་ས་གནས་སྒྲིག་ཆར་ཕབ་ལེན་བྱེད་རོགས།</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2325"/>
         <source>Can&apos;t open compressed packages in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>ད་ལྟའི་ཕྱོགས་ཁོངས་ནང་བསྡུས་ཐུམ་ཁ་ཕྱེ་མི་ཐུབ། བསྡུས་ཐུམ་དེ་ས་གནས་སྒྲིག་ཆར་ཕབ་ལེན་བྱེད་རོགས།</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2335"/>
@@ -810,7 +810,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2370"/>
         <source>No extraction support in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>ད་ལྟའི་ཕྱོགས་ཁོངས་ནང་གྲོལ་ནས་རྒྱབ་སྐྱོར་མེད། བསྡུས་ཐུམ་དེ་ས་གནས་སྒྲིག་ཆར་ཕབ་ལེན་བྱེད་རོགས།</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2569"/>
@@ -1039,7 +1039,7 @@
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="37"/>
         <source>%1 task(s) in progress</source>
-        <translation>ལས་འགན1%(གང་རུང)བཀོལ་སྤྱོད་བྱེད་བཞིན་ཡོད།</translation>
+        <translation>ལས་འགན་ %1 བཀོལ་སྤྱོད་བྱེད་བཞིན་ཡོད།</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="44"/>
@@ -1107,7 +1107,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="332"/>
         <source>Speed</source>
         <comment>rename</comment>
-        <translation type="unfinished">བསྡུས་འགྲོལ་མྱུར་ཚད།</translation>
+        <translation>མགྱོགས་ཚད།</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="49"/>
@@ -1146,7 +1146,7 @@
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="119"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>མིང་བསྒྱུར་བཞིན་པ།</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="121"/>
@@ -1339,24 +1339,24 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="569"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>མིང་བསྒྱུར།</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="620"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">འདོར་བ།</translation>
+        <translation>འདོར་བ།</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="621"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">ཆོག</translation>
+        <translation>ཡིན།</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="631"/>
         <source>The name already exists</source>
-        <translation type="unfinished"></translation>
+        <translation>མིང་དེ་ཡོད་ཟིན།</translation>
     </message>
 </context>
 <context>
@@ -1448,17 +1448,17 @@
         <location filename="../src/source/mainwindow.cpp" line="3673"/>
         <location filename="../src/source/mainwindow.cpp" line="3728"/>
         <source>Open file</source>
-        <translation type="unfinished">ཡིག་ཆ་ཁ་ཕྱེ།</translation>
+        <translation>ཡིག་ཆ་ཁ་ཕྱེ་བ།</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3676"/>
         <source>Back</source>
-        <translation type="unfinished">ཕྱིར་ལོག</translation>
+        <translation>ཕྱིར་ལོག</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3732"/>
         <source>File info</source>
-        <translation type="unfinished">ཡིག་ཆའི་ཆ་འཕྲིན།</translation>
+        <translation>ཡིག་ཆའི་གནས་ཚུལ།</translation>
     </message>
 </context>
 <context>
@@ -1530,7 +1530,7 @@
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="617"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>མིང་བསྒྱུར།</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="625"/>

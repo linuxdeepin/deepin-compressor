@@ -40,12 +40,12 @@
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>Wrong password</source>
-        <translation type="unfinished">Contraseña incorrecta</translation>
+        <translation>Contraseña incorrecta</translation>
     </message>
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>The password entered is incorrect. Please try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>La contraseña introducida es incorrecta. Inténtelo de nuevo.</translation>
     </message>
 </context>
 <context>
@@ -767,13 +767,13 @@
         <location filename="../src/source/mainwindow.cpp" line="2174"/>
         <location filename="../src/source/mainwindow.cpp" line="2179"/>
         <source>Failed to create temporary directory, please check and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>No se pudo crear el directorio temporal, compruébelo e inténtelo de nuevo.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2190"/>
         <location filename="../src/source/mainwindow.cpp" line="2200"/>
         <source>Failed to prepare renamed item &quot;%1&quot; for compression, please check permissions and available space.</source>
-        <translation type="unfinished"></translation>
+        <translation>No se pudo preparar el elemento renombrado "%1" para la compresión; compruebe los permisos y el espacio disponible.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2252"/>
@@ -794,12 +794,12 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2291"/>
         <source>No compression support in current directory. Download the files to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>No hay soporte de compresión en el directorio actual. Descargue los archivos en un dispositivo local.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2325"/>
         <source>Can&apos;t open compressed packages in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>No se pueden abrir paquetes comprimidos en el directorio actual. Descargue el paquete comprimido en un dispositivo local.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2335"/>
@@ -810,7 +810,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2370"/>
         <source>No extraction support in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>No hay soporte de extracción en el directorio actual. Descargue el paquete comprimido en un dispositivo local.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2569"/>

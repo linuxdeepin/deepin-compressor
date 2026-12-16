@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="422"/>
         <source>Add files to the current archive</source>
-        <translation type="unfinished"></translation>
+        <translation>បន្ថែមឯកសារទៅប័ណ្ណសារបច្ចុប្បន្ន</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="427"/>
         <source>Use password</source>
-        <translation type="unfinished"></translation>
+        <translation>ប្រើពាក្យសម្ងាត់</translation>
     </message>
 </context>
 <context>
@@ -20,19 +20,19 @@
         <location filename="../src/source/common/calculatesizethread.cpp" line="53"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="121"/>
         <source>The original file of %1 does not exist, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>ឯកសារដើមរបស់ %1 មិនមានទេ សូមពិនិត្យ ហើយព្យាយាមម្តងទៀត</translation>
     </message>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="55"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="123"/>
         <source>%1 does not exist on the disk, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 មិនមាននៅលើឌីសទេ សូមពិនិត្យ ហើយព្យាយាមម្តងទៀត</translation>
     </message>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="64"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="132"/>
         <source>You do not have permission to compress %1</source>
-        <translation type="unfinished">អ្នកគ្មានសិទ្ធិបង្រួម %1 ទេ</translation>
+        <translation>អ្នកគ្មានសិទ្ធិបង្រួម %1 ទេ</translation>
     </message>
 </context>
 <context>
@@ -40,12 +40,12 @@
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>Wrong password</source>
-        <translation type="unfinished">លេខសំងាត់​ខុស</translation>
+        <translation>លេខសំងាត់​ខុស</translation>
     </message>
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>The password entered is incorrect. Please try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>ពាក្យសម្ងាត់ដែលបានបញ្ចូលមិនត្រឹមត្រូវ។ សូមព្យាយាមម្តងទៀត។</translation>
     </message>
 </context>
 <context>
@@ -72,7 +72,7 @@
         <location filename="../src/source/page/compresspage.cpp" line="106"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">យល់ព្រម</translation>
+        <translation>យល់ព្រម</translation>
     </message>
 </context>
 <context>
@@ -101,7 +101,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="226"/>
         <source>CPU threads</source>
-        <translation type="unfinished"></translation>
+        <translation>ខ្សែស្រឡាយ CPU</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="228"/>
@@ -122,7 +122,7 @@
         <location filename="../src/source/page/compresssettingpage.cpp" line="234"/>
         <source>Compress</source>
         <comment>button</comment>
-        <translation type="unfinished">បង្រួម</translation>
+        <translation>បង្ហាប់</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
@@ -157,22 +157,22 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>Single thread</source>
-        <translation type="unfinished"></translation>
+        <translation>ខ្សែស្រឡាយតែមួយ</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>2 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>2 ខ្សែស្រឡាយ</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>4 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>4 ខ្សែស្រឡាយ</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>8 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>8 ខ្សែស្រឡាយ</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="270"/>
@@ -187,7 +187,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="285"/>
         <source>Enter up to %1 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>បញ្ចូលបានរហូតដល់ %1 តួអក្សរ</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="306"/>
@@ -228,7 +228,7 @@
         <location filename="../src/source/page/compresssettingpage.cpp" line="637"/>
         <location filename="../src/source/page/compresssettingpage.cpp" line="665"/>
         <source>%1 does not exist on the disk, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 មិនមាននៅលើឌីសទេ សូមពិនិត្យ ហើយព្យាយាមម្តងទៀត</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="643"/>
@@ -239,25 +239,25 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="663"/>
         <source>The original file of %1 does not exist, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>ឯកសារដើមរបស់ %1 មិនមានទេ សូមពិនិត្យ ហើយព្យាយាមម្តងទៀត</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="698"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">យល់ព្រម</translation>
+        <translation>យល់ព្រម</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">បោះបង់</translation>
+        <translation>បោះបង់</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">ជំនួស</translation>
+        <translation>ជំនួស</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="846"/>
@@ -267,12 +267,12 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="866"/>
         <source>The name is the same as that of the compressed archive, please use another one</source>
-        <translation type="unfinished"></translation>
+        <translation>ឈ្មោះដូចនឹងប័ណ្ណសារដែលបានបង្ហាប់ សូមប្រើឈ្មោះផ្សេង</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="874"/>
         <source>The password for ZIP volumes cannot be in Chinese</source>
-        <translation type="unfinished"></translation>
+        <translation>ពាក្យសម្ងាត់សម្រាប់ភាគ ZIP មិនអាចជាភាសាចិនបានទេ</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
@@ -282,7 +282,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="978"/>
         <source>Only Chinese and English characters and some symbols are supported</source>
-        <translation type="unfinished"></translation>
+        <translation>គាំទ្រតែអក្សរចិន និងអង់គ្លេស និងនិមិត្តសញ្ញាមួយចំនួនប៉ុណ្ណោះ</translation>
     </message>
 </context>
 <context>
@@ -295,7 +295,7 @@
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="293"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>ប្តូរឈ្មោះ</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="298"/>
@@ -323,19 +323,19 @@
         <location filename="../src/source/tree/compressview.cpp" line="464"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">បោះបង់</translation>
+        <translation>បោះបង់</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="348"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">បញ្ជាក់</translation>
+        <translation>បញ្ជាក់</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="465"/>
         <source>Add</source>
         <comment>button</comment>
-        <translation type="unfinished">បន្ថែម</translation>
+        <translation>បន្ថែម</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="463"/>
@@ -364,13 +364,13 @@
         <location filename="../src/source/dialog/popupdialog.cpp" line="328"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">បោះបង់</translation>
+        <translation>បោះបង់</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="329"/>
         <source>Convert</source>
         <comment>button</comment>
-        <translation type="unfinished">បំលែង</translation>
+        <translation>បំលែង</translation>
     </message>
 </context>
 <context>
@@ -398,7 +398,7 @@
         <location filename="../src/source/page/failurepage.cpp" line="89"/>
         <source>Retry</source>
         <comment>button</comment>
-        <translation type="unfinished">ព្យាយាមម្តងទៀត</translation>
+        <translation>ព្យាយាមម្តងទៀត</translation>
     </message>
     <message>
         <location filename="../src/source/page/failurepage.cpp" line="92"/>
@@ -424,18 +424,18 @@
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="510"/>
         <source>The archive is damaged</source>
-        <translation type="unfinished"></translation>
+        <translation>ប័ណ្ណសារមានការខូចខាត</translation>
     </message>
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="513"/>
         <source>Open as read-only</source>
-        <translation type="unfinished"></translation>
+        <translation>បើកជាម៉ូដអានតែប៉ុណ្ណោះ</translation>
     </message>
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="514"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">បោះបង់</translation>
+        <translation>បោះបង់</translation>
     </message>
 </context>
 <context>
@@ -486,7 +486,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="386"/>
         <source>Updating comments</source>
-        <translation type="unfinished"></translation>
+        <translation>កំពុងធ្វើបច្ចុប្បន្នភាពមតិយោបល់</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="553"/>
@@ -494,44 +494,44 @@
         <location filename="../src/source/mainwindow.cpp" line="2309"/>
         <location filename="../src/source/mainwindow.cpp" line="2338"/>
         <source>Plugin error</source>
-        <translation type="unfinished"></translation>
+        <translation>កំហុសកម្មវិធីដោត</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1375"/>
         <source>Adding successful</source>
-        <translation type="unfinished"></translation>
+        <translation>ការបន្ថែមបានជោគជ័យ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1407"/>
         <location filename="../src/source/mainwindow.cpp" line="2362"/>
         <source>No data in it</source>
-        <translation type="unfinished"></translation>
+        <translation>គ្មានទិន្នន័យនៅក្នុងវា</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1613"/>
         <source>Adding canceled</source>
-        <translation type="unfinished"></translation>
+        <translation>ការបន្ថែមត្រូវបានបោះបង់</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1721"/>
         <source>Adding failed</source>
-        <translation type="unfinished"></translation>
+        <translation>ការបន្ថែមបានបរាជ័យ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1778"/>
         <source>Extraction failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>ការស្រង់ចេញបានបរាជ័យ៖ ឈ្មោះឯកសារវែងពេក</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1814"/>
         <location filename="../src/source/mainwindow.cpp" line="2358"/>
         <source>Failed to create &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>បង្កើត "%1" បានបរាជ័យ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1940"/>
         <source>Open failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>ការបើកបានបរាជ័យ៖ ឈ្មោះឯកសារវែងពេក</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2248"/>
@@ -541,46 +541,46 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2254"/>
         <source>The file name is too long, so the first 60 characters have been intercepted as the file name.</source>
-        <translation type="unfinished"></translation>
+        <translation>ឈ្មោះឯកសារវែងពេក ដូច្នេះតួអក្សរដំបូង 60 ត្រូវបានយកមកជាឈ្មោះឯកសារ។</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2283"/>
         <location filename="../src/source/mainwindow.cpp" line="2366"/>
         <source>Insufficient disk space</source>
-        <translation type="unfinished"></translation>
+        <translation>ទំហំឌីសមិនគ្រប់គ្រាន់</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2321"/>
         <location filename="../src/source/mainwindow.cpp" line="2346"/>
         <source>Some volumes are missing</source>
-        <translation type="unfinished"></translation>
+        <translation>ភាគមួយចំនួនបាត់</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2350"/>
         <source>Wrong password, please retry</source>
-        <translation type="unfinished"></translation>
+        <translation>ពាក្យសម្ងាត់ខុស សូមព្យាយាមម្តងទៀត</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2295"/>
         <location filename="../src/source/mainwindow.cpp" line="2354"/>
         <location filename="../src/source/mainwindow.cpp" line="2382"/>
         <source>The file name is too long. Keep the name within 60 characters please.</source>
-        <translation type="unfinished"></translation>
+        <translation>ឈ្មោះឯកសារវែងពេក។ សូមរក្សាឈ្មោះក្នុងរង្វង់ 60 តួអក្សរ។</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2379"/>
         <source>Conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>ការបំលែងបានបរាជ័យ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2577"/>
         <source>Select file</source>
-        <translation type="unfinished"></translation>
+        <translation>ជ្រើសឯកសារ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3491"/>
         <source>Enter up to %1 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>បញ្ចូលបានរហូតដល់ %1 តួអក្សរ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3366"/>
@@ -644,17 +644,17 @@
         <location filename="../src/source/mainwindow.cpp" line="1508"/>
         <location filename="../src/source/mainwindow.cpp" line="1524"/>
         <source>Updating, please wait...</source>
-        <translation type="unfinished"></translation>
+        <translation>កំពុងធ្វើបច្ចុប្បន្នភាព សូមរង់ចាំ...</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1809"/>
         <source>File name too long</source>
-        <translation type="unfinished"></translation>
+        <translation>ឈ្មោះឯកសារវែងពេក</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2279"/>
         <source>Failed to create file</source>
-        <translation type="unfinished"></translation>
+        <translation>បង្កើតឯកសារបានបរាជ័យ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2272"/>
@@ -665,7 +665,7 @@
         <location filename="../src/source/mainwindow.cpp" line="2718"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">ជំនួស</translation>
+        <translation>ជំនួស</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2782"/>
@@ -691,7 +691,7 @@
         <location filename="../src/source/mainwindow.cpp" line="662"/>
         <location filename="../src/source/mainwindow.cpp" line="695"/>
         <source>The file format is not supported by Archive Manager</source>
-        <translation type="unfinished"></translation>
+        <translation>ទ្រង់ទ្រាយឯកសារមិនត្រូវបានគាំទ្រដោយអ្នកគ្រប់គ្រងប័ណ្ណសារទេ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="165"/>
@@ -709,18 +709,18 @@
         <location filename="../src/source/mainwindow.cpp" line="3041"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">យល់ព្រម</translation>
+        <translation>យល់ព្រម</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="372"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>កំពុងប្តូរឈ្មោះ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="488"/>
         <location filename="../src/source/mainwindow.cpp" line="653"/>
         <source>You do not have permission to load %1</source>
-        <translation type="unfinished"></translation>
+        <translation>អ្នកគ្មានសិទ្ធិផ្ទុក %1 ទេ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="619"/>
@@ -729,19 +729,19 @@
         <location filename="../src/source/mainwindow.cpp" line="3212"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">បោះបង់</translation>
+        <translation>បោះបង់</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="619"/>
         <location filename="../src/source/mainwindow.cpp" line="1484"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">បញ្ជាក់</translation>
+        <translation>បញ្ជាក់</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="647"/>
         <source>No such file or directory</source>
-        <translation type="unfinished"></translation>
+        <translation>មិនមានឯកសារឬថតឯកសារបែបនេះទេ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1423"/>
@@ -753,7 +753,7 @@
         <location filename="../src/source/mainwindow.cpp" line="1634"/>
         <source>Extraction canceled</source>
         <comment>取消提取</comment>
-        <translation type="unfinished"></translation>
+        <translation>ការស្រង់ចេញត្រូវបានបោះបង់</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1799"/>
@@ -761,19 +761,19 @@
         <location filename="../src/source/mainwindow.cpp" line="2313"/>
         <location filename="../src/source/mainwindow.cpp" line="2342"/>
         <source>The archive is damaged</source>
-        <translation type="unfinished"></translation>
+        <translation>ប័ណ្ណសារមានការខូចខាត</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2174"/>
         <location filename="../src/source/mainwindow.cpp" line="2179"/>
         <source>Failed to create temporary directory, please check and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>បង្កើតថតឯកសារបណ្តោះអាសន្នបានបរាជ័យ សូមពិនិត្យ ហើយព្យាយាមម្តងទៀត។</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2190"/>
         <location filename="../src/source/mainwindow.cpp" line="2200"/>
         <source>Failed to prepare renamed item &quot;%1&quot; for compression, please check permissions and available space.</source>
-        <translation type="unfinished"></translation>
+        <translation>បរាជ័យក្នុងការរៀបចំធាតុដែលបានប្តូរឈ្មោះ "%1" សម្រាប់ការបង្ហាប់ សូមពិនិត្យសិទ្ធិ និងទំហំទំនេរ។</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2252"/>
@@ -789,17 +789,17 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2287"/>
         <source>The compressed volumes already exist</source>
-        <translation type="unfinished"></translation>
+        <translation>ភាគដែលបានបង្ហាប់មានរួចហើយ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2291"/>
         <source>No compression support in current directory. Download the files to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>គ្មានការគាំទ្រការបង្ហាប់នៅក្នុងថតបច្ចុប្បន្នទេ។ សូមទាញយកឯកសារទៅឧបករណ៍មូលដ្ឋាន។</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2325"/>
         <source>Can&apos;t open compressed packages in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>មិនអាចបើកកញ្ចប់ដែលបានបង្ហាប់នៅក្នុងថតបច្ចុប្បន្នបានទេ។ សូមទាញយកកញ្ចប់ដែលបានបង្ហាប់ទៅឧបករណ៍មូលដ្ឋាន។</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2335"/>
@@ -810,7 +810,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2370"/>
         <source>No extraction support in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>គ្មានការគាំទ្រការស្រង់ចេញនៅក្នុងថតបច្ចុប្បន្នទេ។ សូមទាញយកកញ្ចប់ដែលបានបង្ហាប់ទៅឧបករណ៍មូលដ្ឋាន។</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2569"/>
@@ -840,7 +840,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2710"/>
         <source>The name is the same as that of the compressed archive, please use another one</source>
-        <translation type="unfinished"></translation>
+        <translation>ឈ្មោះដូចនឹងប័ណ្ណសារដែលបានបង្ហាប់ សូមប្រើឈ្មោះផ្សេង</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2718"/>
@@ -850,18 +850,18 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2861"/>
         <source>You cannot add the archive to itself</source>
-        <translation type="unfinished">អ្នកមិនអាចបន្ថែមប័ណ្ណសារទៅខ្លួនវាបានទេ</translation>
+        <translation>អ្នកមិនអាចបន្ថែមប័ណ្ណសារទៅខ្លួនវាបានទេ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2876"/>
         <source>You cannot add files to archives in this file type</source>
-        <translation type="unfinished"></translation>
+        <translation>អ្នកមិនអាចបន្ថែមឯកសារទៅប័ណ្ណសារក្នុងប្រភេទឯកសារនេះបានទេ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3212"/>
         <source>Update</source>
         <comment>button</comment>
-        <translation type="unfinished">ធ្វើបច្ចុប្បន្នភាព</translation>
+        <translation>ធ្វើបច្ចុប្បន្នភាព</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3390"/>
@@ -994,13 +994,13 @@
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="288"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">បោះបង់</translation>
+        <translation>បោះបង់</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="289"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">បញ្ជាក់</translation>
+        <translation>បញ្ជាក់</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="293"/>
@@ -1026,12 +1026,12 @@
     <message>
         <location filename="../src/source/tree/treeheaderview.cpp" line="37"/>
         <source>Current path:</source>
-        <translation type="unfinished"></translation>
+        <translation>ទីតាំងបច្ចុប្បន្ន៖</translation>
     </message>
     <message>
         <location filename="../src/source/tree/treeheaderview.cpp" line="45"/>
         <source>Back to: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>ត្រឡប់ទៅ៖ %1</translation>
     </message>
 </context>
 <context>
@@ -1062,13 +1062,13 @@
         <location filename="../src/source/dialog/progressdialog.cpp" line="179"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">បោះបង់</translation>
+        <translation>បោះបង់</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="179"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">បញ្ជាក់</translation>
+        <translation>បញ្ជាក់</translation>
     </message>
 </context>
 <context>
@@ -1107,7 +1107,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="332"/>
         <source>Speed</source>
         <comment>rename</comment>
-        <translation type="unfinished">ល្បឿន</translation>
+        <translation>ល្បឿន</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="49"/>
@@ -1146,7 +1146,7 @@
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="119"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>កំពុងប្តូរឈ្មោះ</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="121"/>
@@ -1170,37 +1170,37 @@
         <location filename="../src/source/page/progresspage.cpp" line="364"/>
         <source>Pause</source>
         <comment>button</comment>
-        <translation type="unfinished">ផ្អាក</translation>
+        <translation>ផ្អាក</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="177"/>
         <location filename="../src/source/page/progresspage.cpp" line="393"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">បោះបង់</translation>
+        <translation>បោះបង់</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="165"/>
         <location filename="../src/source/page/progresspage.cpp" line="360"/>
         <source>Continue</source>
         <comment>button</comment>
-        <translation type="unfinished">បន្ត</translation>
+        <translation>បន្ត</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="393"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">បញ្ជាក់</translation>
+        <translation>បញ្ជាក់</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="382"/>
         <source>Are you sure you want to stop the decompression?</source>
-        <translation type="unfinished"></translation>
+        <translation>តើអ្នកពិតជាចង់បញ្ឈប់ការបំបែកបង្ហាប់មែនទេ?</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="384"/>
         <source>Are you sure you want to stop the deletion?</source>
-        <translation type="unfinished"></translation>
+        <translation>តើអ្នកពិតជាចង់បញ្ឈប់ការលុបមែនទេ?</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="380"/>
@@ -1287,13 +1287,13 @@
         <location filename="../3rdparty/interface/queries.cpp" line="229"/>
         <source>Skip</source>
         <comment>button</comment>
-        <translation type="unfinished">រំលង</translation>
+        <translation>រំលង</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="193"/>
         <source>Merge</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>បញ្ចូលគ្នា</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="196"/>
@@ -1306,26 +1306,26 @@
         <location filename="../3rdparty/interface/queries.cpp" line="230"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">ជំនួស</translation>
+        <translation>ជំនួស</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="467"/>
         <location filename="../3rdparty/interface/queries.cpp" line="390"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">បោះបង់</translation>
+        <translation>បោះបង់</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="468"/>
         <location filename="../3rdparty/interface/queries.cpp" line="391"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">យល់ព្រម</translation>
+        <translation>យល់ព្រម</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="190"/>
         <source>Another folder with the same name already exists, replace it?</source>
-        <translation type="unfinished"></translation>
+        <translation>ថតឯកសារមួយទៀតដែលមានឈ្មោះដូចគ្នាមានរួចហើយ ជំនួសវា?</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="202"/>
@@ -1339,24 +1339,24 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="569"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>ប្តូរឈ្មោះ</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="620"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">បោះបង់</translation>
+        <translation>បោះបង់</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="621"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">យល់ព្រម</translation>
+        <translation>យល់ព្រម</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="631"/>
         <source>The name already exists</source>
-        <translation type="unfinished"></translation>
+        <translation>ឈ្មោះមានរួចហើយ</translation>
     </message>
 </context>
 <context>
@@ -1376,7 +1376,7 @@
         <location filename="../src/source/dialog/settingdialog.cpp" line="108"/>
         <source>Select All</source>
         <comment>button</comment>
-        <translation type="unfinished">ជ្រើស​យក​ទាំងអស់</translation>
+        <translation>ជ្រើស​យក​ទាំងអស់</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="110"/>
@@ -1448,17 +1448,17 @@
         <location filename="../src/source/mainwindow.cpp" line="3673"/>
         <location filename="../src/source/mainwindow.cpp" line="3728"/>
         <source>Open file</source>
-        <translation type="unfinished">បើក​ឯកសារ</translation>
+        <translation>បើក​ឯកសារ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3676"/>
         <source>Back</source>
-        <translation type="unfinished">ថយក្រោយ</translation>
+        <translation>ថយក្រោយ</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3732"/>
         <source>File info</source>
-        <translation type="unfinished">ព័ត៌មានឯកសារ</translation>
+        <translation>ព័ត៌មានឯកសារ</translation>
     </message>
 </context>
 <context>
@@ -1474,7 +1474,7 @@
         <location filename="../src/source/page/uncompresspage.cpp" line="106"/>
         <source>Extract</source>
         <comment>button</comment>
-        <translation type="unfinished">ស្រង់ចេញ</translation>
+        <translation>ស្រង់ចេញ</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="182"/>
@@ -1490,7 +1490,7 @@
         <location filename="../src/source/page/uncompresspage.cpp" line="188"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">យល់ព្រម</translation>
+        <translation>យល់ព្រម</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="202"/>
@@ -1509,7 +1509,7 @@
         <location filename="../src/source/tree/uncompressview.cpp" line="385"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">យល់ព្រម</translation>
+        <translation>យល់ព្រម</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="611"/>
@@ -1530,7 +1530,7 @@
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="617"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>ប្តូរឈ្មោះ</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="625"/>
@@ -1552,13 +1552,13 @@
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">បោះបង់</translation>
+        <translation>បោះបង់</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">បញ្ជាក់</translation>
+        <translation>បញ្ជាក់</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>

@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="422"/>
         <source>Add files to the current archive</source>
-        <translation type="unfinished"></translation>
+        <translation>現在のアーカイブにファイルを追加</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="427"/>
         <source>Use password</source>
-        <translation type="unfinished"></translation>
+        <translation>パスワードを使用</translation>
     </message>
 </context>
 <context>
@@ -20,19 +20,19 @@
         <location filename="../src/source/common/calculatesizethread.cpp" line="53"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="121"/>
         <source>The original file of %1 does not exist, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 の元ファイルが存在しません。確認して再試行してください</translation>
     </message>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="55"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="123"/>
         <source>%1 does not exist on the disk, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 はディスク上に存在しません。確認して再試行してください</translation>
     </message>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="64"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="132"/>
         <source>You do not have permission to compress %1</source>
-        <translation type="unfinished">%1を圧縮する権限がありません</translation>
+        <translation>%1を圧縮する権限がありません</translation>
     </message>
 </context>
 <context>
@@ -40,12 +40,12 @@
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>Wrong password</source>
-        <translation type="unfinished">パスワードが違います</translation>
+        <translation>パスワードが違います</translation>
     </message>
     <message>
         <location filename="../3rdparty/clirarplugin/clirarplugin.cpp" line="294"/>
         <source>The password entered is incorrect. Please try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>入力したパスワードが正しくありません。もう一度お試しください。</translation>
     </message>
 </context>
 <context>
@@ -53,7 +53,7 @@
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="219"/>
         <source>Updating the comment...</source>
-        <translation type="unfinished"></translation>
+        <translation>コメントを更新中...</translation>
     </message>
 </context>
 <context>
@@ -72,7 +72,7 @@
         <location filename="../src/source/page/compresspage.cpp" line="106"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -91,7 +91,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="221"/>
         <source>Compression method</source>
-        <translation type="unfinished"></translation>
+        <translation>圧縮方式</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="224"/>
@@ -101,7 +101,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="226"/>
         <source>CPU threads</source>
-        <translation type="unfinished"></translation>
+        <translation>CPU スレッド</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="228"/>
@@ -116,63 +116,63 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="232"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>コメント</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="234"/>
         <source>Compress</source>
         <comment>button</comment>
-        <translation type="unfinished">圧縮</translation>
+        <translation>圧縮</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Store</source>
-        <translation type="unfinished"></translation>
+        <translation>無圧縮</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Fastest</source>
-        <translation type="unfinished"></translation>
+        <translation>最速</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Fast</source>
-        <translation type="unfinished"></translation>
+        <translation>高速</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Normal</source>
-        <translation type="unfinished"></translation>
+        <translation>標準</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Good</source>
-        <translation type="unfinished"></translation>
+        <translation>正常</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="253"/>
         <source>Best</source>
-        <translation type="unfinished"></translation>
+        <translation>最高</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>Single thread</source>
-        <translation type="unfinished"></translation>
+        <translation>1 スレッド</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>2 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>2 スレッド</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>4 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>4 スレッド</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="260"/>
         <source>8 threads</source>
-        <translation type="unfinished"></translation>
+        <translation>8 スレッド</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="270"/>
@@ -187,7 +187,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="285"/>
         <source>Enter up to %1 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 文字まで入力してください</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="306"/>
@@ -228,7 +228,7 @@
         <location filename="../src/source/page/compresssettingpage.cpp" line="637"/>
         <location filename="../src/source/page/compresssettingpage.cpp" line="665"/>
         <source>%1 does not exist on the disk, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 はディスク上に存在しません。確認して再試行してください</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="643"/>
@@ -239,25 +239,25 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="663"/>
         <source>The original file of %1 does not exist, please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 の元ファイルが存在しません。確認して再試行してください</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="698"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">キャンセル</translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">置き換え</translation>
+        <translation>置き換え</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="846"/>
@@ -267,12 +267,12 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="866"/>
         <source>The name is the same as that of the compressed archive, please use another one</source>
-        <translation type="unfinished"></translation>
+        <translation>圧縮アーカイブと同じ名前です。別の名前を使用してください</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="874"/>
         <source>The password for ZIP volumes cannot be in Chinese</source>
-        <translation type="unfinished"></translation>
+        <translation>ZIP 分割のパスワードに中国語は使用できません</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="938"/>
@@ -282,7 +282,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="978"/>
         <source>Only Chinese and English characters and some symbols are supported</source>
-        <translation type="unfinished"></translation>
+        <translation>中国語と英語の文字といくつかの記号のみ使用できます</translation>
     </message>
 </context>
 <context>
@@ -295,7 +295,7 @@
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="293"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>名前を変更</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="298"/>
@@ -323,19 +323,19 @@
         <location filename="../src/source/tree/compressview.cpp" line="464"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">キャンセル</translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="348"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">確定</translation>
+        <translation>確定</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="465"/>
         <source>Add</source>
         <comment>button</comment>
-        <translation type="unfinished">追加</translation>
+        <translation>追加</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="463"/>
@@ -364,13 +364,13 @@
         <location filename="../src/source/dialog/popupdialog.cpp" line="328"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">キャンセル</translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="329"/>
         <source>Convert</source>
         <comment>button</comment>
-        <translation type="unfinished">変換</translation>
+        <translation>変換</translation>
     </message>
 </context>
 <context>
@@ -398,7 +398,7 @@
         <location filename="../src/source/page/failurepage.cpp" line="89"/>
         <source>Retry</source>
         <comment>button</comment>
-        <translation type="unfinished">再試行</translation>
+        <translation>再試行</translation>
     </message>
     <message>
         <location filename="../src/source/page/failurepage.cpp" line="92"/>
@@ -424,18 +424,18 @@
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="510"/>
         <source>The archive is damaged</source>
-        <translation type="unfinished"></translation>
+        <translation>アーカイブが破損しています</translation>
     </message>
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="513"/>
         <source>Open as read-only</source>
-        <translation type="unfinished"></translation>
+        <translation>読み取り専用で開く</translation>
     </message>
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="514"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">キャンセル</translation>
+        <translation>キャンセル</translation>
     </message>
 </context>
 <context>
@@ -486,7 +486,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="386"/>
         <source>Updating comments</source>
-        <translation type="unfinished"></translation>
+        <translation>コメントを更新中</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="553"/>
@@ -494,44 +494,44 @@
         <location filename="../src/source/mainwindow.cpp" line="2309"/>
         <location filename="../src/source/mainwindow.cpp" line="2338"/>
         <source>Plugin error</source>
-        <translation type="unfinished"></translation>
+        <translation>プラグインエラー</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1375"/>
         <source>Adding successful</source>
-        <translation type="unfinished"></translation>
+        <translation>追加しました</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1407"/>
         <location filename="../src/source/mainwindow.cpp" line="2362"/>
         <source>No data in it</source>
-        <translation type="unfinished"></translation>
+        <translation>データがありません</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1613"/>
         <source>Adding canceled</source>
-        <translation type="unfinished"></translation>
+        <translation>追加をキャンセルしました</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1721"/>
         <source>Adding failed</source>
-        <translation type="unfinished"></translation>
+        <translation>追加に失敗しました</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1778"/>
         <source>Extraction failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>展開に失敗しました: ファイル名が長すぎます</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1814"/>
         <location filename="../src/source/mainwindow.cpp" line="2358"/>
         <source>Failed to create &quot;%1&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>"%1" の作成に失敗しました</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1940"/>
         <source>Open failed: the file name is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>開くのに失敗しました: ファイル名が長すぎます</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2248"/>
@@ -541,51 +541,51 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2254"/>
         <source>The file name is too long, so the first 60 characters have been intercepted as the file name.</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイル名が長すぎるため、最初の 60 文字をファイル名として切り詰めました。</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2283"/>
         <location filename="../src/source/mainwindow.cpp" line="2366"/>
         <source>Insufficient disk space</source>
-        <translation type="unfinished"></translation>
+        <translation>ディスク容量が不足しています</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2321"/>
         <location filename="../src/source/mainwindow.cpp" line="2346"/>
         <source>Some volumes are missing</source>
-        <translation type="unfinished"></translation>
+        <translation>一部の分割ファイルが見つかりません</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2350"/>
         <source>Wrong password, please retry</source>
-        <translation type="unfinished"></translation>
+        <translation>パスワードが正しくありません。再試行してください</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2295"/>
         <location filename="../src/source/mainwindow.cpp" line="2354"/>
         <location filename="../src/source/mainwindow.cpp" line="2382"/>
         <source>The file name is too long. Keep the name within 60 characters please.</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイル名が長すぎます。60 文字以内で指定してください。</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2379"/>
         <source>Conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>変換に失敗しました</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2577"/>
         <source>Select file</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイルを選択</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3491"/>
         <source>Enter up to %1 characters</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 文字まで入力してください</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3366"/>
         <source>File info</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイル情報</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1484"/>
@@ -644,17 +644,17 @@
         <location filename="../src/source/mainwindow.cpp" line="1508"/>
         <location filename="../src/source/mainwindow.cpp" line="1524"/>
         <source>Updating, please wait...</source>
-        <translation type="unfinished"></translation>
+        <translation>更新中です。お待ちください...</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1809"/>
         <source>File name too long</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイル名が長すぎます</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2279"/>
         <source>Failed to create file</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイルの作成に失敗しました</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2272"/>
@@ -665,7 +665,7 @@
         <location filename="../src/source/mainwindow.cpp" line="2718"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">置き換え</translation>
+        <translation>置き換え</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2782"/>
@@ -675,7 +675,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2306"/>
         <source>Open failed</source>
-        <translation type="unfinished"></translation>
+        <translation>開くのに失敗しました</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1717"/>
@@ -691,7 +691,7 @@
         <location filename="../src/source/mainwindow.cpp" line="662"/>
         <location filename="../src/source/mainwindow.cpp" line="695"/>
         <source>The file format is not supported by Archive Manager</source>
-        <translation type="unfinished"></translation>
+        <translation>このファイル形式はアーカイブマネージャーでサポートされていません</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="165"/>
@@ -709,18 +709,18 @@
         <location filename="../src/source/mainwindow.cpp" line="3041"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="372"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>名前を変更中</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="488"/>
         <location filename="../src/source/mainwindow.cpp" line="653"/>
         <source>You do not have permission to load %1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 を読み込む権限がありません</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="619"/>
@@ -729,19 +729,19 @@
         <location filename="../src/source/mainwindow.cpp" line="3212"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">キャンセル</translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="619"/>
         <location filename="../src/source/mainwindow.cpp" line="1484"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">確定</translation>
+        <translation>確定</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="647"/>
         <source>No such file or directory</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイルまたはディレクトリが存在しません</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1423"/>
@@ -753,7 +753,7 @@
         <location filename="../src/source/mainwindow.cpp" line="1634"/>
         <source>Extraction canceled</source>
         <comment>取消提取</comment>
-        <translation type="unfinished"></translation>
+        <translation>展開をキャンセルしました</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1799"/>
@@ -761,19 +761,19 @@
         <location filename="../src/source/mainwindow.cpp" line="2313"/>
         <location filename="../src/source/mainwindow.cpp" line="2342"/>
         <source>The archive is damaged</source>
-        <translation type="unfinished"></translation>
+        <translation>アーカイブが破損しています</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2174"/>
         <location filename="../src/source/mainwindow.cpp" line="2179"/>
         <source>Failed to create temporary directory, please check and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>一時ディレクトリの作成に失敗しました。確認して再試行してください。</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2190"/>
         <location filename="../src/source/mainwindow.cpp" line="2200"/>
         <source>Failed to prepare renamed item &quot;%1&quot; for compression, please check permissions and available space.</source>
-        <translation type="unfinished"></translation>
+        <translation>名前を変更した項目 "%1" を圧縮用に準備できませんでした。権限と空き領域を確認してください。</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2252"/>
@@ -789,17 +789,17 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2287"/>
         <source>The compressed volumes already exist</source>
-        <translation type="unfinished"></translation>
+        <translation>圧縮された分割ファイルは既に存在します</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2291"/>
         <source>No compression support in current directory. Download the files to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>現在のディレクトリでは圧縮がサポートされていません。ファイルをローカルデバイスにダウンロードしてください。</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2325"/>
         <source>Can&apos;t open compressed packages in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>現在のディレクトリでは圧縮パッケージを開けません。圧縮パッケージをローカルデバイスにダウンロードしてください。</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2335"/>
@@ -810,7 +810,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2370"/>
         <source>No extraction support in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"></translation>
+        <translation>現在のディレクトリでは展開がサポートされていません。圧縮パッケージをローカルデバイスにダウンロードしてください。</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2569"/>
@@ -840,33 +840,33 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2710"/>
         <source>The name is the same as that of the compressed archive, please use another one</source>
-        <translation type="unfinished"></translation>
+        <translation>圧縮アーカイブと同じ名前です。別の名前を使用してください</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2718"/>
         <source>Another file with the same name already exists, replace it?</source>
-        <translation type="unfinished">同じ名前の別ファイルが既に存在します。置き換えますか？</translation>
+        <translation>同じ名前の別ファイルが既に存在します。置き換えますか？</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2861"/>
         <source>You cannot add the archive to itself</source>
-        <translation type="unfinished">アーカイブに本体を追加することはできません</translation>
+        <translation>アーカイブに本体を追加することはできません</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2876"/>
         <source>You cannot add files to archives in this file type</source>
-        <translation type="unfinished"></translation>
+        <translation>このファイル形式のアーカイブにファイルを追加することはできません</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3212"/>
         <source>Update</source>
         <comment>button</comment>
-        <translation type="unfinished">更新</translation>
+        <translation>更新</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3390"/>
         <source>Basic info</source>
-        <translation type="unfinished"></translation>
+        <translation>基本情報</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3406"/>
@@ -881,17 +881,17 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3408"/>
         <source>Location</source>
-        <translation type="unfinished"></translation>
+        <translation>場所</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3409"/>
         <source>Time created</source>
-        <translation type="unfinished"></translation>
+        <translation>作成日時</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3410"/>
         <source>Time accessed</source>
-        <translation type="unfinished"></translation>
+        <translation>アクセス日時</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3411"/>
@@ -906,7 +906,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3452"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>コメント</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="692"/>
@@ -994,13 +994,13 @@
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="288"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">キャンセル</translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="289"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">確定</translation>
+        <translation>確定</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/openwithdialog/openwithdialog.cpp" line="293"/>
@@ -1026,12 +1026,12 @@
     <message>
         <location filename="../src/source/tree/treeheaderview.cpp" line="37"/>
         <source>Current path:</source>
-        <translation type="unfinished"></translation>
+        <translation>現在のパス:</translation>
     </message>
     <message>
         <location filename="../src/source/tree/treeheaderview.cpp" line="45"/>
         <source>Back to: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>戻る: %1</translation>
     </message>
 </context>
 <context>
@@ -1062,13 +1062,13 @@
         <location filename="../src/source/dialog/progressdialog.cpp" line="179"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">キャンセル</translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/progressdialog.cpp" line="179"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">確定</translation>
+        <translation>確定</translation>
     </message>
 </context>
 <context>
@@ -1107,7 +1107,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="332"/>
         <source>Speed</source>
         <comment>rename</comment>
-        <translation type="unfinished">速度</translation>
+        <translation>速度</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="49"/>
@@ -1146,7 +1146,7 @@
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="119"/>
         <source>Renaming</source>
-        <translation type="unfinished"></translation>
+        <translation>名前を変更中</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="121"/>
@@ -1157,7 +1157,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="123"/>
         <location filename="../src/source/page/progresspage.cpp" line="142"/>
         <source>Updating the comment...</source>
-        <translation type="unfinished"></translation>
+        <translation>コメントを更新中...</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="125"/>
@@ -1170,37 +1170,37 @@
         <location filename="../src/source/page/progresspage.cpp" line="364"/>
         <source>Pause</source>
         <comment>button</comment>
-        <translation type="unfinished">一時停止</translation>
+        <translation>一時停止</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="177"/>
         <location filename="../src/source/page/progresspage.cpp" line="393"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">キャンセル</translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="165"/>
         <location filename="../src/source/page/progresspage.cpp" line="360"/>
         <source>Continue</source>
         <comment>button</comment>
-        <translation type="unfinished">続行</translation>
+        <translation>続ける</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="393"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">確定</translation>
+        <translation>確定</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="382"/>
         <source>Are you sure you want to stop the decompression?</source>
-        <translation type="unfinished"></translation>
+        <translation>展開を停止してもよろしいですか?</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="384"/>
         <source>Are you sure you want to stop the deletion?</source>
-        <translation type="unfinished"></translation>
+        <translation>削除を停止してもよろしいですか?</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="380"/>
@@ -1287,13 +1287,13 @@
         <location filename="../3rdparty/interface/queries.cpp" line="229"/>
         <source>Skip</source>
         <comment>button</comment>
-        <translation type="unfinished">スキップ</translation>
+        <translation>スキップ</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="193"/>
         <source>Merge</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>結合</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="196"/>
@@ -1306,26 +1306,26 @@
         <location filename="../3rdparty/interface/queries.cpp" line="230"/>
         <source>Replace</source>
         <comment>button</comment>
-        <translation type="unfinished">置き換え</translation>
+        <translation>置き換え</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="467"/>
         <location filename="../3rdparty/interface/queries.cpp" line="390"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">キャンセル</translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="468"/>
         <location filename="../3rdparty/interface/queries.cpp" line="391"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="190"/>
         <source>Another folder with the same name already exists, replace it?</source>
-        <translation type="unfinished"></translation>
+        <translation>同じ名前の別のフォルダーが既に存在します。置き換えますか?</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="202"/>
@@ -1339,24 +1339,24 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="569"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>名前を変更</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="620"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">キャンセル</translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="621"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="631"/>
         <source>The name already exists</source>
-        <translation type="unfinished"></translation>
+        <translation>名前は既に存在します</translation>
     </message>
 </context>
 <context>
@@ -1376,7 +1376,7 @@
         <location filename="../src/source/dialog/settingdialog.cpp" line="108"/>
         <source>Select All</source>
         <comment>button</comment>
-        <translation type="unfinished">すべて選択</translation>
+        <translation>すべて選択</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="110"/>
@@ -1448,17 +1448,17 @@
         <location filename="../src/source/mainwindow.cpp" line="3673"/>
         <location filename="../src/source/mainwindow.cpp" line="3728"/>
         <source>Open file</source>
-        <translation type="unfinished">ファイルを開く</translation>
+        <translation>ファイルを開く</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3676"/>
         <source>Back</source>
-        <translation type="unfinished">戻る</translation>
+        <translation>戻る</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3732"/>
         <source>File info</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイル情報</translation>
     </message>
 </context>
 <context>
@@ -1474,7 +1474,7 @@
         <location filename="../src/source/page/uncompresspage.cpp" line="106"/>
         <source>Extract</source>
         <comment>button</comment>
-        <translation type="unfinished">伸張</translation>
+        <translation>伸張</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="182"/>
@@ -1490,7 +1490,7 @@
         <location filename="../src/source/page/uncompresspage.cpp" line="188"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/source/page/uncompresspage.cpp" line="202"/>
@@ -1509,7 +1509,7 @@
         <location filename="../src/source/tree/uncompressview.cpp" line="385"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="611"/>
@@ -1530,7 +1530,7 @@
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="617"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>名前を変更</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="625"/>
@@ -1552,13 +1552,13 @@
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">キャンセル</translation>
+        <translation>キャンセル</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">確定</translation>
+        <translation>確定</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="694"/>
