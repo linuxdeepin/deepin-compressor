@@ -71,6 +71,12 @@ public:
     CustomPushButton *getCompressBtn() const;
 
     /**
+     * @brief setSeparateArchiveChecked 设置分别创建压缩包开关状态
+     * @param bChecked 是否勾选
+     */
+    void setSeparateArchiveChecked(bool bChecked);
+
+    /**
      * @brief getComment 获取支持格式的注释内容
      * @return
      */
@@ -232,6 +238,12 @@ private slots:
      */
     void slotEchoModeChanged(bool bEchoOn);
 
+    /**
+     * @brief slotSeparateArchiveToggled 分别创建压缩包开关切换
+     * @param bChecked 是否勾选
+     */
+    void slotSeparateArchiveToggled(bool bChecked);
+
 private:
     // 左侧界面
     DLabel *m_pTypePixmapLbl;        // 类型图标
@@ -243,6 +255,8 @@ private:
     DLineEdit *m_pFileNameEdt = nullptr;  // 压缩包名称
     DFileChooserEdit *m_pSavePathEdt = nullptr;   // 保存路径
     CustomSwitchButton *m_pAdvancedBtn = nullptr;    // 高级选项
+    CustomSwitchButton *m_pSeparateArchiveBtn = nullptr;    // 分别创建压缩包
+    DLabel *m_pSeparateArchiveLbl = nullptr;      // 分别创建压缩包标签
     DLabel *m_pEncryptedLbl = nullptr;        // 加密文件标签
     DPasswordEdit *m_pPasswordEdt = nullptr;  // 密码框
     DLabel *m_pListEncryptionLbl = nullptr;    // 列表加密标签

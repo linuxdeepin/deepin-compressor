@@ -2134,3 +2134,136 @@ TEST_F(UT_MainWindow, test_slotCheckFinished_002)
     EXPECT_EQ(m_tester->m_operationtype, Operation_NULL);
     EXPECT_EQ(m_tester->m_ePageID, PI_UnCompress);
 }
+
+// ===== 分别创建压缩包测试 =====
+
+QStringList compressPage_compressFiles_stub_multi()
+{
+    return QStringList() << "1.txt" << "2.txt" << "3.txt";
+}
+
+TEST_F(UT_MainWindow, test_slotCompress_separateArchive_001)
+{
+    Stub stub;
+    ArchiveManagerStub::stub_ArchiveManager_createArchive(stub, true);
+    stub.set(ADDR(CompressPage, compressFiles), compressPage_compressFiles_stub_multi);
+
+    CompressParameter param;
+    param.bSeparateArchive = true;
+    param.strMimeType = "application/zip";
+    param.strArchiveName = "New Archive.zip";
+    param.strTargetPath = "/tmp";
+    param.strFormatType = "zip";
+    param.qSize = 100;
+
+    m_tester->slotCompress(QVariant::fromValue(param));
+
+    // 应进入压缩进度页面
+    EXPECT_EQ(m_tester->m_ePageID, PI_CompressProgress);
+    EXPECT_EQ(m_tester->m_operationtype, Operation_Create);
+    // 队列应已初始化
+    EXPECT_EQ(m_tester->m_iSeparateTotalCount, 3);
+    // 第一个文件已被取出
+    EXPECT_EQ(m_tester->m_listSeparateCompressFiles.count(), 2);
+}
+
+TEST_F(UT_MainWindow, test_slotCompress_separateArchive_002)
+{
+    Stub stub;
+    ArchiveManagerStub::stub_ArchiveManager_createArchive(stub, false);
+    stub.set(ADDR(CompressPage, compressFiles), compressPage_compressFiles_stub_multi);
+    CompressParameter param;
+    param.bSeparateArchive = true;
+    param.strMimeType = "application/zip";
+    param.strArchiveName = "New Archive.zip";
+    param.strTargetPath = "/tmp";
+    param.strFormatType = "zip";
+
+    m_tester->slotCompress(QVariant::fromValue(param));
+
+    // createArchive 失败时应清空队列
+    EXPECT_EQ(m_tester->m_listSeparateCompressFiles.count(), 0);
+}
+
+TEST_F(UT_MainWindow, test_clearSeparateCompressQueue)
+{
+    m_tester->m_listSeparateCompressFiles = QStringList() << "a" << "b" << "c";
+    m_tester->m_iSeparateTotalCount = 3;
+    m_tester->m_iSeparateCurIndex = 1;
+
+    m_tester->clearSeparateCompressQueue();
+
+    EXPECT_EQ(m_tester->m_listSeparateCompressFiles.count(), 0);
+    EXPECT_EQ(m_tester->m_iSeparateTotalCount, 0);
+    EXPECT_EQ(m_tester->m_iSeparateCurIndex, 0);
+}
+
+void setFileSize_stub(const QStringList &, qint64)
+{
+    return;
+}
+
+TEST_F(UT_MainWindow, test_handleArguments_RightMenu_compress_separate)
+{
+    Stub stub;
+    CommonStub::stub_QThread_start(stub);
+    DFileDialogStub::stub_DFileDialog_exec(stub, 1);
+    ArchiveManagerStub::stub_ArchiveManager_batchExtractFiles(stub, true);
+    ArchiveManagerStub::stub_ArchiveManager_extractFiles(stub, true);
+    stub.set(ADDR(CompressPage, addCompressFiles), compressPage_addCompressFiles_stub);
+    stub.set(ADDR(CompressSettingPage, setFileSize), setFileSize_stub);
+
+    EXPECT_EQ(m_tester->handleArguments_RightMenu(QStringList() << "1.txt" << "2.txt" << "compress_separate"), true);
+    EXPECT_EQ(m_tester->m_eStartupType, StartupType::ST_Compress);
+    EXPECT_EQ(m_tester->m_ePageID, PI_CompressSetting);
+}
+
+TEST_F(UT_MainWindow, test_handleJobNormalFinished_separateArchive_continue)
+{
+    Stub stub;
+    ArchiveManagerStub::stub_ArchiveManager_createArchive(stub, true);
+
+    // 模拟分别压缩进行中：还有 2 个文件待压缩
+    m_tester->m_iSeparateTotalCount = 3;
+    m_tester->m_listSeparateCompressFiles = QStringList() << "file2.txt" << "file3.txt";
+    m_tester->m_stCompressParameter.strArchiveName = "file1.zip";
+    m_tester->m_stCompressParameter.strTargetPath = "/tmp";
+    m_tester->m_stCompressParameter.strFormatType = "zip";
+    m_tester->m_stSeparateOptions = CompressOptions();
+    m_tester->m_strSeparateTargetPath = "/tmp";
+    m_tester->m_strSeparateTypeSuffix = "zip";
+    m_tester->m_eSeparatePluginType = UiTools::APT_Auto;
+
+    m_tester->handleJobNormalFinished(ArchiveJob::JT_Create, ET_NoError);
+
+    // 应继续压缩下一个文件，而不是显示成功页
+    EXPECT_EQ(m_tester->m_listSeparateCompressFiles.count(), 1);
+    EXPECT_EQ(m_tester->m_iSeparateTotalCount, 3);
+}
+
+TEST_F(UT_MainWindow, test_handleJobNormalFinished_separateArchive_done)
+{
+    // 模拟分别压缩完成：队列为空
+    m_tester->m_iSeparateTotalCount = 1;
+    m_tester->m_listSeparateCompressFiles.clear();
+    m_tester->m_stCompressParameter.strArchiveName = "file1.zip";
+    m_tester->m_stCompressParameter.strTargetPath = "/tmp";
+
+    m_tester->handleJobNormalFinished(ArchiveJob::JT_Create, ET_NoError);
+
+    // 所有文件压缩完成，应显示成功页
+    EXPECT_EQ(m_tester->m_ePageID, PI_Success);
+    EXPECT_EQ(m_tester->m_iSeparateTotalCount, 0);
+}
+
+TEST_F(UT_MainWindow, test_handleJobCancelFinished_separateArchive_clear)
+{
+    m_tester->m_iSeparateTotalCount = 3;
+    m_tester->m_listSeparateCompressFiles = QStringList() << "file2.txt" << "file3.txt";
+
+    m_tester->handleJobCancelFinished(ArchiveJob::JT_Create);
+
+    // 取消时应清空队列
+    EXPECT_EQ(m_tester->m_listSeparateCompressFiles.count(), 0);
+    EXPECT_EQ(m_tester->m_iSeparateTotalCount, 0);
+}

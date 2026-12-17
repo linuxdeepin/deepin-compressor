@@ -147,6 +147,14 @@ void CompressSettingPage::setFileSize(const QStringList &listFiles, qint64 qSize
     } else {
         setDefaultName(tr("New Archive"));            // 如果是多文件，压缩包名为新建归档文件
     }
+
+    // 多文件时显示「分别创建压缩包」开关，单文件时隐藏
+    bool bMultiFiles = m_listFiles.count() > 1;
+    m_pSeparateArchiveBtn->setVisible(bMultiFiles);
+    m_pSeparateArchiveLbl->setVisible(bMultiFiles);
+    if (!bMultiFiles) {
+        m_pSeparateArchiveBtn->setChecked(false);
+    }
 }
 
 void CompressSettingPage::refreshMenu()
@@ -247,6 +255,10 @@ void CompressSettingPage::initUI()
     m_pCommentEdt = new DTextEdit(this);
     m_pCompressBtn = new CustomPushButton(tr("Compress", "button"), this);
 
+    m_pSeparateArchiveBtn = new CustomSwitchButton(this);
+    m_pSeparateArchiveLbl = new DLabel(tr("Create separate archives"), this);
+    m_pSeparateArchiveLbl->setForegroundRole(DPalette::WindowText);
+
     m_pFileNameEdt->setMinimumWidth(260);    // 配置文件名属性
     QLineEdit *pNameEdt = m_pFileNameEdt->lineEdit();
     pNameEdt->setMaxLength(70);
@@ -313,6 +325,10 @@ void CompressSettingPage::initUI()
     m_pSplitValueEdt->setAccessibleName("SplitValueEdit");
     m_pCommentEdt->setAccessibleName("CommentEdit");
     m_pCompressBtn->setAccessibleName("CompressButton");
+    m_pSeparateArchiveBtn->setAccessibleName("SeparateArchiveSwitch");
+    m_pSeparateArchiveBtn->setChecked(false);
+    m_pSeparateArchiveBtn->hide();
+    m_pSeparateArchiveLbl->hide();
 
     // 左侧布局
     QHBoxLayout *pTypeLayout = new QHBoxLayout; // 类型布局
@@ -345,6 +361,13 @@ void CompressSettingPage::initUI()
     pRightLayout->setSpacing(5);
     pRightLayout->addWidget(pLabName);
     pRightLayout->addWidget(m_pFileNameEdt);
+    pRightLayout->addSpacing(7);
+    {
+        QHBoxLayout *pSeparateLayout = new QHBoxLayout();
+        pSeparateLayout->addWidget(m_pSeparateArchiveLbl, 0, Qt::AlignLeft);
+        pSeparateLayout->addWidget(m_pSeparateArchiveBtn, 1, Qt::AlignRight);
+        pRightLayout->addLayout(pSeparateLayout);
+    }
     pRightLayout->addSpacing(7);
     pRightLayout->addWidget(pLabSave);
     pRightLayout->addWidget(m_pSavePathEdt);
@@ -413,6 +436,7 @@ void CompressSettingPage::initConnections()
     connect(m_pAdvancedBtn, &DSwitchButton::toggled, this, &CompressSettingPage::slotAdvancedEnabled);
     connect(m_pSplitCkb, &DCheckBox::stateChanged, this, &CompressSettingPage::slotSplitEdtEnabled);
     connect(m_pCompressBtn, &DPushButton::clicked, this, &CompressSettingPage::slotCompressClicked);
+    connect(m_pSeparateArchiveBtn, &DSwitchButton::toggled, this, &CompressSettingPage::slotSeparateArchiveToggled);
     connect(m_pPasswordEdt, &DPasswordEdit::echoModeChanged, this, &CompressSettingPage::slotEchoModeChanged);
     connect(m_pPasswordEdt, &DPasswordEdit::textEdited, this, &CompressSettingPage::slotPasswordChanged);
     connect(m_pCommentEdt, &DTextEdit::textChanged, this, &CompressSettingPage::slotCommentTextChanged);
@@ -648,7 +672,9 @@ void CompressSettingPage::setCommentEnabled(bool bEnabled)
 bool CompressSettingPage::checkCompressOptionValid()
 {
     qCDebug(appLog) << "Checking compress options validity";
-    if (!checkFileNameVaild(m_pFileNameEdt->text())) { // 检查文件名是否有效
+    // 分别创建压缩包模式下跳过文件名合法性校验
+    bool bSeparate = m_pSeparateArchiveBtn->isChecked() && !m_pSeparateArchiveBtn->isHidden();
+    if (!bSeparate && !checkFileNameVaild(m_pFileNameEdt->text())) { // 检查文件名是否有效
         qCWarning(appLog) << "Invalid file name";
         showWarningDialog(tr("Invalid file name"));
         return false;
@@ -931,6 +957,13 @@ void CompressSettingPage::slotSplitEdtEnabled()
     }
 }
 
+void CompressSettingPage::slotSeparateArchiveToggled(bool bChecked)
+{
+    qCInfo(appLog) << "Separate archive toggled:" << bChecked;
+    // 开关打开时文件名输入框置灰不可编辑；关闭后恢复可编辑
+    m_pFileNameEdt->setEnabled(!bChecked);
+}
+
 void CompressSettingPage::slotCompressClicked()
 {
     QString strTmpCompresstype = m_pCompressTypeLbl->text();        // 压缩格式
@@ -962,7 +995,11 @@ void CompressSettingPage::slotCompressClicked()
         return;
     }
 
+    bool bSeparate = m_pSeparateArchiveBtn->isChecked() && !m_pSeparateArchiveBtn->isHidden();
+
     CompressParameter compressInfo;
+    compressInfo.bSeparateArchive = bSeparate;
+    compressInfo.strFormatType = strTmpCompresstype;  // 压缩格式后缀
 
     compressInfo.strMimeType = m_strMimeType;       // 格式类型
     compressInfo.strArchiveName = strName;   // 压缩包名称
@@ -1013,19 +1050,22 @@ void CompressSettingPage::slotCompressClicked()
 
     compressInfo.iCompressionLevel = iLevel;
 
-    // 检测此压缩包名称是否存在
-    QFileInfo fileInfo(compressInfo.strTargetPath + QDir::separator() + compressInfo.strArchiveName);
-    if (fileInfo.exists()) {
-        qCInfo(appLog) << "Archive file already exists:" << fileInfo.filePath();
-        SimpleQueryDialog dialog(this);
-        int iResult = dialog.showDialog(tr("Another file with the same name already exists, replace it?"), tr("Cancel", "button"), DDialog::ButtonNormal, tr("Replace", "button"), DDialog::ButtonWarning);
-        if (1 == iResult) {     // 如果点击替换，先移除本地压缩包
-            qCInfo(appLog) << "Replacing existing archive file";
-            QFile file(fileInfo.filePath());
-            file.remove();
-        } else {    // 点击关闭或者取消，不操作
-            qCInfo(appLog) << "User canceled replacing existing file";
-            return;
+    // 分别创建压缩包模式下跳过单个文件名冲突检测（各文件独立处理）
+    if (!bSeparate) {
+        // 检测此压缩包名称是否存在
+        QFileInfo fileInfo(compressInfo.strTargetPath + QDir::separator() + compressInfo.strArchiveName);
+        if (fileInfo.exists()) {
+            qCInfo(appLog) << "Archive file already exists:" << fileInfo.filePath();
+            SimpleQueryDialog dialog(this);
+            int iResult = dialog.showDialog(tr("Another file with the same name already exists, replace it?"), tr("Cancel", "button"), DDialog::ButtonNormal, tr("Replace", "button"), DDialog::ButtonWarning);
+            if (1 == iResult) {     // 如果点击替换，先移除本地压缩包
+                qCInfo(appLog) << "Replacing existing archive file";
+                QFile file(fileInfo.filePath());
+                file.remove();
+            } else {    // 点击关闭或者取消，不操作
+                qCInfo(appLog) << "User canceled replacing existing file";
+                return;
+            }
         }
     }
 
@@ -1066,6 +1106,13 @@ void CompressSettingPage::slotPasswordChanged()
         m_pPasswordEdt->setText(pwdout);
         // 仅支持中英文字符及部分符号
         m_pPasswordEdt->showAlertMessage(tr("Only Chinese and English characters and some symbols are supported"));
+    }
+}
+
+void CompressSettingPage::setSeparateArchiveChecked(bool bChecked)
+{
+    if (m_pSeparateArchiveBtn && !m_pSeparateArchiveBtn->isHidden()) {
+        m_pSeparateArchiveBtn->setChecked(bChecked);
     }
 }
 

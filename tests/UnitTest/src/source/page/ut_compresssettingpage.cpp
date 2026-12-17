@@ -607,3 +607,101 @@ TEST_F(UT_CompressSettingPage, test_slotEchoModeChanged)
     m_tester->slotEchoModeChanged(false);
     EXPECT_EQ(m_tester->m_pPasswordEdt->lineEdit()->testAttribute(Qt::WA_InputMethodEnabled), false);
 }
+
+// ===== 分别创建压缩包开关测试 =====
+
+TEST_F(UT_CompressSettingPage, test_setFileSize_singleFile_hidesSwitch)
+{
+    Stub stub;
+    QFileInfoStub::stub_QFileInfo_path(stub, "path");
+    QFileInfoStub::stub_QFileInfo_fileName(stub, "file.txt");
+    QFileInfoStub::stub_QFileInfo_completeBaseName(stub, "file");
+    QFileInfoStub::stub_QFileInfo_isDir(stub, false);
+    stub.set(ADDR(CompressSettingPage, setDefaultName), setDefaultName_stub);
+
+    QStringList listFiles = QStringList() << "path/file.txt";
+    m_tester->setFileSize(listFiles, 100);
+    // 单文件时开关应隐藏
+    EXPECT_EQ(m_tester->m_pSeparateArchiveBtn->isHidden(), true);
+    EXPECT_EQ(m_tester->m_pSeparateArchiveLbl->isHidden(), true);
+}
+
+TEST_F(UT_CompressSettingPage, test_setFileSize_multiFiles_showsSwitch)
+{
+    Stub stub;
+    QFileInfoStub::stub_QFileInfo_path(stub, "path");
+    QFileInfoStub::stub_QFileInfo_fileName(stub, "file.txt");
+    QFileInfoStub::stub_QFileInfo_completeBaseName(stub, "file");
+    QFileInfoStub::stub_QFileInfo_isDir(stub, false);
+    stub.set(ADDR(CompressSettingPage, setDefaultName), setDefaultName_stub);
+
+    QStringList listFiles = QStringList() << "path/file1.txt" << "path/file2.txt";
+    m_tester->setFileSize(listFiles, 200);
+    // 多文件时开关应显示
+    EXPECT_EQ(m_tester->m_pSeparateArchiveBtn->isHidden(), false);
+    EXPECT_EQ(m_tester->m_pSeparateArchiveLbl->isHidden(), false);
+    // 默认关闭
+    EXPECT_EQ(m_tester->m_pSeparateArchiveBtn->isChecked(), false);
+}
+
+TEST_F(UT_CompressSettingPage, test_slotSeparateArchiveToggled_disabledFileName)
+{
+    // 开关打开时文件名输入框应置灰
+    m_tester->slotSeparateArchiveToggled(true);
+    EXPECT_EQ(m_tester->m_pFileNameEdt->isEnabled(), false);
+
+    // 开关关闭时文件名输入框应恢复可编辑
+    m_tester->slotSeparateArchiveToggled(false);
+    EXPECT_EQ(m_tester->m_pFileNameEdt->isEnabled(), true);
+}
+
+TEST_F(UT_CompressSettingPage, test_setSeparateArchiveChecked)
+{
+    Stub stub;
+    QFileInfoStub::stub_QFileInfo_path(stub, "path");
+    QFileInfoStub::stub_QFileInfo_fileName(stub, "file.txt");
+    QFileInfoStub::stub_QFileInfo_completeBaseName(stub, "file");
+    QFileInfoStub::stub_QFileInfo_isDir(stub, false);
+    stub.set(ADDR(CompressSettingPage, setDefaultName), setDefaultName_stub);
+
+    // 多文件时显示开关
+    QStringList listFiles = QStringList() << "path/file1.txt" << "path/file2.txt";
+    m_tester->setFileSize(listFiles, 200);
+
+    // 设置开关为打开
+    m_tester->setSeparateArchiveChecked(true);
+    EXPECT_EQ(m_tester->m_pSeparateArchiveBtn->isChecked(), true);
+    EXPECT_EQ(m_tester->m_pFileNameEdt->isEnabled(), false);
+
+    // 设置开关为关闭
+    m_tester->setSeparateArchiveChecked(false);
+    EXPECT_EQ(m_tester->m_pSeparateArchiveBtn->isChecked(), false);
+    EXPECT_EQ(m_tester->m_pFileNameEdt->isEnabled(), true);
+}
+
+TEST_F(UT_CompressSettingPage, test_slotCompressClicked_separateArchive)
+{
+    Stub stub;
+    stub.set(ADDR(CompressSettingPage, showWarningDialog), showWarningDialog_stub);
+    stub.set(ADDR(CompressSettingPage, checkCompressOptionValid), checkCompressOptionValid_stub);
+    g_checkCompressOptionValid_result = true;
+
+    // 模拟多文件场景
+    QFileInfoStub::stub_QFileInfo_path(stub, "path");
+    QFileInfoStub::stub_QFileInfo_fileName(stub, "file.txt");
+    QFileInfoStub::stub_QFileInfo_completeBaseName(stub, "file");
+    QFileInfoStub::stub_QFileInfo_isDir(stub, false);
+    stub.set(ADDR(CompressSettingPage, setDefaultName), setDefaultName_stub);
+    QStringList listFiles = QStringList() << "path/file1.txt" << "path/file2.txt";
+    m_tester->setFileSize(listFiles, 200);
+
+    // 开启分别创建压缩包
+    m_tester->m_pSeparateArchiveBtn->setChecked(true);
+
+    m_tester->m_pCompressTypeLbl->setText("zip");
+    m_tester->m_pFileNameEdt->setText("test");
+    m_tester->m_pSavePathEdt->setText("/tmp");
+    m_tester->slotCompressClicked();
+    // 由于 signalCompressClicked 被 disconnect，不会真正 emit，但不应崩溃
+    SUCCEED();
+}

@@ -1218,6 +1218,60 @@ void MainWindow::slotCompress(const QVariant &val)
         return;
     }
 
+    // 分别创建压缩包模式
+    if (m_stCompressParameter.bSeparateArchive) {
+        // 初始化分别压缩队列
+        clearSeparateCompressQueue();
+        m_listSeparateCompressFiles = listFiles;
+        m_iSeparateTotalCount = listFiles.count();
+        m_iSeparateCurIndex = 0;
+        m_listSeparateResults.clear();
+        m_strSeparateTargetPath = m_stCompressParameter.strTargetPath;
+        m_strSeparateMimeType = m_stCompressParameter.strMimeType;
+
+        // 获取格式后缀（从 CompressParameter.strFormatType 获取）
+        m_strSeparateTypeSuffix = m_stCompressParameter.strFormatType;
+        if (m_strSeparateTypeSuffix.isEmpty()) {
+            // 兜底：从压缩包名中提取后缀
+            QString strArchiveName = m_stCompressParameter.strArchiveName;
+            int iLastDot = strArchiveName.lastIndexOf('.');
+            if (iLastDot >= 0) {
+                m_strSeparateTypeSuffix = strArchiveName.mid(iLastDot + 1);
+            }
+        }
+
+        // 构建共享压缩参数
+        CompressOptions &options = m_stSeparateOptions;
+        options.bEncryption = m_stCompressParameter.bEncryption;
+        options.strPassword = m_stCompressParameter.strPassword;
+        options.strEncryptionMethod = m_stCompressParameter.strEncryptionMethod;
+        options.strCompressionMethod = m_stCompressParameter.strCompressionMethod;
+        options.bHeaderEncryption = m_stCompressParameter.bHeaderEncryption;
+        options.bSplit = m_stCompressParameter.bSplit;
+        options.iVolumeSize = m_stCompressParameter.iVolumeSize;
+        options.iCompressionLevel = m_stCompressParameter.iCompressionLevel;
+        options.qTotalSize = m_stCompressParameter.qSize;
+        options.bTar_7z = m_stCompressParameter.bTar_7z;
+        options.iCPUTheadNum = m_stCompressParameter.iCPUTheadNum;
+
+        // 插件类型选择（与单次压缩逻辑一致）
+        m_eSeparatePluginType = UiTools::APT_Auto;
+
+        // 切换进度界面
+        m_pProgressPage->setProgressType(PT_Compress);
+        m_pProgressPage->setTotalSize(m_stCompressParameter.qSize);
+        m_pProgressPage->setArchiveName(listFiles.first());
+        m_pProgressPage->restartTimer();
+
+        m_operationtype = Operation_Create;
+        m_ePageID = PI_CompressProgress;
+        refreshPage();
+
+        // 启动第一个压缩任务
+        startNextSeparateCompress();
+        return;
+    }
+
     // 创建压缩所需相关数据，调用压缩参数
     QList<FileEntry> listEntry;
     QString strDestination;
@@ -1507,6 +1561,97 @@ QString MainWindow::getExtractPath(const QString &strArchiveFullPath)
     return strpath;
 }
 
+void MainWindow::startNextSeparateCompress()
+{
+    if (m_listSeparateCompressFiles.isEmpty()) {
+        return;
+    }
+
+    QString strFile = m_listSeparateCompressFiles.takeFirst();
+    QFileInfo fileInfo(strFile);
+
+    // 根据文件/文件夹原名生成压缩包名
+    QString strArchiveBaseName;
+    if (fileInfo.isDir()) {
+        strArchiveBaseName = fileInfo.fileName();
+    } else {
+        strArchiveBaseName = fileInfo.completeBaseName();
+        if (strArchiveBaseName.isEmpty()) {
+            strArchiveBaseName = fileInfo.fileName();
+        }
+    }
+    QString strArchiveName = strArchiveBaseName + "." + m_strSeparateTypeSuffix;
+    QString strDestination = m_strSeparateTargetPath + QDir::separator() + strArchiveName;
+
+    // 检查源文件中是否包含即将生成的压缩包
+    if (strFile == strDestination) {
+        qCWarning(appLog) << "Separate compress: archive name conflicts with source file:" << strArchiveName;
+        showWarningDialog(tr("The name is the same as that of the compressed archive, please use another one"));
+        clearSeparateCompressQueue();
+        m_ePageID = PI_CompressSetting;
+        refreshPage();
+        return;
+    }
+
+    // 同名冲突检测
+    QFileInfo destInfo(strDestination);
+    if (destInfo.exists()) {
+        SimpleQueryDialog dialog(this);
+        int iResult = dialog.showDialog(tr("Another file with the same name already exists, replace it?"),
+                                        tr("Cancel", "button"), DDialog::ButtonNormal,
+                                        tr("Replace", "button"), DDialog::ButtonWarning);
+        if (1 == iResult) {
+            QFile file(strDestination);
+            file.remove();
+        } else {
+            // 用户取消，跳过此文件
+            qCInfo(appLog) << "User skipped file:" << strArchiveName;
+            if (!m_listSeparateCompressFiles.isEmpty()) {
+                m_iSeparateCurIndex++;
+                startNextSeparateCompress();
+            } else {
+                // 所有文件处理完毕
+                m_ePageID = PI_Success;
+                showSuccessInfo(SI_Compress);
+            }
+            return;
+        }
+    }
+
+    // 构建单文件 FileEntry
+    QList<FileEntry> listEntry;
+    FileEntry entry;
+    entry.strFullPath = strFile;
+    entry.strFileName = fileInfo.fileName();
+    entry.isDirectory = fileInfo.isDir();
+    listEntry.push_back(entry);
+
+    // 更新进度页
+    m_iSeparateCurIndex++;
+    m_pProgressPage->setArchiveName(strArchiveName);
+
+    qCInfo(appLog) << "Separate compress:" << m_iSeparateCurIndex << "/" << m_iSeparateTotalCount
+                   << "file:" << strArchiveName;
+
+    // 更新压缩参数（用于 job 完成后处理）
+    m_stCompressParameter.strArchiveName = strArchiveName;
+    m_stCompressParameter.strTargetPath = m_strSeparateTargetPath;
+    m_stCompressParameter.qSize = fileInfo.size();
+
+    if (!ArchiveManager::get_instance()->createArchive(listEntry, strDestination, m_stSeparateOptions, m_eSeparatePluginType)) {
+        qCWarning(appLog) << "No available plugin for separate compress:" << strArchiveName;
+        showErrorMessage(FI_Compress, EI_NoPlugin);
+        clearSeparateCompressQueue();
+    }
+}
+
+void MainWindow::clearSeparateCompressQueue()
+{
+    m_listSeparateCompressFiles.clear();
+    m_iSeparateTotalCount = 0;
+    m_iSeparateCurIndex = 0;
+}
+
 void MainWindow::handleJobNormalFinished(ArchiveJob::JobType eType, ErrorType eErrorType)
 {
     qCDebug(appLog) << "Job finished, type:" << eType << ", error:" << eErrorType;
@@ -1514,6 +1659,18 @@ void MainWindow::handleJobNormalFinished(ArchiveJob::JobType eType, ErrorType eE
     // 创建压缩包
     case ArchiveJob::JT_Create: {
         qCInfo(appLog) << "Compression job completed successfully";
+        // 分别创建压缩包：记录结果并继续下一个
+        if (m_iSeparateTotalCount > 0) {
+            m_listSeparateResults.append(m_stCompressParameter.strArchiveName);
+            if (!m_listSeparateCompressFiles.isEmpty()) {
+                // 还有更多文件待压缩，继续下一个
+                startNextSeparateCompress();
+                return;
+            }
+            // 所有文件压缩完成，显示成功
+            m_iSeparateTotalCount = 0;
+            m_iSeparateCurIndex = 0;
+        }
         m_ePageID = PI_Success;
         showSuccessInfo(SI_Compress);   // 显示压缩成功
         
@@ -1781,6 +1938,7 @@ void MainWindow::handleJobCancelFinished(ArchiveJob::JobType eType)
     switch (eType) {
     // 创建压缩包
     case ArchiveJob::JT_Create: {
+        clearSeparateCompressQueue();
         if (StartupType::ST_Compresstozip7z == m_eStartupType) { // 右键快捷压缩不需要返回到界面，应该直接关闭
             // 避免重复提示停止任务
             m_operationtype = Operation_NULL;
@@ -1860,6 +2018,7 @@ void MainWindow::handleJobErrorFinished(ArchiveJob::JobType eJobType, ErrorType 
     switch (eJobType) {
     // 创建压缩包错误
     case ArchiveJob::JT_Create: {
+        clearSeparateCompressQueue();
         // 删除文件监听定时器
         if (0 != m_iCompressedWatchTimerID) {
             killTimer(m_iCompressedWatchTimerID);
@@ -2851,6 +3010,17 @@ bool MainWindow::handleArguments_RightMenu(const QStringList &listParam)
         m_pCompressSettingPage->setFileSize(listFiles, calSelectedTotalFileSize(listFiles));
         // 设置界面标识为压缩设置界面
         m_ePageID = PI_CompressSetting;
+    } else if ("compress_separate" == strType) {
+        // 分别创建压缩包（多文件分别压缩）
+        m_eStartupType = StartupType::ST_Compress;
+        m_pCompressPage->addCompressFiles(listFiles);
+        m_pCompressSettingPage->setFileSize(listFiles, calSelectedTotalFileSize(listFiles));
+        // 设置界面标识为压缩设置界面
+        m_ePageID = PI_CompressSetting;
+        // 多文件时自动开启分别创建压缩包开关
+        if (listFiles.count() > 1) {
+            m_pCompressSettingPage->setSeparateArchiveChecked(true);
+        }
     } else if ("compress_to_7z" == strType || "compress_to_zip" == strType) {
         m_eStartupType = StartupType::ST_Compresstozip7z;
 

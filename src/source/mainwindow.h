@@ -10,6 +10,7 @@
 #include "queries.h"
 #include "commonstruct.h"
 #include "archivejob.h"
+#include "uitools.h"
 
 #include <DMainWindow>
 #include <DFileWatcher>
@@ -587,9 +588,30 @@ private:
     qint64 maxFileSize_ = 0;
 #endif
 
+    /**
+     * @brief startNextSeparateCompress 启动下一个分别压缩任务
+     */
+    void startNextSeparateCompress();
+
+    /**
+     * @brief clearSeparateCompressQueue 清空分别压缩队列
+     */
+    void clearSeparateCompressQueue();
+
     QString m_strCurrentName;
     QString m_strCompressAliasRoot;
     bool m_needCleanupCompressAlias = false;
+
+    // 分别创建压缩包队列
+    QStringList m_listSeparateCompressFiles;     // 待分别压缩的文件列表
+    CompressOptions m_stSeparateOptions;          // 分别压缩共享参数
+    QString m_strSeparateTargetPath;              // 分别压缩保存路径
+    QString m_strSeparateMimeType;                // 分别压缩格式类型
+    QString m_strSeparateTypeSuffix;              // 分别压缩格式后缀
+    UiTools::AssignPluginType m_eSeparatePluginType = UiTools::APT_Auto;  // 分别压缩插件类型
+    int m_iSeparateTotalCount = 0;                // 分别压缩总数量
+    int m_iSeparateCurIndex = 0;                  // 分别压缩当前索引
+    QStringList m_listSeparateResults;            // 分别压缩生成的文件列表
     ApplicationAdaptor *m_compressorInterface = nullptr;  // DBus interface
 };
 
