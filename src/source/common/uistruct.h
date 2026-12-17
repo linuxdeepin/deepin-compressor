@@ -96,6 +96,7 @@ struct CompressParameter {
         iCompressionLevel = -1;
         bTar_7z = false;
         iCPUTheadNum = 1;
+        bSeparateArchive = false;
     }
 
     QString strMimeType;    // 格式类型（application/x-tar）
@@ -113,6 +114,8 @@ struct CompressParameter {
     int iCompressionLevel;      // 压缩等级
     qint64 qSize;       // 文件总大小
     QStringList listCompressFiles;  // 待压缩文件（快捷操作时使用）
+    bool bSeparateArchive = false;       // 是否分别创建压缩包
+    QStringList listSeparateFiles;       // 分别压缩时的文件列表
 };
 Q_DECLARE_METATYPE(CompressParameter)
 
