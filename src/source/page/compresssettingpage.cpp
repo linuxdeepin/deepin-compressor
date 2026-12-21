@@ -147,6 +147,14 @@ void CompressSettingPage::setFileSize(const QStringList &listFiles, qint64 qSize
     } else {
         setDefaultName(tr("New Archive"));            // 如果是多文件，压缩包名为新建归档文件
     }
+
+    // 多选时显示「分别创建压缩包」开关（默认关闭），单选时隐藏
+    bool bMultiFile = (m_listFiles.count() > 1);
+    m_pSeparateCompressLbl->setVisible(bMultiFile);
+    m_pSeparateCompressBtn->setVisible(bMultiFile);
+    if (bMultiFile) {
+        m_pSeparateCompressBtn->setChecked(false);
+    }
 }
 
 void CompressSettingPage::refreshMenu()
@@ -231,6 +239,8 @@ void CompressSettingPage::initUI()
     DLabel *pAdvancedLbl = new DLabel(tr("Advanced Options"), this);
     pAdvancedLbl->setForegroundRole(DPalette::WindowText);
     m_pFileNameEdt = new DLineEdit(this);
+    m_pSeparateCompressLbl = new DLabel(tr("Create separate archives"), this);
+    m_pSeparateCompressBtn = new CustomSwitchButton(this);
     m_pSavePathEdt = new DFileChooserEdit(this);
     m_pCompressLevelLbl = new DLabel(tr("Compression method") + ":", this);
     m_pCompressLevelCmb = new CustomCombobox(this);
@@ -251,6 +261,12 @@ void CompressSettingPage::initUI()
     QLineEdit *pNameEdt = m_pFileNameEdt->lineEdit();
     pNameEdt->setMaxLength(70);
     m_pFileNameEdt->setText(tr("New Archive"));
+
+    m_pSeparateCompressBtn->setChecked(false);
+    m_pSeparateCompressLbl->setForegroundRole(DPalette::WindowText);
+    m_pSeparateCompressLbl->setVisible(false);
+    m_pSeparateCompressBtn->setVisible(false);
+    m_pSeparateCompressBtn->setAccessibleName("SeparateCompressSwitch");
 
     m_pSavePathEdt->setFileMode(DFileDialog::Directory);        // 配置保存路径
     m_pSavePathEdt->setText(QStandardPaths::writableLocation(QStandardPaths::DesktopLocation));
@@ -340,11 +356,16 @@ void CompressSettingPage::initUI()
     pListEncryptionLayout->addWidget(m_pListEncryptionLbl, 0, Qt::AlignLeft);
     pListEncryptionLayout->addWidget(m_pListEncryptionBtn, 1, Qt::AlignRight);
 
+    QHBoxLayout *pSeparateCompressLayout = new QHBoxLayout();    // 分别创建压缩包布局
+    pSeparateCompressLayout->addWidget(m_pSeparateCompressLbl, 0, Qt::AlignLeft);
+    pSeparateCompressLayout->addWidget(m_pSeparateCompressBtn, 1, Qt::AlignRight);
+
     // 右侧内容布局
     QVBoxLayout *pRightLayout = new QVBoxLayout;
     pRightLayout->setSpacing(5);
     pRightLayout->addWidget(pLabName);
     pRightLayout->addWidget(m_pFileNameEdt);
+    pRightLayout->addLayout(pSeparateCompressLayout);
     pRightLayout->addSpacing(7);
     pRightLayout->addWidget(pLabSave);
     pRightLayout->addWidget(m_pSavePathEdt);
@@ -413,6 +434,7 @@ void CompressSettingPage::initConnections()
     connect(m_pAdvancedBtn, &DSwitchButton::toggled, this, &CompressSettingPage::slotAdvancedEnabled);
     connect(m_pSplitCkb, &DCheckBox::stateChanged, this, &CompressSettingPage::slotSplitEdtEnabled);
     connect(m_pCompressBtn, &DPushButton::clicked, this, &CompressSettingPage::slotCompressClicked);
+    connect(m_pSeparateCompressBtn, &DSwitchButton::toggled, this, &CompressSettingPage::slotSeparateCompressToggled);
     connect(m_pPasswordEdt, &DPasswordEdit::echoModeChanged, this, &CompressSettingPage::slotEchoModeChanged);
     connect(m_pPasswordEdt, &DPasswordEdit::textEdited, this, &CompressSettingPage::slotPasswordChanged);
     connect(m_pCommentEdt, &DTextEdit::textChanged, this, &CompressSettingPage::slotCommentTextChanged);
@@ -931,6 +953,34 @@ void CompressSettingPage::slotSplitEdtEnabled()
     }
 }
 
+
+static qint64 getRecursiveDirSize(const QString &path)
+{
+    qint64 totalSize = 0;
+    QDir dir(path);
+    QFileInfoList list = dir.entryInfoList(QDir::AllEntries | QDir::System
+                                           | QDir::NoDotAndDotDot | QDir::Hidden);
+    for (const QFileInfo &fileInfo : list) {
+        if (fileInfo.isDir()) {
+            totalSize += getRecursiveDirSize(fileInfo.filePath());
+        } else {
+            totalSize += fileInfo.size();
+        }
+    }
+    return totalSize;
+}
+
+void CompressSettingPage::slotSeparateCompressToggled(bool bChecked)
+{
+    qCInfo(appLog) << "Separate compress toggled:" << bChecked;
+    m_pFileNameEdt->setEnabled(!bChecked);
+    if (bChecked) {
+        m_pFileNameEdt->setText("");
+    } else {
+        setDefaultName(tr("New Archive"));
+    }
+}
+
 void CompressSettingPage::slotCompressClicked()
 {
     QString strTmpCompresstype = m_pCompressTypeLbl->text();        // 压缩格式
@@ -957,10 +1007,85 @@ void CompressSettingPage::slotCompressClicked()
         }
     }
 
+    // 分别创建压缩包：多选且开关开启时，为每个源文件分别构建独立压缩参数
+    if (m_pSeparateCompressBtn->isChecked() && m_listFiles.count() > 1) {
+        QList<CompressParameter> listParams;
+
+        // 压缩等级（与单包模式逻辑一致）
+        QList<int> listLevelSep;
+        int iLevelSep = 0;
+        if (0 == strTmpCompresstype.compare("tar") || 0 == strTmpCompresstype.compare("tar.Z")) {
+            iLevelSep = -1;
+        } else if (0 == strTmpCompresstype.compare("tar.bz2") || 0 == strTmpCompresstype.compare("tar.lzo")) {
+            listLevelSep << 1 << 3 << 5 << 6 << 7 << 9;
+            iLevelSep = listLevelSep[m_pCompressLevelCmb->currentIndex()];
+        } else {
+            listLevelSep << 0 << 1 << 3 << 5 << 7 << 9;
+            iLevelSep = listLevelSep[m_pCompressLevelCmb->currentIndex()];
+        }
+
+        // 线程数
+        int iCpuThread = 1;
+        switch (m_pCpuCmb->currentIndex()) {
+        case 0: iCpuThread = 1; break;
+        case 1: iCpuThread = 2; break;
+        case 2: iCpuThread = 4; break;
+        case 3: iCpuThread = 8; break;
+        default: iCpuThread = 1; break;
+        }
+
+        QString strPassword = m_pPasswordEdt->lineEdit()->text();
+        bool bEncryption = !strPassword.isEmpty();
+        bool bTar7z = ("tar.7z" == strTmpCompresstype);
+
+        for (const QString &strFile : m_listFiles) {
+            QFileInfo srcInfo(strFile);
+            QString strBaseName = srcInfo.isDir() ? srcInfo.fileName() : srcInfo.completeBaseName();
+            if (strBaseName.isEmpty()) {
+                strBaseName = srcInfo.fileName();
+            }
+
+            CompressParameter param;
+            param.strMimeType = m_strMimeType;
+            param.strArchiveName = strBaseName + "." + strTmpCompresstype;
+            param.strTargetPath = m_pSavePathEdt->text();
+            param.strPassword = strPassword;
+            param.bEncryption = bEncryption;
+            param.strEncryptionMethod = bEncryption ? "AES256" : "";
+            param.bHeaderEncryption = m_pListEncryptionBtn->isChecked();
+            param.bSplit = m_pSplitCkb->isChecked();
+            param.iVolumeSize = static_cast<int>(m_pSplitValueEdt->value() * 1024);
+            param.bTar_7z = bTar7z;
+            param.qSize = srcInfo.isFile() ? srcInfo.size() : getRecursiveDirSize(strFile);
+            param.iCPUTheadNum = iCpuThread;
+            param.iCompressionLevel = iLevelSep;
+            param.listCompressFiles = QStringList() << strFile;
+
+            // 检查重名
+            QFileInfo existInfo(param.strTargetPath + QDir::separator() + param.strArchiveName);
+            if (existInfo.exists()) {
+                SimpleQueryDialog dlg(this);
+                int iResult = dlg.showDialog(tr("Another file with the same name already exists, replace it?"),
+                                             tr("Cancel", "button"), DDialog::ButtonNormal,
+                                             tr("Replace", "button"), DDialog::ButtonWarning);
+                if (1 == iResult) {
+                    QFile::remove(existInfo.filePath());
+                } else {
+                    return;
+                }
+            }
+
+            listParams.append(param);
+        }
+
+        emit signalSeparateCompressClicked(listParams);
+        return;
+    }
     // 检查合法性
     if (!checkCompressOptionValid()) {
         return;
     }
+
 
     CompressParameter compressInfo;
 

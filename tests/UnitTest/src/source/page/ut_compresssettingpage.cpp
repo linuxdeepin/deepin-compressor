@@ -14,6 +14,14 @@
 #include <gtest/gtest.h>
 #include <QTest>
 #include <QAction>
+#include <QSignalSpy>
+#include <QVariant>
+#include <QFileInfo>
+#include <QTemporaryDir>
+#include <QFile>
+#include "uistruct.h"
+
+Q_DECLARE_METATYPE(QList<CompressParameter>)
 
 bool g_checkFileNameVaild_result = false;
 bool g_checkCompressOptionValid_result = false;
@@ -606,4 +614,201 @@ TEST_F(UT_CompressSettingPage, test_slotEchoModeChanged)
 {
     m_tester->slotEchoModeChanged(false);
     EXPECT_EQ(m_tester->m_pPasswordEdt->lineEdit()->testAttribute(Qt::WA_InputMethodEnabled), false);
+}
+
+static int g_separateMetaType = qRegisterMetaType<QList<CompressParameter>>("QList<CompressParameter>");
+
+// ============ 分别创建压缩包开关 UT ============
+
+// AC-1: 单文件时开关隐藏
+TEST_F(UT_CompressSettingPage, test_SeparateCompress_SingleFile_Hidden)
+{
+    Stub stub;
+    QFileInfoStub::stub_QFileInfo_path(stub, "/tmp");
+    QFileInfoStub::stub_QFileInfo_fileName(stub, "test.txt");
+    QFileInfoStub::stub_QFileInfo_completeBaseName(stub, "test");
+    QFileInfoStub::stub_QFileInfo_isDir(stub, false);
+    stub.set(ADDR(CompressSettingPage, setDefaultName), setDefaultName_stub);
+
+    QStringList listFiles;
+    listFiles << "/tmp/test.txt";
+    m_tester->setFileSize(listFiles, 100);
+
+    EXPECT_EQ(m_tester->m_pSeparateCompressBtn->isHidden(), true);
+    EXPECT_EQ(m_tester->m_pSeparateCompressLbl->isHidden(), true);
+}
+
+// AC-1: 多文件时开关可见且默认关闭
+TEST_F(UT_CompressSettingPage, test_SeparateCompress_MultiFile_VisibleAndUnchecked)
+{
+    Stub stub;
+    QFileInfoStub::stub_QFileInfo_path(stub, "/tmp");
+    QFileInfoStub::stub_QFileInfo_fileName(stub, "a.txt");
+    QFileInfoStub::stub_QFileInfo_completeBaseName(stub, "a");
+    QFileInfoStub::stub_QFileInfo_isDir(stub, false);
+    stub.set(ADDR(CompressSettingPage, setDefaultName), setDefaultName_stub);
+
+    QStringList listFiles;
+    listFiles << "/tmp/a.txt" << "/tmp/b.txt";
+    m_tester->setFileSize(listFiles, 200);
+
+    EXPECT_EQ(m_tester->m_pSeparateCompressBtn->isHidden(), false);
+    EXPECT_EQ(m_tester->m_pSeparateCompressLbl->isHidden(), false);
+    EXPECT_EQ(m_tester->m_pSeparateCompressBtn->isChecked(), false);
+}
+
+// AC-2: 开关打开时文件名输入框置灰，关闭时恢复
+TEST_F(UT_CompressSettingPage, test_SeparateCompress_Toggle_DisableFileName)
+{
+    // 开关打开 → 文件名输入框禁用
+    m_tester->slotSeparateCompressToggled(true);
+    EXPECT_EQ(m_tester->m_pFileNameEdt->isEnabled(), false);
+
+    // 开关关闭 → 文件名输入框恢复可用
+    Stub stub;
+    stub.set(ADDR(CompressSettingPage, setDefaultName), setDefaultName_stub);
+    m_tester->slotSeparateCompressToggled(false);
+    EXPECT_EQ(m_tester->m_pFileNameEdt->isEnabled(), true);
+}
+
+// AC-3: 开关开启 + 多文件点击压缩，验证 signalSeparateCompressClicked 发出且参数正确
+// 不桩化 checkCompressOptionValid：验证分别压缩分支在文件名校验之前执行（Bug #1 回归）
+TEST_F(UT_CompressSettingPage, test_SeparateCompress_Click_EmitsSignal)
+{
+    Stub stub;
+    stub.set(ADDR(CompressSettingPage, showWarningDialog), showWarningDialog_stub);
+
+    // 设置多文件
+    m_tester->m_listFiles = QStringList() << "/tmp/file1.txt" << "/tmp/file2.txt";
+
+    // 设置压缩格式和路径
+    m_tester->m_pCompressTypeLbl->setText("zip");
+    m_tester->m_strMimeType = "application/zip";
+    m_tester->m_pSavePathEdt->setText("/tmp");
+
+    // 开启分别创建压缩包开关（文件名输入框被置空）
+    m_tester->m_pSeparateCompressBtn->setChecked(true);
+    m_tester->m_pSeparateCompressBtn->setVisible(true);
+
+    // 监听信号
+    QSignalSpy spy(m_tester, SIGNAL(signalSeparateCompressClicked(QList<CompressParameter>)));
+    m_tester->slotCompressClicked();
+
+    // 验证信号已发出（即使文件名为空，分别压缩分支应在 checkCompressOptionValid 之前执行）
+    EXPECT_EQ(spy.count(), 1);
+
+    // 验证参数列表
+    QList<CompressParameter> listParams = qvariant_cast<QList<CompressParameter>>(spy.takeFirst().at(0));
+    EXPECT_EQ(listParams.count(), 2);
+
+    // 验证每个参数的 strArchiveName 为源文件原名 + 格式后缀
+    EXPECT_EQ(listParams[0].strArchiveName, QString("file1.zip"));
+    EXPECT_EQ(listParams[1].strArchiveName, QString("file2.zip"));
+
+    // 验证每个参数只包含一个源文件
+    EXPECT_EQ(listParams[0].listCompressFiles.count(), 1);
+    EXPECT_EQ(listParams[1].listCompressFiles.count(), 1);
+    EXPECT_EQ(listParams[0].listCompressFiles.first(), QString("/tmp/file1.txt"));
+    EXPECT_EQ(listParams[1].listCompressFiles.first(), QString("/tmp/file2.txt"));
+}
+
+// Bug #5 回归：验证每个参数的 qSize 为单个文件大小，而非所有文件总大小
+TEST_F(UT_CompressSettingPage, test_SeparateCompress_PerFileSize)
+{
+    // 创建临时文件以获取真实文件大小
+    QTemporaryDir tmpDir;
+    ASSERT_TRUE(tmpDir.isValid());
+    QString file1Path = tmpDir.path() + "/file1.txt";
+    QString file2Path = tmpDir.path() + "/file2.txt";
+    {
+        QFile f1(file1Path);
+        ASSERT_TRUE(f1.open(QIODevice::WriteOnly));
+        f1.write(QByteArray(100, 'x'));
+        f1.close();
+    }
+    {
+        QFile f2(file2Path);
+        ASSERT_TRUE(f2.open(QIODevice::WriteOnly));
+        f2.write(QByteArray(200, 'y'));
+        f2.close();
+    }
+    qint64 size1 = QFileInfo(file1Path).size();
+    qint64 size2 = QFileInfo(file2Path).size();
+
+    Stub stub;
+    stub.set(ADDR(CompressSettingPage, showWarningDialog), showWarningDialog_stub);
+
+    m_tester->m_listFiles = QStringList() << file1Path << file2Path;
+    m_tester->m_pCompressTypeLbl->setText("zip");
+    m_tester->m_strMimeType = "application/zip";
+    m_tester->m_pSavePathEdt->setText(tmpDir.path());
+
+    m_tester->m_pSeparateCompressBtn->setChecked(true);
+    m_tester->m_pSeparateCompressBtn->setVisible(true);
+
+    QSignalSpy spy(m_tester, SIGNAL(signalSeparateCompressClicked(QList<CompressParameter>)));
+    m_tester->slotCompressClicked();
+
+    ASSERT_EQ(spy.count(), 1);
+    QList<CompressParameter> listParams = qvariant_cast<QList<CompressParameter>>(spy.takeFirst().at(0));
+    ASSERT_EQ(listParams.count(), 2);
+
+    // 验证每个参数的 qSize 为对应单文件大小，而非总大小
+    EXPECT_EQ(listParams[0].qSize, size1);
+    EXPECT_EQ(listParams[1].qSize, size2);
+}
+
+// AC-3: 开关关闭时点击压缩走原有信号 signalCompressClicked
+TEST_F(UT_CompressSettingPage, test_SeparateCompress_Off_EmitsOriginalSignal)
+{
+    Stub stub;
+    stub.set(ADDR(CompressSettingPage, showWarningDialog), showWarningDialog_stub);
+    stub.set(ADDR(CompressSettingPage, checkCompressOptionValid), checkCompressOptionValid_stub);
+    g_checkCompressOptionValid_result = true;
+
+    m_tester->m_listFiles = QStringList() << "/tmp/file1.txt" << "/tmp/file2.txt";
+    m_tester->m_pCompressTypeLbl->setText("zip");
+    m_tester->m_strMimeType = "application/zip";
+    m_tester->m_pSavePathEdt->setText("/tmp");
+    m_tester->m_pFileNameEdt->setText("archive");
+
+    // 确保开关关闭
+    m_tester->m_pSeparateCompressBtn->setChecked(false);
+
+    QSignalSpy spySeparate(m_tester, SIGNAL(signalSeparateCompressClicked(QList<CompressParameter>)));
+    QSignalSpy spyOriginal(m_tester, SIGNAL(signalCompressClicked(QVariant)));
+
+    m_tester->slotCompressClicked();
+
+    EXPECT_EQ(spySeparate.count(), 0);
+    EXPECT_EQ(spyOriginal.count(), 1);
+}
+
+// AC-3: 验证分别压缩参数中的压缩格式和保存路径一致
+TEST_F(UT_CompressSettingPage, test_SeparateCompress_ArchiveName_Format)
+{
+    Stub stub;
+    stub.set(ADDR(CompressSettingPage, showWarningDialog), showWarningDialog_stub);
+
+    m_tester->m_listFiles = QStringList() << "/tmp/doc1.txt" << "/tmp/doc2.txt";
+    m_tester->m_pCompressTypeLbl->setText("7z");
+    m_tester->m_strMimeType = "application/x-7z-compressed";
+    m_tester->m_pSavePathEdt->setText("/home/user");
+
+    m_tester->m_pSeparateCompressBtn->setChecked(true);
+    m_tester->m_pSeparateCompressBtn->setVisible(true);
+
+    QSignalSpy spy(m_tester, SIGNAL(signalSeparateCompressClicked(QList<CompressParameter>)));
+    m_tester->slotCompressClicked();
+
+    EXPECT_EQ(spy.count(), 1);
+    QList<CompressParameter> listParams = qvariant_cast<QList<CompressParameter>>(spy.takeFirst().at(0));
+    EXPECT_EQ(listParams.count(), 2);
+
+    // 验证格式和路径
+    for (const auto &param : listParams) {
+        EXPECT_TRUE(param.strArchiveName.endsWith(".7z"));
+        EXPECT_EQ(param.strTargetPath, QString("/home/user"));
+        EXPECT_EQ(param.strMimeType, QString("application/x-7z-compressed"));
+    }
 }

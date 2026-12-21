@@ -12,6 +12,7 @@
 #include "archivejob.h"
 
 #include <DMainWindow>
+#include <QList>
 #include <DFileWatcher>
 
 class QStackedWidget;
@@ -385,6 +386,12 @@ private Q_SLOTS:
     void slotCompress(const QVariant &val);
 
     /**
+     * @brief slotSeparateCompress 分别创建压缩包（批量串行压缩）
+     * @param listParams 各源文件的压缩参数列表
+     */
+    void slotSeparateCompress(const QList<CompressParameter> &listParams);
+
+    /**
      * @brief slotJobFinshed    操作结束处理
      * @param eJobType            job类型
      * @param eFinishType           结束类型
@@ -531,6 +538,11 @@ private Q_SLOTS:
      */
     void slotCheckFinished(const QString &strError, const QString &strToolTip);
 
+    /**
+     * @brief startNextSeparateCompress 启动下一个分别压缩任务
+     */
+    void startNextSeparateCompress();
+
 private:
     QString m_strProcessID;              // 应用唯一标识（用于退出应用时清除缓存文件）
     bool m_initFlag = false;        // 界面是否初始化标志
@@ -568,6 +580,8 @@ private:
     OpenFileWatcher *m_pOpenFileWatcher;    // 打开压缩包文件监控
 
     CompressParameter m_stCompressParameter;        // 压缩参数（压缩、追加压缩等）
+    QList<CompressParameter> m_listSeparateParams;  // 分别创建压缩包参数队列
+    int m_iCurSeparateIndex = -1;                    // 当前分别压缩索引（-1 表示非分别压缩模式）
     UnCompressParameter m_stUnCompressParameter;    // 解压参数（加载、解压等）
 
     UpdateOptions m_stUpdateOptions;        // 更新压缩包时选项
