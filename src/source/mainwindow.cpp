@@ -301,6 +301,7 @@ void MainWindow::initConnections()
     connect(m_pCompressPage, &CompressPage::signalCompressNextClicked, this, &MainWindow::slotCompressNext);
     connect(m_pCompressPage, &CompressPage::signalFileChoose, this, &MainWindow::slotChoosefiles);
     connect(m_pCompressSettingPage, &CompressSettingPage::signalCompressClicked, this, &MainWindow::slotCompress);
+    connect(m_pCompressSettingPage, &CompressSettingPage::signalSeparateCompressClicked, this, &MainWindow::slotSeparateCompress);
     connect(m_pUnCompressPage, &UnCompressPage::signalUncompress, this, &MainWindow::slotUncompressClicked);
     connect(m_pUnCompressPage, &UnCompressPage::signalExtract2Path, this, &MainWindow::slotExtract2Path);
     connect(m_pUnCompressPage, &UnCompressPage::signalDelFiles, this, &MainWindow::slotDelFiles);
@@ -1319,6 +1320,131 @@ void MainWindow::slotCompress(const QVariant &val)
     }
 }
 
+void MainWindow::startNextSeparateCompress()
+{
+    if (m_iCurSeparateIndex < 0 || m_iCurSeparateIndex >= m_listSeparateParams.count()) {
+        // 所有分别压缩任务已完成，重置状态
+        m_iCurSeparateIndex = -1;
+        m_listSeparateParams.clear();
+        return;
+    }
+
+    const CompressParameter &param = m_listSeparateParams.at(m_iCurSeparateIndex);
+    m_stCompressParameter = param;
+#ifdef __aarch64__
+    maxFileSize_ = param.qSize;
+#endif
+
+    qCInfo(appLog) << "Separate compress [" << (m_iCurSeparateIndex + 1) << "/" << m_listSeparateParams.count()
+                   << "] archive:" << param.strArchiveName;
+
+    // 为当前源文件构建单文件 FileEntry 列表（使用与 CompressView::fileInfo2Entry 一致的逻辑）
+    QList<FileEntry> listEntry;
+    QFileInfo srcInfo(param.listCompressFiles.isEmpty() ? QString() : param.listCompressFiles.first());
+    FileEntry entry;
+    entry.strFullPath = srcInfo.filePath();
+    entry.strFileName = srcInfo.fileName();
+    entry.isDirectory = srcInfo.isDir();
+    if (entry.isDirectory) {
+        entry.qSize = param.qSize;
+    } else {
+        entry.qSize = srcInfo.size();
+    }
+#if (QT_VERSION < QT_VERSION_CHECK(6, 0, 0))
+    entry.uLastModifiedTime = srcInfo.lastModified().toTime_t();
+#else
+    entry.uLastModifiedTime = srcInfo.lastModified().toSecsSinceEpoch();
+#endif
+    listEntry << entry;
+
+    // 准备别名条目（与 slotCompress 一致）
+    if (!prepareCompressAliasEntries(listEntry)) {
+        return;
+    }
+
+    QString strDestination = param.strTargetPath + QDir::separator() + param.strArchiveName;
+
+    // 构建压缩参数
+    CompressOptions options;
+    options.bEncryption = param.bEncryption;
+    options.strPassword = param.strPassword;
+    options.strEncryptionMethod = param.strEncryptionMethod;
+    options.strCompressionMethod = param.strCompressionMethod;
+    options.bHeaderEncryption = param.bHeaderEncryption;
+    options.bSplit = param.bSplit;
+    options.iVolumeSize = param.iVolumeSize;
+    options.iCompressionLevel = param.iCompressionLevel;
+    options.qTotalSize = param.qSize;
+    options.bTar_7z = param.bTar_7z;
+    options.iCPUTheadNum = param.iCPUTheadNum;
+
+    // 插件类型选择逻辑（与 slotCompress 完全一致，含 ARM 平台优化和密码场景）
+    bool bUseLibarchive = false;
+#ifdef __aarch64__ // 华为arm平台 zip压缩 性能提升
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    if (maxFileSize_ > 50 * 1024 * 1024) {
+        bUseLibarchive = true;
+    } else if (param.qSize > 200 * 1024 * 1024) {
+        bUseLibarchive = true;
+    } else if (param.qSize > 100 * 1024 * 1024 && maxFileSize_ > 10 * 1024 * 1024) {
+        bUseLibarchive = true;
+    } else {
+        double maxFileSizeProportion = static_cast<double>(maxFileSize_) / static_cast<double>(param.qSize);
+        bUseLibarchive = maxFileSizeProportion > 0.6;
+    }
+#endif
+#endif
+
+    bool useLibzipForPassword = false;
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    if ("application/zip" == param.strMimeType
+        && !param.strPassword.isEmpty()) {
+        useLibzipForPassword = true;
+    }
+#endif
+
+    UiTools::AssignPluginType eType = UiTools::APT_Auto;
+    if (true == useLibzipForPassword) {
+        eType = UiTools::APT_Libzip;
+    } else if ((false == options.bSplit) && true == bUseLibarchive && "application/zip" == param.strMimeType) {
+        eType = UiTools::APT_Libarchive;
+    } else if (options.bSplit && "application/zip" == param.strMimeType) {
+        eType = UiTools::APT_Cli7z;
+    } else if ("application/x-compressed-tar" == param.strMimeType && param.strArchiveName.endsWith("tar.gz")) {
+        if (1 == param.iCPUTheadNum) {
+            eType = UiTools::APT_Libarchive;
+        } else {
+            eType = UiTools::APT_Libpigz;
+        }
+    }
+
+    // 切换进度界面（必须先切进度页再启动压缩，与 slotCompress 一致）
+    m_pProgressPage->setProgressType(PT_Compress);
+    m_pProgressPage->setTotalSize(param.qSize);
+    m_pProgressPage->setArchiveName(param.strArchiveName);
+    m_pProgressPage->restartTimer();
+
+    m_operationtype = Operation_Create;
+    m_ePageID = PI_CompressProgress;
+    refreshPage();
+
+    if (!ArchiveManager::get_instance()->createArchive(listEntry, strDestination, options, eType)) {
+        cleanupCompressAliasEntries();
+        showErrorMessage(FI_Compress, EI_NoPlugin);
+    }
+}
+
+void MainWindow::slotSeparateCompress(const QList<CompressParameter> &listParams)
+{
+    qCInfo(appLog) << "Separate compress started, count:" << listParams.count();
+    m_listSeparateParams = listParams;
+    m_iCurSeparateIndex = 0;
+    m_operationtype = Operation_Create;
+
+    // 开始第一个文件的压缩
+    startNextSeparateCompress();
+}
+
 void MainWindow::slotJobFinished(ArchiveJob::JobType eJobType, PluginFinishType eFinishType, ErrorType eErrorType)
 {
     qCInfo(appLog) << "操作类型：" << eJobType << "****结束类型：" << eFinishType << "****错误类型" << eErrorType;
@@ -1335,6 +1461,35 @@ void MainWindow::slotJobFinished(ArchiveJob::JobType eJobType, PluginFinishType 
     case PFT_Error:
         handleJobErrorFinished(eJobType, eErrorType);   // 处理job错误结束
         break;
+    }
+
+    // 分别创建压缩包模式：一个文件完成后继续下一个
+    if (m_iCurSeparateIndex >= 0) {
+        int iCompletedIndex = m_iCurSeparateIndex;
+        int iTotalCount = m_listSeparateParams.count();
+        m_iCurSeparateIndex++;
+        if (m_iCurSeparateIndex < iTotalCount && PFT_Nomral == eFinishType) {
+            qCInfo(appLog) << "Separate compress" << (iCompletedIndex + 1) << "/" << iTotalCount
+                           << "finished, starting next:" << m_listSeparateParams.at(m_iCurSeparateIndex).strArchiveName;
+            startNextSeparateCompress();
+            return;
+        } else {
+            // 全部完成或出错/取消，重置分别压缩状态并输出汇总
+            if (PFT_Nomral == eFinishType) {
+                qCInfo(appLog) << "Separate compress all completed:" << iTotalCount << "archives created successfully";
+            } else if (PFT_Cancel == eFinishType) {
+                qCInfo(appLog) << "Separate compress cancelled at" << (iCompletedIndex + 1) << "/" << iTotalCount
+                               << "- completed:" << iCompletedIndex << "cancelled:" << 1
+                               << "remaining:" << (iTotalCount - iCompletedIndex - 1);
+            } else {
+                qCInfo(appLog) << "Separate compress failed at" << (iCompletedIndex + 1) << "/" << iTotalCount
+                               << "- completed:" << iCompletedIndex << "failed:" << 1
+                               << "remaining:" << (iTotalCount - iCompletedIndex - 1);
+            }
+            cleanupCompressAliasEntries();
+            m_iCurSeparateIndex = -1;
+            m_listSeparateParams.clear();
+        }
     }
 
     m_operationtype = Operation_NULL;   // 重置操作类型

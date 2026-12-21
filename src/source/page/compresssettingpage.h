@@ -16,6 +16,8 @@
 #include <DDialog>
 #include <DFrame>
 
+#include <QList>
+
 DWIDGET_USE_NAMESPACE
 
 
@@ -24,6 +26,8 @@ class CustomCheckBox;
 class CustomPushButton;
 class CustomCombobox;
 class PluginManager;
+
+struct CompressParameter;
 
 // 类型控件
 class TypeLabel: public DFrame
@@ -180,6 +184,7 @@ private:
 
 signals:
     void signalCompressClicked(const QVariant &val);
+    void signalSeparateCompressClicked(const QList<CompressParameter> &listParams);
 
 private slots:
     /**
@@ -232,6 +237,12 @@ private slots:
      */
     void slotEchoModeChanged(bool bEchoOn);
 
+    /**
+     * @brief slotSeparateCompressToggled 分别创建压缩包开关状态变化
+     * @param bChecked 是否选中
+     */
+    void slotSeparateCompressToggled(bool bChecked);
+
 private:
     // 左侧界面
     DLabel *m_pTypePixmapLbl;        // 类型图标
@@ -241,6 +252,8 @@ private:
 
     // 右侧界面
     DLineEdit *m_pFileNameEdt = nullptr;  // 压缩包名称
+    DLabel *m_pSeparateCompressLbl = nullptr;      // 分别创建压缩包标签
+    CustomSwitchButton *m_pSeparateCompressBtn = nullptr;  // 分别创建压缩包开关
     DFileChooserEdit *m_pSavePathEdt = nullptr;   // 保存路径
     CustomSwitchButton *m_pAdvancedBtn = nullptr;    // 高级选项
     DLabel *m_pEncryptedLbl = nullptr;        // 加密文件标签
