@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+# SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -26,7 +26,7 @@ find_package(PkgConfig REQUIRED)
 find_package(ZLIB REQUIRED)
 include(FindPkgConfig)
 
-set(qt_required_components Widgets Concurrent Test)
+set(qt_required_components Core Widgets Concurrent DBus Test)
 
 if (QT_DESIRED_VERSION MATCHES 6)
     list(APPEND qt_required_components Core5Compat)
@@ -38,6 +38,8 @@ find_package(KF${KF_VERSION_MAJOR}Codecs REQUIRED)
 
 set(LINK_LIBS
     Qt${QT_DESIRED_VERSION}::Widgets
+    Qt${QT_DESIRED_VERSION}::Core
+    Qt${QT_DESIRED_VERSION}::DBus
     Qt${QT_DESIRED_VERSION}::Concurrent
     Qt${QT_DESIRED_VERSION}::Test
     Dtk${DTK_VERSION_MAJOR}::Widget

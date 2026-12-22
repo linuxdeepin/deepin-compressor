@@ -213,6 +213,7 @@ Q_SIGNALS:
 
 public:
     Plugintype m_ePlugintype = PT_UnKnown;
+    int longNameErrorCount() const { return m_longNameErrorCount; }
 
 //    bool getHandleCurEntry() const;
 
@@ -229,6 +230,7 @@ protected:
     WorkType m_workStatus = WT_List;  // 记录当前工作状态（add、list、extract...）
 
     ErrorType m_eErrorType = ET_NoError;    // 错误类型
+    int m_longNameErrorCount = 0;  // 超长文件名错误计数
     QString m_strPassword;          // 密码
 
     bool m_bCancel = false;     // 是否取消

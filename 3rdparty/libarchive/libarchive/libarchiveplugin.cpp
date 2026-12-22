@@ -320,18 +320,7 @@ PluginFinishType LibarchivePlugin::extractFiles(const QList<FileEntry> &files, c
         // entryFI is the fileinfo pointing to where the file will be
         // written from the archive.
 
-        // 针对文件夹名称过长的情况，直接提示解压失败，文件夹名称过长
-//        QStringList listPath = entryName.split(QDir::separator());
-//        listPath.removeLast();
-//        for (int i = 0; i < listPath.count(); ++i) {
-//            if (NAME_MAX < QString(listPath[i]).toLocal8Bit().length()) {
-//                emit signalCurFileName(entryName); // 发送当前正在解压的文件名
-//                m_eErrorType = ET_LongNameError;
-//                return PFT_Error;
-//            }
-//        }
-
-
+        // 超长文件名/超长目录层级检测：非 ulnfs 时不再截断，直接返回错误
         QString strFilePath;
         QString strTempFileName = entryName;
         int iSepIndex = entryName.lastIndexOf(QDir::separator());
@@ -345,38 +334,34 @@ PluginFinishType LibarchivePlugin::extractFiles(const QList<FileEntry> &files, c
         QString tempFilePathName;
         QString strOriginName = entryName;
         if(!bLnfs) {
-            QString sDir = m_common->handleLongNameforPath(strFilePath, entryName, m_mapLongDirName, m_mapRealDirValue);
-            if(sDir.length() > 0) {
-               strFilePath = sDir.endsWith(QDir::separator())?sDir.left(sDir.length() -1):sDir;
-               if(entryName.endsWith(QDir::separator())) {
-                   entryName = sDir;
-               } else if (NAME_MAX >= QString(strTempFileName).toLocal8Bit().length()) {
-                   entryName = sDir + strTempFileName;
-               }
-               if(!m_mapLongDirName.isEmpty()) {
-                   bLongName = true;
-               }
+            // 检查文件名是否超过 NAME_MAX
+            if (NAME_MAX < QString(strTempFileName).toLocal8Bit().length() && !entryName.endsWith(QDir::separator())) {
+                bLongName = true;
+            }
+            // 检查目录路径中每个分量是否超过 NAME_MAX
+            if (!bLongName && !strFilePath.isEmpty()) {
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+                QStringList pathSegments = strFilePath.split(QDir::separator(), QString::SkipEmptyParts);
+#else
+                QStringList pathSegments = strFilePath.split(QDir::separator(), Qt::SkipEmptyParts);
+#endif
+                for (const QString &seg : pathSegments) {
+                    if (NAME_MAX < seg.toLocal8Bit().length()) {
+                        bLongName = true;
+                        break;
+                    }
+                }
+            }
+            // 检查总路径长度是否超过 PATH_MAX
+            if (!bLongName && PATH_MAX < entryName.toLocal8Bit().length()) {
+                bLongName = true;
             }
 
-            if (NAME_MAX < QString(strTempFileName).toLocal8Bit().length() && !entryName.endsWith(QDir::separator())) {
-                QString strTemp = strTempFileName.left(TRUNCATION_FILE_LONG);
-
-                // 保存文件路径，不同目录下的同名文件分开计数,文件解压结束后才添加计数，
-                tempFilePathName = strFilePath + QDir::separator() + strTemp;   // 路径加截取后的文件名
-                if (m_mapLongName[tempFilePathName] >= LONGFILE_SAME_FILES) {
-                    emit signalCurFileName(entryName); // 发送当前正在解压的文件名
-                    m_eErrorType = ET_LongNameError;
-                    return PFT_Error;
-                }
+            if (bLongName) {
+                m_longNameErrorCount++;
+                emit signalCurFileName(strOriginName);
                 m_eErrorType = ET_LongNameError;
-                bLongName = true;
-
-                // bug 117553 tar格式含有多个长名称文件的压缩包，解压第一个同名文件编号是（000）
-                strTempFileName = strTemp + QString("(%1)").arg(m_mapLongName[tempFilePathName] + 1, LONGFILE_SUFFIX_FieldWidth, BINARY_NUM, QChar('0')) + "." + QFileInfo(entryName).completeSuffix();
-                entryName = strTempFileName;
-                if (iIndex >= 0) {
-                    entryName = strFilePath + QDir::separator() + strTempFileName;
-                }
+                return PFT_Error;
             }
         }
         QFileInfo entryFI(entryName);
@@ -389,21 +374,9 @@ PluginFinishType LibarchivePlugin::extractFiles(const QList<FileEntry> &files, c
             if (isAtRootPath) { //提取首层目录下文件
                 archive_entry_copy_pathname(entry, entryName.toUtf8().constData());
             } else {
-                if(bLongName) {
-                    int nCnt = rootNode.count(QDir::separator());
-                    int nIndex = 0;
-                    for(int i = 0; i < nCnt; i++){
-                        nIndex = entryName.indexOf(QDir::separator(), nIndex);
-                        nIndex++;
-                    }
-                    const QString truncatedFilename(entryName.remove(0, nIndex));
-                    archive_entry_copy_pathname(entry, QFile::encodeName(truncatedFilename).constData());
-                    entryFI = QFileInfo(truncatedFilename);
-                } else {
-                    const QString truncatedFilename(entryName.remove(entryName.indexOf(rootNode), rootNode.size()));
-                    archive_entry_copy_pathname(entry, QFile::encodeName(truncatedFilename).constData());
-                    entryFI = QFileInfo(truncatedFilename);
-                }
+                const QString truncatedFilename(entryName.remove(entryName.indexOf(rootNode), rootNode.size()));
+                archive_entry_copy_pathname(entry, QFile::encodeName(truncatedFilename).constData());
+                entryFI = QFileInfo(truncatedFilename);
             }
         } else {
             archive_entry_copy_pathname(entry, entryName.toUtf8().constData());

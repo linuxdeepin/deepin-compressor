@@ -211,26 +211,67 @@ PluginFinishType CliInterface::extractFiles(const QList<FileEntry> &files, const
         }
         //长文件解压
         if (!bLnfs) {
-            for (FileEntry entry : m_files) {
-                if (NAME_MAX < entry.strFileName.toLocal8Bit().length() || NAME_MAX < entry.strFullPath.toLocal8Bit().length()) {
+            for (const FileEntry &entry : m_files) {
+                bool bLong = (NAME_MAX < entry.strFileName.toLocal8Bit().length());
+                if (!bLong && !entry.strFullPath.isEmpty()) {
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+                    QStringList segments = entry.strFullPath.split(QDir::separator(), QString::SkipEmptyParts);
+#else
+                    QStringList segments = entry.strFullPath.split(QDir::separator(), Qt::SkipEmptyParts);
+#endif
+                    for (const QString &seg : segments) {
+                        if (NAME_MAX < seg.toLocal8Bit().length()) {
+                            bLong = true;
+                            break;
+                        }
+                    }
+                }
+                if (!bLong && PATH_MAX < entry.strFullPath.toLocal8Bit().length()) {
+                    bLong = true;
+                }
+                if (bLong) {
                     bHandleLongName = true;
                     break;
                 }
             }
         }
 
-        if (bHandleLongName && !checkMoveCapability()) {
-            qCWarning(ifaceLog) << "Long filename detected, but moveProgram (" << m_cliProps->property("moveProgram").toString() << ") is not available.";
-            qCWarning(ifaceLog) << "Archive format:" << m_mimetype.name() << "Skipping long name handling.";
-            qCWarning(ifaceLog) << "The extraction tool will report errors for files with names exceeding system limit (255 bytes).";
-            bHandleLongName = false;
+        if (bHandleLongName) {
+            // 超长文件名检测：不再截断，直接返回错误
+            for (const FileEntry &entry : m_files) {
+                bool bLong = (NAME_MAX < entry.strFileName.toLocal8Bit().length());
+                if (!bLong && !entry.strFullPath.isEmpty()) {
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+                    QStringList segments = entry.strFullPath.split(QDir::separator(), QString::SkipEmptyParts);
+#else
+                    QStringList segments = entry.strFullPath.split(QDir::separator(), Qt::SkipEmptyParts);
+#endif
+                    for (const QString &seg : segments) {
+                        if (NAME_MAX < seg.toLocal8Bit().length()) {
+                            bLong = true;
+                            break;
+                        }
+                    }
+                }
+                if (!bLong && PATH_MAX < entry.strFullPath.toLocal8Bit().length()) {
+                    bLong = true;
+                }
+                if (bLong) {
+                    m_longNameErrorCount++;
+                    emit signalCurFileName(entry.strFullPath);
+                    break;
+                }
+            }
+            m_eErrorType = ET_LongNameError;
+            emit signalFinished(PFT_Error);
+            return PFT_Error;
         }
 
         if (destPath.startsWith("/tmp") && destPath.contains("/deepin-compressor-")) {   // 打开解压列表文件
             if (!QDir(destPath).exists()) {
                 QDir(destPath).mkpath(destPath);
             }
-        } else if (!bHandleLongName) {   // 判断不是打开解压列表文件的临时目录，设置提取的临时目录
+        } else {   // 判断不是打开解压列表文件的临时目录，设置提取的临时目录
             // 设置临时目录
             m_extractTempDir.reset(new QTemporaryDir(QStringLiteral(".%1-").arg(QCoreApplication::applicationName())));
             if (!m_extractTempDir->isValid()) {
@@ -241,15 +282,6 @@ PluginFinishType CliInterface::extractFiles(const QList<FileEntry> &files, const
 
             destPath = m_extractTempDir->path();
             qCInfo(ifaceLog) << "extract temp path--- " << destPath;
-        }
-        if (bHandleLongName) {
-            if (!handleLongNameExtract(m_files)) {
-                if (m_eErrorType == ET_NoError) {
-                    m_eErrorType = ET_FileWriteError;
-                }
-                emit signalFinished(PFT_Error);
-                return PFT_Error;
-            }
         }
     } else {
         if (!QDir(destPath).exists() && !QDir(destPath).mkpath(destPath)) {
@@ -280,26 +312,36 @@ PluginFinishType CliInterface::extractFiles(const QList<FileEntry> &files, const
             }
         }
 
-        if (bHandleLongName && !checkMoveCapability()) {
-            qCWarning(ifaceLog) << "Long filename detected, but moveProgram (" << m_cliProps->property("moveProgram").toString() << ") is not available.";
-            qCWarning(ifaceLog) << "Archive format:" << m_mimetype.name() << "Skipping long name handling.";
-            qCWarning(ifaceLog) << "The extraction tool will report errors for files with names exceeding system limit (255 bytes).";
-            bHandleLongName = false;
-        }
-
         if (bHandleLongName) {
-            if (!handleLongNameExtract(arcData.mapFileEntry.values())) {
-                if (m_eErrorType == ET_NoError) {
-                    m_eErrorType = ET_FileWriteError;
+            // 超长文件名检测：不再截断，直接返回错误
+            for (QMap<QString, FileEntry>::const_iterator iter = arcData.mapFileEntry.begin(); iter != arcData.mapFileEntry.end(); iter++) {
+                bool bLong = (NAME_MAX < iter.value().strFileName.toLocal8Bit().length());
+                if (!bLong && !iter.value().strFullPath.isEmpty()) {
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+                    QStringList segments = iter.value().strFullPath.split(QDir::separator(), QString::SkipEmptyParts);
+#else
+                    QStringList segments = iter.value().strFullPath.split(QDir::separator(), Qt::SkipEmptyParts);
+#endif
+                    for (const QString &seg : segments) {
+                        if (NAME_MAX < seg.toLocal8Bit().length()) {
+                            bLong = true;
+                            break;
+                        }
+                    }
                 }
-                emit signalFinished(PFT_Error);
-                return PFT_Error;
+                if (!bLong && PATH_MAX < iter.value().strFullPath.toLocal8Bit().length()) {
+                    bLong = true;
+                }
+                if (bLong) {
+                    m_longNameErrorCount++;
+                    emit signalCurFileName(iter.value().strFullPath);
+                    break;
+                }
             }
+            m_eErrorType = ET_LongNameError;
+            emit signalFinished(PFT_Error);
+            return PFT_Error;
         }
-    }
-    if (bHandleLongName) {
-        m_eErrorType = ET_LongNameError;
-        return list();
     }
 
     QDir::setCurrent(destPath);

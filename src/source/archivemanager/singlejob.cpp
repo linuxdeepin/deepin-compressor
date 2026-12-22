@@ -158,6 +158,7 @@ void SingleJob::slotFinished(PluginFinishType eType)
 
     if (m_pInterface) {
         m_eErrorType = m_pInterface->errorType();
+        m_longNameErrorCount = m_pInterface->longNameErrorCount();
         qCDebug(appLog) << "Error type:" << m_eErrorType;
     }
 
