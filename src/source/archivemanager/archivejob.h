@@ -114,6 +114,7 @@ public:
     JobType m_eJobType = JT_NoJob;     // 操作类型
     PluginFinishType m_eFinishedType = PFT_Nomral;
     ErrorType m_eErrorType = ET_NoError;
+    int m_longNameErrorCount = 0;  // 超长文件名错误计数
 
 };
 

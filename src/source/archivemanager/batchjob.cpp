@@ -269,6 +269,7 @@ void BatchExtractJob::slotHandleSingleJobFinished()
             m_eJobType = m_pCurJob->m_eJobType;
             m_eFinishedType = m_pCurJob->m_eFinishedType;
             m_eErrorType = m_pCurJob->m_eErrorType;
+            m_longNameErrorCount = m_pCurJob->m_longNameErrorCount;
 
             qCWarning(appLog) << "Job failed or cancelled - ErrorType:" << m_eErrorType;
             // 子job错误或取消，发送结束信号

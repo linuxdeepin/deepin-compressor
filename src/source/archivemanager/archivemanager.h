@@ -225,6 +225,12 @@ private Q_SLOTS:
 
 private:
     ArchiveJob *m_pArchiveJob = nullptr;     // 当前操作指针
+    int m_longNameErrorCount = 0;  // 超长文件名错误计数
+
+public:
+    int longNameErrorCount() const { return m_longNameErrorCount; }
+
+private:
 
     ReadOnlyArchiveInterface *m_pInterface = nullptr;   // 当前插件指针（只存储load操作的interface，方便解压等操作）
     ReadOnlyArchiveInterface *m_pTempInterface = nullptr;   // 存储job结束即需要删除的interface

@@ -499,6 +499,8 @@ void ArchiveManager::slotJobFinished()
                << "FinishType:" << eFinishType
                << "ErrorType:" << eErrorType;
 
+        m_longNameErrorCount = m_pArchiveJob->m_longNameErrorCount;
+
         // 释放job
         m_pArchiveJob->deleteLater();
         m_pArchiveJob = nullptr;

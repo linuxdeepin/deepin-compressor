@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -18,6 +18,7 @@
 #include "archivemanager.h"
 #include "DebugTimeManager.h"
 #include "popupdialog.h"
+#include "longfilenameerrordialog.h"
 #include "progressdialog.h"
 #include "datamanager.h"
 #include "ddesktopservicesthread.h"
@@ -1917,7 +1918,7 @@ void MainWindow::handleJobErrorFinished(ArchiveJob::JobType eJobType, ErrorType 
             }
             // 文件名过长
             case ET_LongNameError:
-                showErrorMessage(FI_Uncompress, EI_LongFileName);
+                showLongFileNameErrorDialog(m_strCurrentName);
                 break;
             default: {
                 showErrorMessage(FI_Uncompress, EI_ArchiveDamaged);
@@ -1942,6 +1943,10 @@ void MainWindow::handleJobErrorFinished(ArchiveJob::JobType eJobType, ErrorType 
         case ET_FileSeekError:
             showErrorMessage(FI_Load, EI_FileSeekError);
             break;
+        // 文件名过长
+        case ET_LongNameError:
+            showLongFileNameErrorDialog(m_strCurrentName);
+            break;
         default:
             showErrorMessage(FI_Load, EI_ArchiveDamaged);
             break;
@@ -1961,7 +1966,7 @@ void MainWindow::handleJobErrorFinished(ArchiveJob::JobType eJobType, ErrorType 
             // 提取出错
             switch (eErrorType) {
             case ET_LongNameError: {
-                sendMessage(new CustomFloatingMessage(icon, tr("Extraction failed: the file name is too long"), 1000, this));
+                showLongFileNameErrorDialog(m_strCurrentName);
                 break;
             }
             default:
@@ -2011,8 +2016,7 @@ void MainWindow::handleJobErrorFinished(ArchiveJob::JobType eJobType, ErrorType 
                 break;
             // 文件名过长
             case ET_LongNameError:
-                showErrorMessage(FI_Uncompress, EI_LongFileName,
-                                 !(StartupType::ST_ExtractHere == m_eStartupType || StartupType::ST_Extractto == m_eStartupType));
+                showLongFileNameErrorDialog(m_strCurrentName);
                 break;
             // 创建文件失败
             case ET_FileWriteError:
@@ -2082,8 +2086,7 @@ void MainWindow::handleJobErrorFinished(ArchiveJob::JobType eJobType, ErrorType 
             break;
         // 文件名过长
         case ET_LongNameError:
-            showErrorMessage(FI_Uncompress, EI_LongFileName,
-                             !(StartupType::ST_ExtractHere == m_eStartupType/* || StartupType::SST_Extractto == m_eStartupType*/));
+            showLongFileNameErrorDialog(m_strCurrentName);
             break;
         // 创建文件失败
         case ET_FileWriteError:
@@ -2114,7 +2117,7 @@ void MainWindow::handleJobErrorFinished(ArchiveJob::JobType eJobType, ErrorType 
             if (ET_WrongPassword == eErrorType) { // 打开压缩包中文件密码错误
                 sendMessage(new CustomFloatingMessage(icon, tr("Wrong password"), 1000, this));
             } else if (ET_LongNameError == eErrorType) {
-                sendMessage(new CustomFloatingMessage(icon, tr("Open failed: the file name is too long"), 1000, this));
+                showLongFileNameErrorDialog(m_strCurrentName);
             }
         }
         break;
@@ -2135,6 +2138,51 @@ void MainWindow::handleJobErrorFinished(ArchiveJob::JobType eJobType, ErrorType 
     break;
     default:
         break;
+    }
+}
+
+void MainWindow::showLongFileNameErrorDialog(const QString &fileName)
+{
+    qCInfo(appLog) << "Showing long filename error dialog, file:" << fileName;
+
+    // 获取当前解压目标路径，为空时使用 $HOME 作为兜底（双击打开场景 targetPath 可能为空）
+    QString targetPath = m_stUnCompressParameter.strExtractPath;
+    if (targetPath.isEmpty()) {
+        targetPath = QDir::homePath();
+    }
+
+    // 获取超长文件名错误计数
+    int longNameCount = ArchiveManager::get_instance()->longNameErrorCount();
+
+    LongFileNameErrorDialog dialog(fileName, targetPath, this, longNameCount);
+    dialog.showDialog();
+
+    // 清理临时别名文件
+    cleanupCompressAliasEntries();
+
+    // 清理解压到一半已写出的残缺临时文件
+    if (!targetPath.isEmpty()) {
+        if (targetPath.startsWith("/tmp") && targetPath.contains("/deepin-compressor-")) {
+            // 临时目录直接整体删除
+            QDir(targetPath).removeRecursively();
+        } else {
+            // 用户目录：仅删除本次解压产生的根条目文件/目录
+            ArchiveData &arcData = DataManager::get_instance().archiveData();
+            for (int i = 0; i < arcData.listRootEntry.count(); ++i) {
+                QString extractedPath = targetPath + QDir::separator() + arcData.listRootEntry[i].strFullPath;
+                if (QFileInfo(extractedPath).isDir()) {
+                    QDir(extractedPath).removeRecursively();
+                } else {
+                    QFile::remove(extractedPath);
+                }
+            }
+        }
+    }
+
+    // 右键快捷解压时，关闭界面
+    if (StartupType::ST_ExtractHere == m_eStartupType || StartupType::ST_Extractto == m_eStartupType) {
+        m_operationtype = Operation_NULL;
+        delayQuitApp();
     }
 }
 
@@ -2458,9 +2506,8 @@ void MainWindow::showSuccessInfo(SuccessInfo eSuccessInfo, ErrorType eErrorType)
     // 解压成功
     case SI_UnCompress:
         m_pSuccessPage->setSuccessDes(tr("Extraction successful", "解压成功"));
-        if (eErrorType == ET_LongNameError) {
-            m_pSuccessPage->setDetail(tr("The file name is too long, so the first 60 characters have been intercepted as the file name."));
-        }
+        // 超长文件名不再截断，无需显示截断成功提示
+        Q_UNUSED(eErrorType)
         break;
     case SI_Convert:
         m_pSuccessPage->setSuccessDes(tr("Conversion successful"));
@@ -2559,7 +2606,7 @@ void MainWindow::showErrorMessage(FailureInfo fFailureInfo, ErrorInfo eErrorInfo
         }
         break;
         case EI_LongFileName: {
-            m_pFailurePage->setFailureDetail(tr("The file name is too long. Keep the name within 60 characters please."), m_strCurrentName); // 文件名过长
+            m_pFailurePage->setFailureDetail(tr("The file name or directory level is too long."), m_strCurrentName); // 文件名过长
         }
         break;
         case EI_CreatFileFailed: {

@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -239,6 +239,12 @@ private:
      * @param bShowRetry        是否显示重试按钮
      */
     void showErrorMessage(FailureInfo fFailureInfo, ErrorInfo eErrorInfo, bool bShowRetry = false);
+
+    /**
+     * @brief showLongFileNameErrorDialog 显示超长文件名错误对话框
+     * @param fileName 超长文件名
+     */
+    void showLongFileNameErrorDialog(const QString &fileName);
 
     /**
      * @brief getConfigWinSize  通过配置文件获取之前保存的窗口大小

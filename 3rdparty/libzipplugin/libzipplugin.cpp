@@ -190,7 +190,7 @@ PluginFinishType LibzipPlugin::extractFiles(const QList<FileEntry> &files, const
                 DataManager::get_instance().archiveData().listRootEntry << entry;
             }
 
-            if (ET_NoError == m_eErrorType || (bHandleLongName == true && ET_NoError == m_eErrorType)) {  // 无错误，继续解压下一个文件
+            if (ET_NoError == m_eErrorType) {  // 无错误，继续解压下一个文件
                 continue;
             } else if (ET_UserCancelOpertion == m_eErrorType) {    // 用户取消，结束解压，返回结束标志
                 zip_close(archive);
@@ -245,7 +245,7 @@ PluginFinishType LibzipPlugin::extractFiles(const QList<FileEntry> &files, const
             // 解压单个文件
             m_eErrorType = extractEntry(archive, m_listCurIndex[i], options, qExtractSize, strFileName, bHandleLongName);
 
-            if (ET_NoError == m_eErrorType || (bHandleLongName == true && ET_NoError == m_eErrorType)) {  // 无错误，继续解压下一个文件
+            if (ET_NoError == m_eErrorType) {  // 无错误，继续解压下一个文件
                 continue;
             } else if (ET_UserCancelOpertion == m_eErrorType) {    // 用户取消，结束解压，返回结束标志
                 zip_close(archive);
@@ -284,10 +284,6 @@ PluginFinishType LibzipPlugin::extractFiles(const QList<FileEntry> &files, const
 
             }
         }
-    }
-
-    if (bHandleLongName == true) {
-        m_eErrorType = ET_LongNameError;
     }
 
     zip_close(archive);
@@ -819,16 +815,7 @@ ErrorType LibzipPlugin::extractEntry(zip_t *archive, zip_int64_t index, const Ex
         strFileName = strFileName.replace(QLatin1Char('\\'), QDir::separator());
     QString strOriginName = strFileName;
 
-    // 针对文件夹名称过长的情况，直接提示解压失败，文件夹名称过长
-//    QStringList listPath = strFileName.split(QDir::separator());
-//    listPath.removeLast();
-//    for (int i = 0; i < listPath.count(); ++i) {
-//        if (NAME_MAX < QString(listPath[i]).toLocal8Bit().length()) {
-//            emit signalCurFileName(strFileName); // 发送当前正在解压的文件名
-//            return ET_LongNameError;
-//        }
-//    }
-
+    // 超长文件名/超长目录层级检测：非 ulnfs 时直接返回错误，不截断
     QString strFilePath;
     QString strTempFileName = strFileName;
     int iIndex = strFileName.lastIndexOf(QDir::separator());
@@ -840,65 +827,39 @@ ErrorType LibzipPlugin::extractEntry(zip_t *archive, zip_int64_t index, const Ex
 
     QString tempFilePathName;
     if(!m_bLnfs) {
-        QString sDir = m_common->handleLongNameforPath(strFilePath, strFileName, m_mapLongDirName, m_mapRealDirValue);
-        if(sDir.length() > 0) {
-           strFilePath = sDir.endsWith(QDir::separator())?sDir.left(sDir.length() -1):sDir;
-           if(strFileName.endsWith(QDir::separator())) {
-               strFileName = sDir;
-           } else if (NAME_MAX >= QString(strTempFileName).toLocal8Bit().length()) {
-               strFileName = sDir + strTempFileName;
-           }
-           if(!m_mapLongDirName.isEmpty()) {
-               bHandleLongName = true;
-           }
-        }
-        if (NAME_MAX < QString(strTempFileName).toLocal8Bit().length() && !strTempFileName.endsWith(QDir::separator())) {
-            QString strTemp = strTempFileName.left(TRUNCATION_FILE_LONG);
-
-            // 保存文件路径，不同目录下的同名文件分开计数,文件解压结束后才添加计数，
-            tempFilePathName = strFilePath + QDir::separator() + strTemp;   // 路径加截取后的文件名
-            if (m_mapLongName[tempFilePathName] >= LONGFILE_SAME_FILES ) {
-                return ET_LongNameError;
-            }
-            bHandleLongName = true;
-            QString sSuffix = QFileInfo(strTempFileName).completeSuffix();
-            if(10 < sSuffix.length()){
-                sSuffix = QFileInfo(strTempFileName).suffix();
-                if(10 < sSuffix.length()) {
-                    sSuffix = sSuffix.right(10);
+        // 检查文件名是否超过 NAME_MAX
+        bool bLong = (NAME_MAX < QString(strTempFileName).toLocal8Bit().length() && !strTempFileName.endsWith(QDir::separator()));
+        // 检查目录路径中每个分量是否超过 NAME_MAX
+        if (!bLong && !strFilePath.isEmpty()) {
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+            QStringList segments = strFilePath.split(QDir::separator(), QString::SkipEmptyParts);
+#else
+            QStringList segments = strFilePath.split(QDir::separator(), Qt::SkipEmptyParts);
+#endif
+            for (const QString &seg : segments) {
+                if (NAME_MAX < seg.toLocal8Bit().length()) {
+                    bLong = true;
+                    break;
                 }
             }
-            strTempFileName = strTemp + QString("(%1)").arg(m_mapLongName[tempFilePathName] + 1, LONGFILE_SUFFIX_FieldWidth, BINARY_NUM, QChar('0')) + "." + sSuffix;
-
-            strFileName = strTempFileName;
-            if (iIndex >= 0) {
-                strFileName = strFilePath + QDir::separator() + strTempFileName;
-            }
-
+        }
+        // 检查总路径长度是否超过 PATH_MAX
+        if (!bLong && PATH_MAX < strFileName.toLocal8Bit().length()) {
+            bLong = true;
+        }
+        if (bLong) {
+            m_longNameErrorCount++;
+            emit signalCurFileName(strOriginName);
+            return ET_LongNameError;
         }
     }
 
     // 提取
     if (!options.strDestination.isEmpty()) {
-        if(bHandleLongName) {
-            int nCnt = options.strDestination.count(QDir::separator());
-            int nIndex = 0;
-            for(int i = 0; i < nCnt; i++){
-                nIndex = strFileName.indexOf(QDir::separator(), nIndex);
-                nIndex++;
-            }
-            strFileName = strFileName.remove(0, nIndex);
-        } else {
-            strFileName = strFileName.remove(0, options.strDestination.size());
-        }
+        strFileName = strFileName.remove(0, options.strDestination.size());
     }
 
-
-    if (bHandleLongName) {
-        emit signalCurFileName(strOriginName); // 发送当前正在解压的文件名
-    } else {
-        emit signalCurFileName(strFileName); // 发送当前正在解压的文件名
-    }
+    emit signalCurFileName(strFileName); // 发送当前正在解压的文件名
 
     bool bIsDirectory = strFileName.endsWith(QDir::separator());    // 是否为文件夹
 
@@ -1018,10 +979,6 @@ ErrorType LibzipPlugin::extractEntry(zip_t *archive, zip_int64_t index, const Ex
                     }
                 }
             }
-        }
-
-        if (bHandleLongName) {
-            m_setLongName << strFileName;
         }
 
         // 若文件存在且不是可写权限，重新创建一个文件

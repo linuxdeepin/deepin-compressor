@@ -142,6 +142,8 @@ PluginFinishType LibSingleFileInterface::extractFiles(const QList<FileEntry> &fi
         foreach (auto &tmp, entryNameList) {
             // 判断文件名是否过长
             if (NAME_MAX < tmp.toLocal8Bit().length()) {
+                m_longNameErrorCount++;
+                emit signalCurFileName(strFileName);
                 m_eErrorType = ET_LongNameError;
                 return PFT_Error;
             }
