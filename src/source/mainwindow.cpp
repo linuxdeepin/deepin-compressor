@@ -1,5 +1,5 @@
 // Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -1755,6 +1755,9 @@ void MainWindow::handleJobErrorFinished(ArchiveJob::JobType eJobType, ErrorType 
         // ftp目录不支持seek操作
         case ET_FileSeekError:
             showErrorMessage(FI_Load, EI_FileSeekError);
+            break;
+        case ET_MissingVolume:
+            showErrorMessage(FI_Load, EI_ArchiveMissingVolume);
             break;
         default:
             showErrorMessage(FI_Load, EI_ArchiveDamaged);
