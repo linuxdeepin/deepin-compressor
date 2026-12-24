@@ -15,6 +15,17 @@
     </message>
 </context>
 <context>
+    <name>BatchCreateJob</name>
+    <message>
+        <source>Failed</source>
+        <translation>མི་འགྲུབ།</translation>
+    </message>
+    <message>
+        <source>Canceled</source>
+        <translation>འདོར་བ།</translation>
+    </message>
+</context>
+<context>
     <name>CalculateSizeThread</name>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="63"/>
@@ -270,6 +281,10 @@
         <location filename="../src/source/page/compresssettingpage.cpp" line="1036"/>
         <source>Only Chinese and English characters and some symbols are supported</source>
         <translation>རྒྱ་ཡིག་དང་དབྱིན་ཡིག་གི་ཡིག་རྟགས་དང་ཡིག་རྟགས་འགའ་ཞིག་ལ་རྒྱབ་སྐྱོར་བྱེད་པ།</translation>
+    </message>
+    <message>
+        <source>Separate create</source>
+        <translation>ལོགས་སུ་བཟོ་བ།</translation>
     </message>
 </context>
 <context>
@@ -909,6 +924,34 @@
         <location filename="../src/source/mainwindow.cpp" line="2757"/>
         <source>The archive was changed on the disk, please import it again.</source>
         <translation>མིག་སྔའི་གནོན་བཙིར་ཡིག་ཆ་ལ་འགྱུར་བ་བྱུང་ཟིན་པས། ཡང་བསྐྱར་ཡིག་ཆ་འདྲེན་འཇུག་གནང་རོགས།</translation>
+    </message>
+    <message>
+        <source>Batch compress</source>
+        <translation>མང་པོ་གནོན་བཙིར།</translation>
+    </message>
+    <message>
+        <source>Success: %1 item(s), Failed: %2 item(s)</source>
+        <translation>ལེགས་འགྲུབ།: %1 བྱ་ཡུལ། མི་འགྲུབ།: %2 བྱ་ཡུལ།</translation>
+    </message>
+    <message>
+        <source>Failed items:</source>
+        <translation>མི་འགྲུབ་པའི་བྱ་ཡུལ།:</translation>
+    </message>
+    <message>
+        <source>Success: 0 item(s), Failed: %1 item(s)</source>
+        <translation>ལེགས་འགྲུབ།: 0 བྱ་ཡུལ། མི་འགྲུབ།: %1 བྱ་ཡུལ།</translation>
+    </message>
+    <message>
+        <source>Failed to update comment</source>
+        <translation>མཆན་བུ་གསར་བསྒྱུར་མི་འགྲུབ།</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>མི་ཤེས།</translation>
+    </message>
+    <message>
+        <source>Failed to replace the existing archive file</source>
+        <translation>གནོན་བཙིར་ཐུམ་སྒྲིལ་བརྗེ་བ་མི་འགྲུབ།</translation>
     </message>
 </context>
 <context>

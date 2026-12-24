@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -113,6 +113,7 @@ struct CompressParameter {
     int iCompressionLevel;      // 压缩等级
     qint64 qSize;       // 文件总大小
     QStringList listCompressFiles;  // 待压缩文件（快捷操作时使用）
+    bool bBatchCreate = false;           // 是否分别创建压缩包
 };
 Q_DECLARE_METATYPE(CompressParameter)
 

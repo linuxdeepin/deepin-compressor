@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -9,6 +9,7 @@
 #include "common/ddlog.h"
 
 #include <QDir>
+#include <QFile>
 #include <QDebug>
 
 BatchJob::BatchJob(QObject *parent)
@@ -49,6 +50,15 @@ bool BatchJob::removeSubjob(ArchiveJob *job)
 
     qCWarning(appLog) << "Failed to remove subjob - not found";
     return false;
+}
+
+void BatchJob::removeSubjobFromList(ArchiveJob *job)
+{
+    qCDebug(appLog) << "Removing subjob from list only (no delete):" << job;
+    m_listSubjobs.removeAll(job);
+    if (m_pCurJob == job) {
+        m_pCurJob = nullptr;
+    }
 }
 
 bool BatchJob::hasSubjobs() const
@@ -298,5 +308,232 @@ void BatchExtractJob::slotHandleSingleJobFinished()
         }
     } else {
         qCWarning(appLog) << "No current job to handle";
+    }
+}
+
+BatchCreateJob::BatchCreateJob(QObject *parent)
+    : BatchJob(parent)
+{
+    qCDebug(appLog) << "BatchCreateJob instance created";
+    m_eJobType = JT_BatchCreate;
+}
+
+BatchCreateJob::~BatchCreateJob()
+{
+    // clearSubjobs() 由 ~BatchJob() 调用
+}
+
+void BatchCreateJob::setCompressOptions(const CompressOptions &options)
+{
+    m_stOptions = options;
+}
+
+void BatchCreateJob::setBatchTotalSize(qint64 qTotalSize)
+{
+    m_qBatchTotalSize = qTotalSize;
+}
+
+void BatchCreateJob::setMapItemSizes(const QMap<QString, qint64> &mapSizes)
+{
+    m_mapItemSizes = mapSizes;
+}
+
+void BatchCreateJob::setPreCalcFailures(const QStringList &listFailedItems,
+                                        const QStringList &listFailedReasons)
+{
+    m_listFailedItems << listFailedItems;
+    m_listFailedReasons << listFailedReasons;
+    m_iFailedCount += listFailedItems.size();
+}
+
+bool BatchCreateJob::setArchiveFiles(const QStringList &listFiles,
+                                     const QStringList &listTargetPaths,
+                                     UiTools::AssignPluginType eType)
+{
+    qCDebug(appLog) << "Setting archive files for batch create, count:" << listFiles.count();
+    if (listFiles.isEmpty() || listFiles.count() != listTargetPaths.count()) {
+        qCWarning(appLog) << "Invalid batch file/target list, files:" << listFiles.count()
+                          << "targets:" << listTargetPaths.count();
+        return false;
+    }
+
+    for (int i = 0; i < listFiles.count(); ++i) {
+        if (!addCreateItem(listFiles[i], listTargetPaths[i], eType)) {
+            m_iFailedCount++;
+            m_listFailedItems << QFileInfo(listFiles[i]).fileName();
+            m_listFailedReasons << tr("Failed");
+        }
+    }
+    return true;
+}
+
+bool BatchCreateJob::addCreateItem(const QString &strSourceFile,
+                                   const QString &strTargetPath,
+                                   UiTools::AssignPluginType eType)
+{
+    qCDebug(appLog) << "Adding create item for:" << strSourceFile << "->" << strTargetPath;
+    ReadOnlyArchiveInterface *pIface = UiTools::createInterface(strTargetPath, true, eType);
+    if (!pIface) {
+        qCWarning(appLog) << "Failed to create interface for:" << strTargetPath;
+        return false;
+    }
+
+    FileEntry entry;
+    QFileInfo srcInfo(strSourceFile);
+    entry.strFullPath = strSourceFile;
+    entry.strFileName = srcInfo.fileName();
+    entry.isDirectory = srcInfo.isDir();
+    entry.qSize = m_mapItemSizes.value(strSourceFile, srcInfo.size());
+    QList<FileEntry> listEntry;
+    listEntry << entry;
+
+    CompressOptions stOptions = m_stOptions;
+    stOptions.qTotalSize = entry.qSize;
+
+    CreateJob *pCreateJob = new CreateJob(listEntry, pIface, stOptions, this);
+    connect(pCreateJob, &CreateJob::signalprogress, this, &BatchCreateJob::slotHandleSingleJobProgress);
+    connect(pCreateJob, &CreateJob::signalCurFileName, this, &BatchCreateJob::slotHandleSingleJobCurFileName);
+    connect(pCreateJob, &CreateJob::signalJobFinshed, this, &BatchCreateJob::slotHandleSingleJobFinished);
+    connect(pCreateJob, &CreateJob::signalQuery, this, &BatchCreateJob::signalQuery);
+
+    pIface->setParent(pCreateJob);
+
+    addSubjob(pCreateJob);
+    m_listFiles << strSourceFile;
+    m_listTargetPaths << strTargetPath;
+    return true;
+}
+
+void BatchCreateJob::start()
+{
+    qCDebug(appLog) << "Starting batch create with" << subjobs().count() << "jobs";
+    if (subjobs().count() == 0) {
+        qCWarning(appLog) << "No subjobs to start";
+        m_eFinishedType = PFT_Error;
+        m_eErrorType = ET_PluginError;
+        m_eJobType = JT_BatchCreate;
+        emit signalBatchSummary(m_iSuccessCount, m_iFailedCount,
+                                m_listFailedItems, m_listFailedReasons,
+                                m_listSuccessPaths);
+        emit signalJobFinshed();
+        return;
+    }
+    m_iCurArchiveIndex = 0;
+    m_pCurJob = subjobs().at(0);
+    emit signalCurArchiveName(QFileInfo(m_listFiles[0]).fileName());
+    m_pCurJob->start();
+}
+
+QString BatchCreateJob::outputPathForOpen(const QString &strTargetPath) const
+{
+    return m_stOptions.bSplit ? strTargetPath + QStringLiteral(".001") : strTargetPath;
+}
+
+void BatchCreateJob::cleanupTargetFiles(const QString &strTargetPath) const
+{
+    if (m_stOptions.bSplit) {
+        QFileInfo targetInfo(strTargetPath);
+        QDir targetDir(targetInfo.path());
+        const QFileInfoList volumes = targetDir.entryInfoList(
+                    QStringList() << targetInfo.fileName() + ".0*",
+                    QDir::Files | QDir::Hidden, QDir::Name);
+        for (const QFileInfo &volume : volumes) {
+            QFile::remove(volume.absoluteFilePath());
+        }
+    }
+    QFile::remove(strTargetPath);
+}
+
+bool BatchCreateJob::doKill()
+{
+    qCDebug(appLog) << "BatchCreateJob::doKill called";
+    if (m_pCurJob) {
+        m_pCurJob->kill();
+    }
+    return false;
+}
+
+void BatchCreateJob::slotHandleSingleJobProgress(double dPercentage)
+{
+    if (m_qBatchTotalSize > 0 && m_iCurArchiveIndex < m_listFiles.size()) {
+        qint64 qCurSize = m_mapItemSizes.value(m_listFiles[m_iCurArchiveIndex], 0);
+        double dProgress = double(qCurSize) * dPercentage / m_qBatchTotalSize + m_dLastPercentage;
+        emit signalprogress(dProgress);
+    } else {
+        emit signalprogress(dPercentage);
+    }
+}
+
+void BatchCreateJob::slotHandleSingleJobCurFileName(const QString &strName)
+{
+    emit signalCurFileName(strName);
+}
+
+void BatchCreateJob::slotHandleSingleJobFinished()
+{
+    qCDebug(appLog) << "BatchCreateJob single job finished handler called";
+    if (!m_pCurJob) {
+        qCWarning(appLog) << "No current job to handle";
+        return;
+    }
+
+    PluginFinishType eFinish = m_pCurJob->m_eFinishedType;
+    QString strCurFile = m_listFiles[m_iCurArchiveIndex];
+    QString strCurTarget = m_listTargetPaths[m_iCurArchiveIndex];
+
+    if (PFT_Nomral == eFinish) {
+        ++m_iSuccessCount;
+        m_listSuccessPaths << outputPathForOpen(strCurTarget);
+    } else if (PFT_Error == eFinish) {
+        ++m_iFailedCount;
+        m_listFailedItems << QFileInfo(strCurFile).fileName();
+        m_listFailedReasons << tr("Failed");
+        cleanupTargetFiles(strCurTarget);
+    } else if (PFT_Cancel == eFinish) {
+        cleanupTargetFiles(strCurTarget);
+        ++m_iFailedCount;
+        m_listFailedItems << QFileInfo(strCurFile).fileName();
+        m_listFailedReasons << tr("Canceled");
+
+        // 子 Job 的 kill() 已通过 finishJob() 调用 deleteLater()，
+        // 不能再 removeSubjob()（会 delete 已 deleteLater 的对象），
+        // 仅从列表移除并置空指针
+        removeSubjobFromList(m_pCurJob);
+        m_pCurJob = nullptr;
+
+        m_eFinishedType = PFT_Cancel;
+        m_eJobType = JT_BatchCreate;
+        emit signalBatchSummary(m_iSuccessCount, m_iFailedCount,
+                                m_listFailedItems, m_listFailedReasons,
+                                m_listSuccessPaths);
+        emit signalJobFinshed();
+        return;
+    }
+
+    removeSubjob(m_pCurJob);
+    m_pCurJob = nullptr;
+
+    if (!hasSubjobs()) {
+        if (m_iFailedCount == 0) {
+            m_eFinishedType = PFT_Nomral;
+        } else {
+            m_eFinishedType = PFT_Error;
+            m_eErrorType = ET_PluginError;
+        }
+        m_eJobType = JT_BatchCreate;
+        emit signalBatchSummary(m_iSuccessCount, m_iFailedCount,
+                                m_listFailedItems, m_listFailedReasons,
+                                m_listSuccessPaths);
+        emit signalJobFinshed();
+    } else {
+        // 无论当前项成功还是失败，都推进已完成占比，避免进度基线回退或停滞
+        qint64 qCompletedSize = m_mapItemSizes.value(strCurFile, QFileInfo(strCurFile).size());
+        if (m_qBatchTotalSize > 0) {
+            m_dLastPercentage += double(qCompletedSize) / m_qBatchTotalSize * 100;
+        }
+        ++m_iCurArchiveIndex;
+        emit signalCurArchiveName(QFileInfo(m_listFiles[m_iCurArchiveIndex]).fileName());
+        m_pCurJob = subjobs().at(0);
+        m_pCurJob->start();
     }
 }

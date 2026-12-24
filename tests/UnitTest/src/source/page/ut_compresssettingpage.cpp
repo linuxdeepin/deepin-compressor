@@ -1,9 +1,10 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "compresssettingpage.h"
+#include "uistruct.h"
 #include "customwidget.h"
 #include "ut_commonstub.h"
 
@@ -13,6 +14,7 @@
 
 #include <gtest/gtest.h>
 #include <QTest>
+#include <QTemporaryDir>
 #include <QAction>
 
 bool g_checkFileNameVaild_result = false;
@@ -41,7 +43,7 @@ bool checkFileNameVaild_stub(const QString strText)
 }
 
 // 对CompressSettingPage的checkCompressOptionValid进行打桩
-bool checkCompressOptionValid_stub()
+bool checkCompressOptionValid_stub(bool)
 {
     return g_checkCompressOptionValid_result;
 }
@@ -562,7 +564,9 @@ TEST_F(UT_CompressSettingPage, testslotCompressClicked_005)
     Stub stub;
     stub.set(ADDR(CompressSettingPage, showWarningDialog), showWarningDialog_stub);
     stub.set(ADDR(CompressSettingPage, checkCompressOptionValid), checkCompressOptionValid_stub);
-    CustomDialogStub::stub_SimpleQueryDialog_showDialog(stub, 1);
+    CustomDialogStub::stub_OverwriteQueryDialog_showDialog(stub);
+    CustomDialogStub::stub_OverwriteQueryDialog_getDialogResult(stub, OR_Overwrite);
+    CustomDialogStub::stub_OverwriteQueryDialog_getApplyAll(stub, false);
     QFileStub::stub_QFile_remove(stub, true);
     g_checkCompressOptionValid_result = true;
     m_tester->m_pCompressTypeLbl->setText("zip");
@@ -574,7 +578,9 @@ TEST_F(UT_CompressSettingPage, testslotCompressClicked_006)
     Stub stub;
     stub.set(ADDR(CompressSettingPage, showWarningDialog), showWarningDialog_stub);
     stub.set(ADDR(CompressSettingPage, checkCompressOptionValid), checkCompressOptionValid_stub);
-    CustomDialogStub::stub_SimpleQueryDialog_showDialog(stub, 0);
+    CustomDialogStub::stub_OverwriteQueryDialog_showDialog(stub);
+    CustomDialogStub::stub_OverwriteQueryDialog_getDialogResult(stub, OR_Cancel);
+    CustomDialogStub::stub_OverwriteQueryDialog_getApplyAll(stub, false);
     QFileStub::stub_QFile_remove(stub, false);
     g_checkCompressOptionValid_result = true;
     m_tester->m_pCompressTypeLbl->setText("zip");
@@ -606,4 +612,134 @@ TEST_F(UT_CompressSettingPage, test_slotEchoModeChanged)
 {
     m_tester->slotEchoModeChanged(false);
     EXPECT_EQ(m_tester->m_pPasswordEdt->lineEdit()->testAttribute(Qt::WA_InputMethodEnabled), false);
+}
+
+TEST_F(UT_CompressSettingPage, test_slotBatchCreateToggled_001)
+{
+    m_tester->slotBatchCreateToggled(true);
+    EXPECT_EQ(m_tester->m_bBatchCreate, true);
+    EXPECT_EQ(m_tester->m_pFileNameEdt->isEnabled(), false);
+}
+
+TEST_F(UT_CompressSettingPage, test_slotBatchCreateToggled_002)
+{
+    m_tester->slotBatchCreateToggled(false);
+    EXPECT_EQ(m_tester->m_bBatchCreate, false);
+    EXPECT_EQ(m_tester->m_pFileNameEdt->isEnabled(), true);
+}
+
+// slotCompressClicked with batch mode should set bBatchCreate=true in CompressParameter
+TEST_F(UT_CompressSettingPage, test_slotCompressClicked_batch_create)
+{
+    Stub stub;
+    stub.set(ADDR(CompressSettingPage, showWarningDialog), showWarningDialog_stub);
+    stub.set(ADDR(CompressSettingPage, checkCompressOptionValid), checkCompressOptionValid_stub);
+    g_checkCompressOptionValid_result = true;
+
+    m_tester->m_pCompressTypeLbl->setText("7z");
+    m_tester->m_pSavePathEdt->setText("/tmp");
+    m_tester->m_listFiles << "/tmp/file1.txt" << "/tmp/file2.txt";
+    m_tester->m_bBatchCreate = true;
+
+    CompressParameter capturedParam;
+    bool bSignalReceived = false;
+    QObject::connect(m_tester, &CompressSettingPage::signalCompressClicked,
+                     [&bSignalReceived, &capturedParam](const QVariant &val) {
+        bSignalReceived = true;
+        capturedParam = val.value<CompressParameter>();
+    });
+
+    m_tester->slotCompressClicked();
+    EXPECT_EQ(bSignalReceived, true);
+    EXPECT_EQ(capturedParam.bBatchCreate, true);
+}
+
+// slotCompressClicked with batch mode off should set bBatchCreate=false
+TEST_F(UT_CompressSettingPage, test_slotCompressClicked_batch_create_off)
+{
+    Stub stub;
+    stub.set(ADDR(CompressSettingPage, showWarningDialog), showWarningDialog_stub);
+    stub.set(ADDR(CompressSettingPage, checkCompressOptionValid), checkCompressOptionValid_stub);
+    g_checkCompressOptionValid_result = true;
+
+    m_tester->m_pCompressTypeLbl->setText("zip");
+    m_tester->m_pFileNameEdt->setText("test");
+    m_tester->m_pSavePathEdt->setText("/tmp");
+    m_tester->m_listFiles << "/tmp/file1.txt";
+    m_tester->m_bBatchCreate = false;
+
+    CompressParameter capturedParam;
+    bool bSignalReceived = false;
+    QObject::connect(m_tester, &CompressSettingPage::signalCompressClicked,
+                     [&bSignalReceived, &capturedParam](const QVariant &val) {
+        bSignalReceived = true;
+        capturedParam = val.value<CompressParameter>();
+    });
+
+    m_tester->slotCompressClicked();
+    EXPECT_EQ(bSignalReceived, true);
+    EXPECT_EQ(capturedParam.bBatchCreate, false);
+}
+
+// setFileSize with single file should reset batch create state
+TEST_F(UT_CompressSettingPage, test_setFileSize_resets_batch_state)
+{
+    // Simulate multi-file state with batch enabled
+    m_tester->m_bBatchCreate = true;
+    m_tester->m_pBatchCreateBtn->setChecked(true);
+    m_tester->m_pFileNameEdt->setEnabled(false);
+
+    // Set single file - should reset batch state
+    m_tester->setFileSize(QStringList() << "/tmp/single.txt", 100);
+
+    EXPECT_EQ(m_tester->m_bBatchCreate, false);
+    EXPECT_EQ(m_tester->m_pBatchCreateBtn->isChecked(), false);
+    EXPECT_EQ(m_tester->m_pFileNameEdt->isEnabled(), true);
+}
+
+// Batch mode: zip split with Chinese password should not emit signal
+TEST_F(UT_CompressSettingPage, test_batch_zip_split_chinese_password)
+{
+    Stub stub;
+    stub.set(ADDR(CompressSettingPage, showWarningDialog), showWarningDialog_stub);
+    stub.set(ADDR(CompressSettingPage, checkCompressOptionValid), checkCompressOptionValid_stub);
+    g_checkCompressOptionValid_result = true;
+
+    m_tester->m_pCompressTypeLbl->setText("zip");
+    m_tester->m_pSavePathEdt->setText("/tmp");
+    m_tester->m_listFiles << "/tmp/file1.txt" << "/tmp/file2.txt";
+    m_tester->m_bBatchCreate = true;
+    m_tester->m_pSplitCkb->setChecked(true);
+    m_tester->m_pPasswordEdt->setText(QString::fromUtf8("密码123"));
+
+    bool bSignalReceived = false;
+    QObject::connect(m_tester, &CompressSettingPage::signalCompressClicked,
+                     [&bSignalReceived](const QVariant &) {
+        bSignalReceived = true;
+    });
+
+    m_tester->slotCompressClicked();
+    EXPECT_EQ(bSignalReceived, false);
+
+    m_tester->m_pSplitCkb->setChecked(false);
+    m_tester->m_pPasswordEdt->setText("");
+}
+
+TEST_F(UT_CompressSettingPage, test_checkCompressOptionValid_batch_skips_bad_items)
+{
+    Stub stub;
+    stub.set(ADDR(CompressSettingPage, showWarningDialog), showWarningDialog_stub);
+
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    m_tester->m_pFileNameEdt->setText("");
+    m_tester->m_pSavePathEdt->setText(tempDir.path());
+    m_tester->m_pSplitCkb->setChecked(false);
+    m_tester->m_listFiles << tempDir.path() + "/not_exists.txt";
+
+    // 批量模式跳过单文件存在性校验，由大小计算线程汇总失败项
+    EXPECT_TRUE(m_tester->checkCompressOptionValid(true));
+    // 非批量模式仍应拦截坏项
+    m_tester->m_pFileNameEdt->setText("archive");
+    EXPECT_FALSE(m_tester->checkCompressOptionValid(false));
 }

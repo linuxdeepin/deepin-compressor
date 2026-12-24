@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -32,6 +32,8 @@
 #include <DWindowCloseButton>
 
 #include <QTest>
+#include <QTemporaryDir>
+#include <QFile>
 #include <QAction>
 #include <QSettings>
 #include <QStackedWidget>
@@ -2133,4 +2135,202 @@ TEST_F(UT_MainWindow, test_slotCheckFinished_002)
     m_tester->slotCheckFinished("ddd", "hhh");
     EXPECT_EQ(m_tester->m_operationtype, Operation_NULL);
     EXPECT_EQ(m_tester->m_ePageID, PI_UnCompress);
+}
+
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_basic)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/testfile1.txt" << "/tmp/testfile2.txt";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".7z", "/tmp/output");
+    EXPECT_EQ(result.size(), 2);
+    EXPECT_TRUE(result[0].contains("testfile1.7z"));
+    EXPECT_TRUE(result[1].contains("testfile2.7z"));
+}
+
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_empty_dir)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/testfile1.txt" << "/tmp/testfile2.txt";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".zip", QString());
+    EXPECT_EQ(result.size(), 2);
+    EXPECT_TRUE(result[0].startsWith("/tmp/"));
+    EXPECT_TRUE(result[1].startsWith("/tmp/"));
+}
+
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_dir_source)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/mydir";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".zip", "/tmp/output");
+    EXPECT_EQ(result.size(), 1);
+    EXPECT_TRUE(result[0].contains("mydir.zip"));
+}
+
+// generateBatchTargetPaths keeps original target name; conflicts are resolved interactively
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_dedup_suffix)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    QString dirPath = tempDir.path();
+
+    QFile existingFile(dirPath + "/testfile.7z");
+    existingFile.open(QIODevice::WriteOnly);
+    existingFile.close();
+
+    QStringList listFiles;
+    listFiles << dirPath + "/testfile.txt";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".7z", dirPath);
+    EXPECT_EQ(result.size(), 1);
+    EXPECT_TRUE(result[0].endsWith("testfile.7z"));
+}
+
+// generateBatchTargetPaths should handle multiple files with same base name
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_same_basename)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/testfile.txt" << "/tmp/testfile.doc";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".7z", "/tmp/output");
+    EXPECT_EQ(result.size(), 2);
+    EXPECT_TRUE(result[0].endsWith("testfile.7z"));
+    EXPECT_TRUE(result[1].endsWith("testfile.7z"));
+}
+
+// generateBatchTargetPaths with tar.gz suffix
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_tar_gz)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/archive.tar.gz";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".7z", "/tmp/output");
+    EXPECT_EQ(result.size(), 1);
+    // Should strip all suffixes and add .7z
+    EXPECT_TRUE(result[0].contains("archive.7z"));
+    EXPECT_FALSE(result[0].contains("archive.tar"));
+}
+
+// Multi-part suffix with tar.gz
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_multipart_suffix_dedup)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    QString dirPath = tempDir.path();
+
+    QFile existingFile(dirPath + "/archive.tar.gz");
+    existingFile.open(QIODevice::WriteOnly);
+    existingFile.close();
+
+    QStringList listFiles;
+    listFiles << dirPath + "/archive.txt";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".tar.gz", dirPath);
+    EXPECT_EQ(result.size(), 1);
+    EXPECT_TRUE(result[0].endsWith("archive.tar.gz"));
+    EXPECT_FALSE(result[0].contains("archive.tar_"));
+}
+
+// Multi-part suffix with tar.bz2
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_multipart_suffix_bz2)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/file1.txt" << "/tmp/file1.doc";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".tar.bz2", "/tmp/output");
+    EXPECT_EQ(result.size(), 2);
+    EXPECT_TRUE(result[0].endsWith("file1.tar.bz2"));
+    EXPECT_TRUE(result[1].endsWith("file1.tar.bz2"));
+}
+
+// Same file name in different directories should keep separate target paths
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_cross_dir_same_name)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/dir_a/report.txt" << "/tmp/dir_b/report.txt";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".7z", QString());
+    EXPECT_EQ(result.size(), 2);
+    EXPECT_EQ(result[0], "/tmp/dir_a/report.7z");
+    EXPECT_EQ(result[1], "/tmp/dir_b/report.7z");
+}
+
+// resolveBatchTargetConflicts: existing target can be skipped
+TEST_F(UT_MainWindow, test_resolveBatchTargetConflicts_skip)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString sourcePath = tempDir.path() + "/report.txt";
+    const QString targetPath = tempDir.path() + "/report.7z";
+    QFile(sourcePath).open(QIODevice::WriteOnly);
+    QFile(sourcePath).close();
+    QFile(targetPath).open(QIODevice::WriteOnly);
+    QFile(targetPath).close();
+
+    Stub stub;
+    CustomDialogStub::stub_OverwriteQueryDialog_showDialog(stub);
+    CustomDialogStub::stub_OverwriteQueryDialog_getDialogResult(stub, OR_Skip);
+    CustomDialogStub::stub_OverwriteQueryDialog_getApplyAll(stub, false);
+
+    QStringList listFiles = QStringList() << sourcePath;
+    QStringList listTargets = QStringList() << targetPath;
+    EXPECT_TRUE(m_tester->resolveBatchTargetConflicts(listFiles, listTargets));
+    EXPECT_TRUE(listFiles.isEmpty());
+    EXPECT_TRUE(listTargets.isEmpty());
+    EXPECT_TRUE(QFile::exists(targetPath));
+}
+
+// resolveBatchTargetConflicts: existing target can be replaced
+TEST_F(UT_MainWindow, test_resolveBatchTargetConflicts_overwrite)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString sourcePath = tempDir.path() + "/report.txt";
+    const QString targetPath = tempDir.path() + "/report.7z";
+    QFile(sourcePath).open(QIODevice::WriteOnly);
+    QFile(sourcePath).close();
+    QFile(targetPath).open(QIODevice::WriteOnly);
+    QFile(targetPath).close();
+
+    Stub stub;
+    CustomDialogStub::stub_OverwriteQueryDialog_showDialog(stub);
+    CustomDialogStub::stub_OverwriteQueryDialog_getDialogResult(stub, OR_Overwrite);
+    CustomDialogStub::stub_OverwriteQueryDialog_getApplyAll(stub, false);
+
+    QStringList listFiles = QStringList() << sourcePath;
+    QStringList listTargets = QStringList() << targetPath;
+    EXPECT_TRUE(m_tester->resolveBatchTargetConflicts(listFiles, listTargets));
+    EXPECT_EQ(listFiles, QStringList() << sourcePath);
+    EXPECT_EQ(listTargets, QStringList() << targetPath);
+    EXPECT_FALSE(QFile::exists(targetPath));
+}
+
+// determinePluginType: zip with split should use APT_Cli7z
+TEST_F(UT_MainWindow, test_determinePluginType_zip_split)
+{
+    CompressOptions options;
+    options.bSplit = true;
+    UiTools::AssignPluginType eType = m_tester->determinePluginType(
+                options, 1024, "application/zip", "test.zip", "", 1024, 1);
+    EXPECT_EQ(eType, UiTools::APT_Cli7z);
+}
+
+// determinePluginType: tar.gz single thread should use APT_Libarchive
+TEST_F(UT_MainWindow, test_determinePluginType_targz_single_thread)
+{
+    CompressOptions options;
+    UiTools::AssignPluginType eType = m_tester->determinePluginType(
+                options, 1024, "application/x-compressed-tar", "test.tar.gz", "", 1024, 1);
+    EXPECT_EQ(eType, UiTools::APT_Libarchive);
+}
+
+// determinePluginType: tar.gz multi thread should use APT_Libpigz
+TEST_F(UT_MainWindow, test_determinePluginType_targz_multi_thread)
+{
+    CompressOptions options;
+    UiTools::AssignPluginType eType = m_tester->determinePluginType(
+                options, 1024, "application/x-compressed-tar", "test.tar.gz", "", 1024, 4);
+    EXPECT_EQ(eType, UiTools::APT_Libpigz);
+}
+
+// determinePluginType: default should be APT_Auto
+TEST_F(UT_MainWindow, test_determinePluginType_default_auto)
+{
+    CompressOptions options;
+    UiTools::AssignPluginType eType = m_tester->determinePluginType(
+                options, 1024, "application/x-7z-compressed", "test.7z", "", 1024, 1);
+    EXPECT_EQ(eType, UiTools::APT_Auto);
 }

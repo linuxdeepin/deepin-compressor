@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -24,6 +24,7 @@ class CustomCheckBox;
 class CustomPushButton;
 class CustomCombobox;
 class PluginManager;
+struct CompressParameter;
 
 // 类型控件
 class TypeLabel: public DFrame
@@ -152,9 +153,10 @@ private:
 
     /**
      * @brief checkCompressOptionValid 检查压缩设置选项是否有效
+     * @param bIgnoreItemErrors 是否跳过待压缩单文件的存在/权限校验（批量模式交由大小计算线程汇总）
      * @return
      */
-    bool checkCompressOptionValid();
+    bool checkCompressOptionValid(bool bIgnoreItemErrors = false);
 
     /**
      * @brief checkFile 检查待压缩文件
@@ -172,6 +174,8 @@ private:
     int showWarningDialog(const QString &msg, const QString &strToolTip = "");
 
     void setDefaultName(const QString &strName);
+    CompressParameter buildCompressParameter(const QString &strName,
+                                             const QString &strType);
     /**
      * @brief initConfig 初始化配置
      * @return
@@ -232,6 +236,9 @@ private slots:
      */
     void slotEchoModeChanged(bool bEchoOn);
 
+    void slotBatchCreateToggled(bool checked);
+
+
 private:
     // 左侧界面
     DLabel *m_pTypePixmapLbl;        // 类型图标
@@ -272,6 +279,11 @@ private:
     QScrollArea *m_pRightScroll = nullptr;
     void *m_dconfig = nullptr; //读取dconfig配置
     bool m_isOrderMode = false;    //是否定制模式存储压缩方式优先
+
+    CustomSwitchButton *m_pBatchCreateBtn = nullptr;
+    DLabel *m_pBatchCreateLbl = nullptr;
+    bool m_bBatchCreate = false;
 };
+
 
 #endif // COMPRESSSETTINGPAGE_H

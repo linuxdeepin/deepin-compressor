@@ -15,6 +15,17 @@
     </message>
 </context>
 <context>
+    <name>BatchCreateJob</name>
+    <message>
+        <source>Failed</source>
+        <translation>مەغلۇپ بولدى</translation>
+    </message>
+    <message>
+        <source>Canceled</source>
+        <translation>ئەمەلدىن قالدۇرۇلدى</translation>
+    </message>
+</context>
+<context>
     <name>CalculateSizeThread</name>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="63"/>
@@ -270,6 +281,10 @@
         <location filename="../src/source/page/compresssettingpage.cpp" line="1036"/>
         <source>Only Chinese and English characters and some symbols are supported</source>
         <translation>پەقەت خەنزۇچە ۋە ئىنگلىزچە ھەرپلەر ۋە بەزى بەلگىلەرنىلا قوللايدۇ</translation>
+    </message>
+    <message>
+        <source>Separate create</source>
+        <translation>ئايرىم قۇرۇش</translation>
     </message>
 </context>
 <context>
@@ -909,6 +924,34 @@
         <location filename="../src/source/mainwindow.cpp" line="2757"/>
         <source>The archive was changed on the disk, please import it again.</source>
         <translation>ئارخىپ دىسكىدا ئۆزگەرتىلدى ، ئۇنى قايتا ئەكىرىڭ.</translation>
+    </message>
+    <message>
+        <source>Batch compress</source>
+        <translation>تۈركۈملەپ پىرىسلاش</translation>
+    </message>
+    <message>
+        <source>Success: %1 item(s), Failed: %2 item(s)</source>
+        <translation>مۇۋەپپەقىيەت: %1 دانە، مەغلۇپ: %2 دانە</translation>
+    </message>
+    <message>
+        <source>Failed items:</source>
+        <translation>مەغلۇپ بولغان تۈرلەر:</translation>
+    </message>
+    <message>
+        <source>Success: 0 item(s), Failed: %1 item(s)</source>
+        <translation>مۇۋەپپەقىيەت: 0 دانە، مەغلۇپ: %1 دانە</translation>
+    </message>
+    <message>
+        <source>Failed to update comment</source>
+        <translation>ئىزاھاتنى يېڭىلاش مەغلۇپ بولدى</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>نامەلۇم</translation>
+    </message>
+    <message>
+        <source>Failed to replace the existing archive file</source>
+        <translation>مەۋجۇت ئارخىپنى ئالماشتۇرۇش مەغلۇپ بولدى</translation>
     </message>
 </context>
 <context>

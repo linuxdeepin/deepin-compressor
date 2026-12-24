@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -103,6 +103,15 @@ public:
      * @return                      是否调用成功
      */
     bool batchExtractFiles(const QStringList &listFiles, const QString &strTargetPath/*, bool bAutoCreatDir*/);
+
+    bool batchCreateArchives(const QStringList &listFiles,
+                             const QStringList &listTargetPaths,
+                             const CompressOptions &stOptions,
+                             UiTools::AssignPluginType eType,
+                             qint64 qBatchTotalSize = 0,
+                             const QMap<QString, qint64> &mapItemSizes = {},
+                             const QStringList &listPreCalcFailedItems = QStringList(),
+                             const QStringList &listPreCalcFailedReasons = QStringList());
 
     /**
      * @brief openFile          打开压缩包中文件
@@ -212,6 +221,11 @@ Q_SIGNALS:
      * @param strArchiveName        压缩包名称
      */
     void signalCurArchiveName(const QString &strArchiveName);
+
+    void signalBatchSummary(int iSuccessCount, int iFailedCount,
+                            const QStringList &listFailedItems,
+                            const QStringList &listFailedReasons,
+                            const QStringList &listSuccessPaths);
 
 private:
     explicit ArchiveManager(QObject *parent = nullptr);

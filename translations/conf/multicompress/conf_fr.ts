@@ -16,5 +16,15 @@
         <source>Compress</source>
         <translation>Compresser</translation>
     </message>
+    <message>
+        <location filename="Menu Action Three]Name" line="0"/>
+        <source>Create separate .7z</source>
+        <translation>Créer des .7z séparés</translation>
+    </message>
+    <message>
+        <location filename="Menu Action Four]Name" line="0"/>
+        <source>Create separate .zip</source>
+        <translation>Créer des .zip séparés</translation>
+    </message>
 </context>
 </TS>
