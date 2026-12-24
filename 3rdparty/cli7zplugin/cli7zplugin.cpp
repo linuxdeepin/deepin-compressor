@@ -360,7 +360,7 @@ bool Cli7zPlugin::handleLine(const QString &line, WorkType workStatus)
     if (isWrongPasswordMsg(line)) {  // 提示密码错误
         // 分卷缺失时（密码正确）7z 输出 "CRC Failed in encrypted file. Wrong password?"，
         // 根因是分卷缺失，不覆盖 ET_MissingVolume；其余 "Wrong password" 行为真正密码错误。
-        if (workStatus == WT_Extract && ET_MissingVolume == m_eErrorType
+        if ((workStatus == WT_Extract || workStatus == WT_List) && ET_MissingVolume == m_eErrorType
                 && line.contains(QLatin1String("CRC Failed in encrypted file."))) {
             return true;
         }
@@ -379,6 +379,7 @@ bool Cli7zPlugin::handleLine(const QString &line, WorkType workStatus)
     if (workStatus == WT_List) {
         if (isCorruptArchiveMsg(line)) {
             m_isCorruptArchive = true;
+            m_eErrorType = ET_MissingVolume;
         }
 
         return readListLine(line);   // 加载压缩文件，处理命令行内容
