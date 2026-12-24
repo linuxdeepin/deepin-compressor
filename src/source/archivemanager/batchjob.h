@@ -6,6 +6,7 @@
 #ifndef BATCHJOB_H
 #define BATCHJOB_H
 
+#include "uitools.h"
 #include "archivejob.h"
 
 #include <QFileInfo>
@@ -141,6 +142,64 @@ private:
     int m_iCurArchiveIndex = 0;         // 当前正在操作的压缩包索引
     double m_dLastPercentage = 0;       // 最后进度
 
+};
+
+class BatchCreateJob : public BatchJob
+{
+    Q_OBJECT
+public:
+    explicit BatchCreateJob(QObject *parent = nullptr);
+    ~BatchCreateJob() override;
+
+    /**
+     * @brief start     开始批量创建
+     */
+    void start() override;
+
+    /**
+     * @brief setCompressOptions  设置压缩参数
+     * @param stOptions           压缩选项
+     * @param strTargetPath       保存路径
+     * @param strTypeSuffix       格式后缀（如 zip、7z、tar.7z）
+     * @param eType               插件选择
+     */
+    void setCompressOptions(const CompressOptions &stOptions, const QString &strTargetPath, const QString &strTypeSuffix, UiTools::AssignPluginType eType);
+
+    /**
+     * @brief setCreateFiles      设置批量创建文件列表
+     * @param listFile            文件全路径列表
+     * @return
+     */
+    bool setCreateFiles(const QStringList &listFile);
+
+Q_SIGNALS:
+    /**
+     * @brief signalCurArchiveName  当前正在创建的压缩包信号
+     * @param strArchiveName        压缩包名称
+     */
+    void signalCurArchiveName(const QString &strArchiveName);
+
+private:
+    /**
+     * @brief addCreateItem    为单个文件创建 CreateJob 子任务
+     * @param strFile          文件全路径
+     * @return
+     */
+    bool addCreateItem(const QString &strFile);
+
+private Q_SLOTS:
+    void slotHandleSingleJobProgress(double dPercentage);
+    void slotHandleSingleJobCurFileName(const QString &strName);
+    void slotHandleSingleJobFinished();
+
+private:
+    QStringList m_listFiles;            // 批量创建的文件列表
+    CompressOptions m_stCompressOptions; // 压缩选项
+    QString m_strTargetPath;            // 保存路径
+    QString m_strTypeSuffix;            // 格式后缀
+    UiTools::AssignPluginType m_ePluginType = UiTools::APT_Auto;  // 插件选择
+    int m_iArchiveCount = 0;            // 压缩文件数目
+    int m_iCurArchiveIndex = 0;         // 当前正在操作的压缩包索引
 };
 
 #endif // BATCHJOB_H

@@ -44,6 +44,17 @@ public:
     bool createArchive(const QList<FileEntry> &files, const QString &strDestination, const CompressOptions &stOptions, UiTools::AssignPluginType eType);
 
     /**
+     * @brief batchCreateArchive  批量创建压缩包（分别压缩）
+     * @param listFiles           待压缩文件全路径列表
+     * @param stOptions           压缩参数
+     * @param strTargetPath       保存路径
+     * @param strTypeSuffix       格式后缀（如 zip、7z、tar.7z）
+     * @param eType               插件选择
+     * @return
+     */
+    bool batchCreateArchive(const QStringList &listFiles, const CompressOptions &stOptions, const QString &strTargetPath, const QString &strTypeSuffix, UiTools::AssignPluginType eType);
+
+    /**
      * @brief loadArchive           加载压缩包数据
      * @param strArchiveFullPath    压缩包全路径
      * @param eType                 插件选择

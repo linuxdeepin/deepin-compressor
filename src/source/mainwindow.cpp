@@ -1218,6 +1218,51 @@ void MainWindow::slotCompress(const QVariant &val)
         return;
     }
 
+    // 分别创建压缩包模式
+    if (m_stCompressParameter.bSeparateArchive) {
+        qCInfo(appLog) << "Batch create mode, file count:" << m_stCompressParameter.listSeparateFiles.count();
+
+        CompressOptions options;
+
+        // 构建压缩参数
+        options.bEncryption = m_stCompressParameter.bEncryption;
+        options.strPassword = m_stCompressParameter.strPassword;
+        options.strEncryptionMethod = m_stCompressParameter.strEncryptionMethod;
+        options.strCompressionMethod = m_stCompressParameter.strCompressionMethod;
+        options.bHeaderEncryption = m_stCompressParameter.bHeaderEncryption;
+        options.bSplit = m_stCompressParameter.bSplit;
+        options.iVolumeSize = m_stCompressParameter.iVolumeSize;
+        options.iCompressionLevel = m_stCompressParameter.iCompressionLevel;
+        options.qTotalSize = m_stCompressParameter.qSize;
+        options.bTar_7z = m_stCompressParameter.bTar_7z;
+        options.iCPUTheadNum = m_stCompressParameter.iCPUTheadNum;
+
+        UiTools::AssignPluginType eType = UiTools::APT_Auto;
+        // 分卷 zip 使用 cli7z
+        if (options.bSplit && "application/zip" == m_stCompressParameter.strMimeType) {
+            eType = UiTools::APT_Cli7z;
+        }
+
+        // 切换进度界面
+        m_pProgressPage->setProgressType(PT_Compress);
+        m_pProgressPage->setTotalSize(m_stCompressParameter.qSize);
+        m_pProgressPage->setArchiveName(m_stCompressParameter.listSeparateFiles.value(0));
+        m_pProgressPage->restartTimer();
+
+        m_operationtype = Operation_Create;
+        m_ePageID = PI_CompressProgress;
+        refreshPage();
+
+        if (!ArchiveManager::get_instance()->batchCreateArchive(
+                m_stCompressParameter.listSeparateFiles, options,
+                m_stCompressParameter.strTargetPath,
+                m_stCompressParameter.strArchiveName, eType)) {
+            // 无可用插件
+            showErrorMessage(FI_Compress, EI_NoPlugin);
+        }
+        return;
+    }
+
     // 创建压缩所需相关数据，调用压缩参数
     QList<FileEntry> listEntry;
     QString strDestination;
@@ -1516,18 +1561,25 @@ void MainWindow::handleJobNormalFinished(ArchiveJob::JobType eType, ErrorType eE
         qCInfo(appLog) << "Compression job completed successfully";
         m_ePageID = PI_Success;
         showSuccessInfo(SI_Compress);   // 显示压缩成功
-        
+
         // 删除文件监听定时器
         if (0 != m_iCompressedWatchTimerID) {
             qCDebug(appLog) << "Stopping file watch timer";
             killTimer(m_iCompressedWatchTimerID);
             m_iCompressedWatchTimerID = 0;
         }
-        
+
         // 设置了压缩完成自动删除原文件
         if (m_pSettingDlg->isAutoDeleteFile()) {
             qCDebug(appLog) << "Auto-deleting original files after compression";
             deleteWhenJobFinish(ArchiveJob::JT_Create);
+        }
+
+        // 分别创建压缩包模式：跳过打开单个压缩包和添加注释
+        if (m_stCompressParameter.bSeparateArchive) {
+            qCInfo(appLog) << "Batch create completed, skipping single file open and comment";
+            cleanupCompressAliasEntries();
+            break;
         }
 
         // 初始化文件服务
@@ -3877,6 +3929,11 @@ void MainWindow::slotCheckFinished(const QString &strError, const QString &strTo
         m_ePageID = PI_UnCompress;
         refreshPage();
     }
+}
+
+void MainWindow::slotBatchCreateFinished()
+{
+    qCInfo(appLog) << "Batch create finished";
 }
 
 TitleWidget::TitleWidget(QWidget *parent):

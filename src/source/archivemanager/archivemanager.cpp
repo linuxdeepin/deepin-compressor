@@ -95,6 +95,40 @@ bool ArchiveManager::createArchive(const QList<FileEntry> &files, const QString 
     return false;
 }
 
+bool ArchiveManager::batchCreateArchive(const QStringList &listFiles, const CompressOptions &stOptions, const QString &strTargetPath, const QString &strTypeSuffix, UiTools::AssignPluginType eType)
+{
+    qCDebug(appLog) << "Starting batchCreateArchive operation for" << listFiles.size() << "files, suffix:" << strTypeSuffix;
+
+    // 重新创建压缩包首先释放之前的interface
+    if (m_pInterface != nullptr) {
+        qCDebug(appLog) << "Clearing previous archive interface";
+        delete m_pInterface;
+        m_pInterface = nullptr;
+    }
+
+    BatchCreateJob *pBatchCreateJob = new BatchCreateJob();
+    pBatchCreateJob->setCompressOptions(stOptions, strTargetPath, strTypeSuffix, eType);
+
+    if (pBatchCreateJob->setCreateFiles(listFiles)) {
+        qCDebug(appLog) << "Create files set successfully for batch creation";
+        // 连接槽函数
+        connect(pBatchCreateJob, &BatchCreateJob::signalJobFinshed, this, &ArchiveManager::slotJobFinished);
+        connect(pBatchCreateJob, &BatchCreateJob::signalprogress, this, &ArchiveManager::signalprogress);
+        connect(pBatchCreateJob, &BatchCreateJob::signalCurFileName, this, &ArchiveManager::signalCurFileName);
+        connect(pBatchCreateJob, &BatchCreateJob::signalCurArchiveName, this, &ArchiveManager::signalCurArchiveName);
+
+        m_pArchiveJob = pBatchCreateJob;
+        pBatchCreateJob->start();
+
+        qCInfo(appLog) << "BatchCreateJob started successfully";
+        return true;
+    }
+
+    qCWarning(appLog) << "Failed to set create files for batch creation";
+    SAFE_DELETE_ELE(pBatchCreateJob);
+    return false;
+}
+
 bool ArchiveManager::loadArchive(const QString &strArchiveFullPath, UiTools::AssignPluginType eType)
 {
     qCDebug(appLog) << "Starting loadArchive operation for file:" << strArchiveFullPath;

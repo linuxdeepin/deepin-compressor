@@ -209,3 +209,157 @@ TEST_F(UT_BatchExtractJob, test_doKill)
 {
     EXPECT_EQ(m_tester->doKill(), false);
 }
+
+
+/*******************************BatchCreateJob测试************************************/
+
+// 测试BatchCreateJob
+class UT_BatchCreateJob : public ::testing::Test
+{
+public:
+    UT_BatchCreateJob(): m_tester(nullptr) {}
+
+public:
+    virtual void SetUp()
+    {
+        m_tester = new BatchCreateJob;
+    }
+
+    virtual void TearDown()
+    {
+        delete m_tester;
+    }
+
+protected:
+    BatchCreateJob *m_tester;
+};
+
+TEST_F(UT_BatchCreateJob, initTest)
+{
+}
+
+TEST_F(UT_BatchCreateJob, test_setCompressOptions)
+{
+    CompressOptions options;
+    options.iCompressionLevel = 5;
+    m_tester->setCompressOptions(options, "/tmp", "zip", UiTools::APT_Auto);
+    SUCCEED();
+}
+
+TEST_F(UT_BatchCreateJob, test_setCreateFiles_empty)
+{
+    bool bResult = m_tester->setCreateFiles(QStringList());
+    EXPECT_EQ(bResult, false);
+}
+
+TEST_F(UT_BatchCreateJob, test_setCreateFiles_nonexistent)
+{
+    bool bResult = m_tester->setCreateFiles(QStringList() << "/nonexistent/file1.txt" << "/nonexistent/file2.txt");
+    EXPECT_EQ(bResult, false);
+}
+
+TEST_F(UT_BatchCreateJob, test_start_noSubjobs)
+{
+    m_tester->start();
+    SUCCEED();
+}
+
+TEST_F(UT_BatchCreateJob, test_addSubjob_create)
+{
+    ExtractJob *pJob = new ExtractJob(QList<FileEntry>(), nullptr, ExtractionOptions());
+    EXPECT_EQ(m_tester->addSubjob(pJob), true);
+}
+
+TEST_F(UT_BatchCreateJob, test_removeSubjob_create)
+{
+    ExtractJob *pJob = new ExtractJob(QList<FileEntry>(), nullptr, ExtractionOptions());
+    m_tester->addSubjob(pJob);
+    EXPECT_EQ(m_tester->removeSubjob(pJob), true);
+}
+
+TEST_F(UT_BatchCreateJob, test_hasSubjobs_create)
+{
+    EXPECT_EQ(m_tester->hasSubjobs(), false);
+    ExtractJob *pJob = new ExtractJob(QList<FileEntry>(), nullptr, ExtractionOptions());
+    m_tester->addSubjob(pJob);
+    EXPECT_EQ(m_tester->hasSubjobs(), true);
+}
+
+TEST_F(UT_BatchCreateJob, test_clearSubjobs_create)
+{
+    ExtractJob *pJob = new ExtractJob(QList<FileEntry>(), nullptr, ExtractionOptions());
+    m_tester->addSubjob(pJob);
+    m_tester->clearSubjobs();
+    EXPECT_EQ(m_tester->hasSubjobs(), false);
+}
+
+TEST_F(UT_BatchCreateJob, test_doKill)
+{
+    EXPECT_EQ(m_tester->doKill(), false);
+}
+
+TEST_F(UT_BatchCreateJob, test_slotHandleSingleJobProgress)
+{
+    m_tester->m_iArchiveCount = 3;
+    m_tester->m_iCurArchiveIndex = 1;
+    m_tester->slotHandleSingleJobProgress(50.0);
+    SUCCEED();
+}
+
+TEST_F(UT_BatchCreateJob, test_slotHandleSingleJobCurFileName)
+{
+    m_tester->slotHandleSingleJobCurFileName("test.txt");
+    SUCCEED();
+}
+
+TEST_F(UT_BatchCreateJob, test_slotHandleSingleJobFinished_noCurJob)
+{
+    m_tester->slotHandleSingleJobFinished();
+    SUCCEED();
+}
+
+TEST_F(UT_BatchCreateJob, test_slotHandleSingleJobFinished_error)
+{
+    Stub stub;
+    JobStub::stub_SingleJob_start(stub);
+
+    m_tester->m_pCurJob = new ExtractJob(QList<FileEntry>(), nullptr, ExtractionOptions());
+    m_tester->addSubjob(m_tester->m_pCurJob);
+
+    m_tester->m_pCurJob->m_eFinishedType = PFT_Error;
+    m_tester->slotHandleSingleJobFinished();
+}
+
+TEST_F(UT_BatchCreateJob, test_slotHandleSingleJobFinished_normal_last)
+{
+    Stub stub;
+    JobStub::stub_SingleJob_start(stub);
+
+    m_tester->m_pCurJob = new ExtractJob(QList<FileEntry>(), nullptr, ExtractionOptions());
+    m_tester->addSubjob(m_tester->m_pCurJob);
+
+    m_tester->m_pCurJob->m_eFinishedType = PFT_Nomral;
+    m_tester->m_listFiles << "1.txt";
+    m_tester->m_iCurArchiveIndex = 0;
+    m_tester->m_iArchiveCount = 1;
+    m_tester->slotHandleSingleJobFinished();
+}
+
+TEST_F(UT_BatchCreateJob, test_slotHandleSingleJobFinished_normal_hasMore)
+{
+    Stub stub;
+    JobStub::stub_SingleJob_start(stub);
+
+    m_tester->m_pCurJob = new ExtractJob(QList<FileEntry>(), nullptr, ExtractionOptions());
+    m_tester->addSubjob(m_tester->m_pCurJob);
+
+    // 添加第二个子任务
+    ExtractJob *pJob2 = new ExtractJob(QList<FileEntry>(), nullptr, ExtractionOptions());
+    m_tester->addSubjob(pJob2);
+
+    m_tester->m_pCurJob->m_eFinishedType = PFT_Nomral;
+    m_tester->m_listFiles << "1.txt" << "2.txt";
+    m_tester->m_iCurArchiveIndex = 0;
+    m_tester->m_iArchiveCount = 2;
+    m_tester->slotHandleSingleJobFinished();
+}

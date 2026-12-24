@@ -10,6 +10,7 @@
 
 #include <QDir>
 #include <QDebug>
+#include <QFileInfo>
 
 BatchJob::BatchJob(QObject *parent)
     : ArchiveJob(parent)
@@ -293,6 +294,182 @@ void BatchExtractJob::slotHandleSingleJobFinished()
 
             m_dLastPercentage += double(curFileInfo.size()) / m_qBatchTotalSize * 100;
             emit signalCurArchiveName(curFileInfo.fileName());
+            m_pCurJob = subjobs().at(0);
+            m_pCurJob->start();
+        }
+    } else {
+        qCWarning(appLog) << "No current job to handle";
+    }
+}
+
+
+BatchCreateJob::BatchCreateJob(QObject *parent)
+    : BatchJob(parent)
+{
+    qCDebug(appLog) << "BatchCreateJob instance created";
+    m_eJobType = JT_Create;
+}
+
+BatchCreateJob::~BatchCreateJob()
+{
+    qCDebug(appLog) << "BatchCreateJob instance destroyed";
+}
+
+void BatchCreateJob::start()
+{
+    qCDebug(appLog) << "Starting batch create with" << subjobs().count() << "jobs";
+    if (subjobs().count() == 0) {
+        qCWarning(appLog) << "No subjobs to start";
+        return;
+    }
+
+    m_iCurArchiveIndex = 0;
+    m_pCurJob = subjobs().at(0);
+
+    // 发送当前正在创建的压缩包名
+    if (m_iArchiveCount > 0 && m_iCurArchiveIndex < m_listFiles.count()) {
+        QFileInfo fileInfo(m_listFiles.at(m_iCurArchiveIndex));
+        emit signalCurArchiveName(fileInfo.fileName());
+    }
+
+    qCDebug(appLog) << "Starting first subjob";
+    m_pCurJob->start();
+}
+
+void BatchCreateJob::setCompressOptions(const CompressOptions &stOptions, const QString &strTargetPath, const QString &strTypeSuffix, UiTools::AssignPluginType eType)
+{
+    qCDebug(appLog) << "Setting compress options, target:" << strTargetPath << "suffix:" << strTypeSuffix;
+    m_stCompressOptions = stOptions;
+    m_strTargetPath = strTargetPath;
+    m_strTypeSuffix = strTypeSuffix;
+    m_ePluginType = eType;
+}
+
+bool BatchCreateJob::setCreateFiles(const QStringList &listFile)
+{
+    qCDebug(appLog) << "Setting create files list, count:" << listFile.count();
+    m_listFiles = listFile;
+    m_iArchiveCount = m_listFiles.count();
+
+    bool bResult = false;
+    foreach (QString strFile, listFile) {
+        qCDebug(appLog) << "Processing create file:" << strFile;
+        if (addCreateItem(strFile)) {
+            bResult = true;
+            qCDebug(appLog) << "Added create item for:" << strFile;
+        } else {
+            qCWarning(appLog) << "Failed to add create item for:" << strFile;
+        }
+    }
+
+    return bResult;
+}
+
+bool BatchCreateJob::addCreateItem(const QString &strFile)
+{
+    qCDebug(appLog) << "Adding create item for file:" << strFile;
+    QFileInfo fileInfo(strFile);
+    if (!fileInfo.exists()) {
+        qCWarning(appLog) << "File does not exist:" << strFile;
+        return false;
+    }
+
+    // 确定压缩包名称：文件夹用 fileName，文件用 completeBaseName
+    QString strArchiveName;
+    if (fileInfo.isDir()) {
+        strArchiveName = fileInfo.fileName() + "." + m_strTypeSuffix;
+    } else {
+        strArchiveName = fileInfo.completeBaseName() + "." + m_strTypeSuffix;
+    }
+
+    QString strDestination = m_strTargetPath + QDir::separator() + strArchiveName;
+
+    // 创建插件接口
+    ReadOnlyArchiveInterface *pIface = UiTools::createInterface(strDestination, true, m_ePluginType);
+    if (!pIface) {
+        qCWarning(appLog) << "Failed to create interface for:" << strDestination;
+        return false;
+    }
+
+    // 构建单个文件的 FileEntry
+    FileEntry entry;
+    entry.strFullPath = fileInfo.filePath();
+    entry.strFileName = fileInfo.fileName();
+    entry.isDirectory = fileInfo.isDir();
+    if (entry.isDirectory) {
+        entry.qSize = QDir(fileInfo.filePath()).entryList(QDir::NoDotAndDotDot | QDir::Dirs | QDir::Files | QDir::Hidden).count();
+    } else {
+        entry.qSize = fileInfo.size();
+    }
+#if (QT_VERSION < QT_VERSION_CHECK(6, 0, 0))
+    entry.uLastModifiedTime = fileInfo.lastModified().toTime_t();
+#else
+    entry.uLastModifiedTime = fileInfo.lastModified().toSecsSinceEpoch();
+#endif
+
+    // 压缩选项：目标路径在压缩包内为根目录
+    CompressOptions options = m_stCompressOptions;
+    options.strDestination = "";
+
+    pIface->setParent(this);
+    CreateJob *pCreateJob = new CreateJob(QList<FileEntry>() << entry, pIface, options, this);
+    connect(pCreateJob, &CreateJob::signalprogress, this, &BatchCreateJob::slotHandleSingleJobProgress);
+    connect(pCreateJob, &CreateJob::signalCurFileName, this, &BatchCreateJob::slotHandleSingleJobCurFileName);
+    connect(pCreateJob, &CreateJob::signalJobFinshed, this, &BatchCreateJob::slotHandleSingleJobFinished);
+    addSubjob(pCreateJob);
+
+    qCDebug(appLog) << "Create item added successfully for:" << strArchiveName;
+    return true;
+}
+
+void BatchCreateJob::slotHandleSingleJobProgress(double dPercentage)
+{
+    // 按数量比例计算总进度
+    double dProgress = (static_cast<double>(m_iCurArchiveIndex) + dPercentage / 100.0) / static_cast<double>(m_iArchiveCount) * 100.0;
+    qCDebug(appLog) << "Batch create progress:" << dProgress << "%, current index:" << m_iCurArchiveIndex << "of" << m_iArchiveCount;
+    emit signalprogress(dProgress);
+}
+
+void BatchCreateJob::slotHandleSingleJobCurFileName(const QString &strName)
+{
+    qCDebug(appLog) << "Current file being processed:" << strName;
+    emit signalCurFileName(strName);
+}
+
+void BatchCreateJob::slotHandleSingleJobFinished()
+{
+    qCDebug(appLog) << "Single job finished handler called";
+    if (m_pCurJob != nullptr) {
+        qCDebug(appLog) << "Single job finished - Type:" << m_pCurJob->m_eJobType
+                << "Result:" << m_pCurJob->m_eFinishedType;
+
+        if (PFT_Error == m_pCurJob->m_eFinishedType || PFT_Cancel == m_pCurJob->m_eFinishedType) {
+            m_eJobType = m_pCurJob->m_eJobType;
+            m_eFinishedType = m_pCurJob->m_eFinishedType;
+            m_eErrorType = m_pCurJob->m_eErrorType;
+
+            qCWarning(appLog) << "Job failed or cancelled - ErrorType:" << m_eErrorType;
+            emit signalJobFinshed();
+            return;
+        }
+
+        // 移除当前job
+        qCDebug(appLog) << "Removing completed subjob";
+        removeSubjob(m_pCurJob);
+
+        if (!hasSubjobs()) {
+            qCDebug(appLog) << "All subjobs completed";
+            emit signalJobFinshed();
+        } else {
+            ++m_iCurArchiveIndex;
+            qCDebug(appLog) << "Starting next subjob, index:" << m_iCurArchiveIndex;
+
+            // 发送当前正在创建的压缩包名
+            if (m_iCurArchiveIndex < m_listFiles.count()) {
+                QFileInfo curFileInfo(m_listFiles.at(m_iCurArchiveIndex));
+                emit signalCurArchiveName(curFileInfo.fileName());
+            }
+
             m_pCurJob = subjobs().at(0);
             m_pCurJob->start();
         }

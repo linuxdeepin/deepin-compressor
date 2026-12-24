@@ -186,6 +186,11 @@ private:
     void handleJobErrorFinished(ArchiveJob::JobType eJobType, ErrorType eErrorType);
 
     /**
+     * @brief slotBatchCreateFinished  批量创建压缩包完成处理
+     */
+    void slotBatchCreateFinished();
+
+    /**
      * @brief addFiles2Archive  向压缩包中添加文件
      * @param listFiles         需要添加的文件
      * @param strPassword       密码

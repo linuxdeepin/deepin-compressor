@@ -83,6 +83,12 @@ public:
     bool isOrderMode();
 
     /**
+     * @brief isSeparateArchive 是否分别创建压缩包
+     * @return
+     */
+    bool isSeparateArchive();
+
+    /**
      * @brief eventFilter 事件过滤，处理键盘事件等
      * @param watched
      * @param event
@@ -232,6 +238,12 @@ private slots:
      */
     void slotEchoModeChanged(bool bEchoOn);
 
+    /**
+     * @brief slotSeparateArchiveToggled 分别创建压缩包开关切换
+     * @param bChecked 是否选中
+     */
+    void slotSeparateArchiveToggled(bool bChecked);
+
 private:
     // 左侧界面
     DLabel *m_pTypePixmapLbl;        // 类型图标
@@ -272,6 +284,9 @@ private:
     QScrollArea *m_pRightScroll = nullptr;
     void *m_dconfig = nullptr; //读取dconfig配置
     bool m_isOrderMode = false;    //是否定制模式存储压缩方式优先
+
+    CustomSwitchButton *m_pSeparateArchiveBtn = nullptr;  // 分别创建压缩包开关
+    bool m_bSeparateArchive = false;   // 分别创建压缩包状态
 };
 
 #endif // COMPRESSSETTINGPAGE_H
