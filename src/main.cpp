@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -273,7 +273,7 @@ int main(int argc, char *argv[])
     QStringList listSameFile;
     if (newfilelist.count() != 0) {
         // 压缩时不处理文件名，其余情况处理
-        if (newfilelist.last() != "compress" && newfilelist.last() != "compress_to_7z" && newfilelist.last() != "compress_to_zip") {
+        if (newfilelist.last() != "compress" && newfilelist.last() != "compress_to_7z" && newfilelist.last() != "compress_to_zip" && newfilelist.last() != "batch_compress_to_7z" && newfilelist.last() != "batch_compress_to_zip") {
             for (int i = 0; i < newfilelist.count(); i++) {
                 QString strFileName = newfilelist[i];
                 UnCompressParameter::SplitType eSplitVolume;
@@ -330,12 +330,13 @@ int main(int argc, char *argv[])
                     }
                 }
             } else if (strType == "compress" || strType == "compress_to_7z" || strType == "compress_to_zip" ||
+                       strType == "batch_compress_to_7z" || strType == "batch_compress_to_zip" ||
                        strType == "extract" || strType == "extract_here" || strType == "extract_to_specifypath") {
                 // 右键操作
                 eType = MainWindow::AT_RightMenu;
 
                 // 不对压缩逻辑进行格式处理
-                if (strType != "compress" && strType != "compress_to_7z" && strType != "compress_to_zip") {
+                if (strType != "compress" && strType != "compress_to_7z" && strType != "compress_to_zip" && strType != "batch_compress_to_7z" && strType != "batch_compress_to_zip") {
                     // 对文件类型进行检查处理
                     if (!w.checkSettings(listTransFiles[0])) {
                         app.exit();

@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -10,6 +10,7 @@
 #include "queries.h"
 #include "commonstruct.h"
 #include "archivejob.h"
+#include "uitools.h"
 
 #include <DMainWindow>
 #include <DFileWatcher>
@@ -522,7 +523,22 @@ private Q_SLOTS:
     /**
      * @brief slotFinishCalculateSize 计算文件大小后开始追加流程
      */
-    void slotFinishCalculateSize(qint64 size, QString strArchiveFullPath, QList<FileEntry> listAddEntry, CompressOptions stOptions, QList<FileEntry> listAllEntry);
+    void slotFinishCalculateSize(qint64 size, QString strArchiveFullPath, QList<FileEntry> listAddEntry, CompressOptions stOptions, QList<FileEntry> listAllEntry,
+                                 QMap<QString, qint64> mapItemSizes = QMap<QString, qint64>(),
+                                 QStringList listFailedItems = QStringList(),
+                                 QStringList listFailedReasons = QStringList());
+
+    void slotBatchFinishCalculateSize(qint64 qTotalSize, QString strArchiveFullPath,
+                                      QList<FileEntry> listAddEntry, CompressOptions stOptions,
+                                      QList<FileEntry> listAllEntry,
+                                      QMap<QString, qint64> mapItemSizes,
+                                      QStringList listFailedItems,
+                                      QStringList listFailedReasons);
+    void slotBatchCalcSizeError(const QString &strError, const QString &strToolTip);
+    void slotBatchSummary(int iSuccessCount, int iFailedCount,
+                          const QStringList &listFailedItems,
+                          const QStringList &listFailedReasons,
+                          const QStringList &listSuccessPaths);
 
     /**
      * @brief slotCheckFinished     文件检测结束处理
@@ -591,6 +607,39 @@ private:
     QString m_strCompressAliasRoot;
     bool m_needCleanupCompressAlias = false;
     ApplicationAdaptor *m_compressorInterface = nullptr;  // DBus interface
+
+    int m_iBatchSuccessCount = 0;
+    int m_iBatchFailedCount = 0;
+    QStringList m_listBatchFailedItems;
+    QStringList m_listBatchFailedReasons;
+    QStringList m_listBatchSuccessPaths;
+
+    QStringList generateBatchTargetPaths(const QStringList &listFiles,
+                                         const QString &strSuffix,
+                                         const QString &strTargetDir);
+    bool resolveBatchTargetConflicts(QStringList &listFiles,
+                                     QStringList &listTargetPaths,
+                                     QList<FileEntry> *listEntries = nullptr);
+    QString buildBatchFailureDetail(int iSuccessCount,
+                                    const QStringList &listFailedItems,
+                                    const QStringList &listFailedReasons) const;
+    UiTools::AssignPluginType determinePluginType(const CompressOptions &options,
+                                                  qint64 qMaxFileSize,
+                                                  const QString &strMimeType,
+                                                  const QString &strArchiveName,
+                                                  const QString &strPassword,
+                                                  qint64 qTotalSize,
+                                                  int iCpuThreads);
+
+    struct BatchCreateParam {
+        QStringList listFiles;
+        QStringList listTargetPaths;
+        QList<FileEntry> listEntries;
+        CompressOptions options;
+        QString strSuffix;
+        QString strMimeType;
+    };
+    BatchCreateParam m_stBatchCreateParam;
 };
 
 class TitleWidget : public QWidget

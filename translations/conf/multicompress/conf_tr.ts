@@ -16,5 +16,15 @@
         <source>Compress</source>
         <translation>Sıkıştır</translation>
     </message>
+    <message>
+        <location filename="Menu Action Three]Name" line="0"/>
+        <source>Create separate .7z</source>
+        <translation>Ayrı .7z oluştur</translation>
+    </message>
+    <message>
+        <location filename="Menu Action Four]Name" line="0"/>
+        <source>Create separate .zip</source>
+        <translation>Ayrı .zip oluştur</translation>
+    </message>
 </context>
 </TS>

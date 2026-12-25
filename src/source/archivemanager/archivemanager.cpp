@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -321,6 +321,40 @@ bool ArchiveManager::batchExtractFiles(const QStringList &listFiles, const QStri
     qCWarning(appLog) << "Failed to set archive files for batch extraction";
     SAFE_DELETE_ELE(pBatchExtractJob);
     return false;
+}
+
+bool ArchiveManager::batchCreateArchives(const QStringList &listFiles,
+                                         const QStringList &listTargetPaths,
+                                         const CompressOptions &stOptions,
+                                         UiTools::AssignPluginType eType,
+                                         qint64 qBatchTotalSize,
+                                         const QMap<QString, qint64> &mapItemSizes,
+                                         const QStringList &listPreCalcFailedItems,
+                                         const QStringList &listPreCalcFailedReasons)
+{
+    qCDebug(appLog) << "Starting batchCreateArchives for" << listFiles.size() << "files";
+    SAFE_DELETE_ELE(m_pArchiveJob);
+
+    BatchCreateJob *pBatchJob = new BatchCreateJob(this);
+    pBatchJob->setCompressOptions(stOptions);
+    pBatchJob->setBatchTotalSize(qBatchTotalSize);
+    pBatchJob->setMapItemSizes(mapItemSizes);
+    pBatchJob->setPreCalcFailures(listPreCalcFailedItems, listPreCalcFailedReasons);
+    if (!pBatchJob->setArchiveFiles(listFiles, listTargetPaths, eType)) {
+        delete pBatchJob;
+        return false;
+    }
+
+    connect(pBatchJob, &BatchCreateJob::signalprogress, this, &ArchiveManager::signalprogress);
+    connect(pBatchJob, &BatchCreateJob::signalCurFileName, this, &ArchiveManager::signalCurFileName);
+    connect(pBatchJob, &BatchCreateJob::signalCurArchiveName, this, &ArchiveManager::signalCurArchiveName);
+    connect(pBatchJob, &BatchCreateJob::signalBatchSummary, this, &ArchiveManager::signalBatchSummary);
+    connect(pBatchJob, &BatchCreateJob::signalQuery, this, &ArchiveManager::signalQuery);
+    connect(pBatchJob, &BatchCreateJob::signalJobFinshed, this, &ArchiveManager::slotJobFinished);
+
+    m_pArchiveJob = pBatchJob;
+    pBatchJob->start();
+    return true;
 }
 
 bool ArchiveManager::openFile(const QString &strArchiveFullPath, const FileEntry &stEntry, const QString &strTempExtractPath, const QString &strProgram)

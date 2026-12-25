@@ -1,5 +1,5 @@
 // Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -144,8 +144,20 @@ void CompressSettingPage::setFileSize(const QStringList &listFiles, qint64 qSize
         } else {
             setDefaultName(fileinfobase.completeBaseName()); // 如果是文件，压缩包名为完整的文件名
         }
+        m_pBatchCreateBtn->hide();
+        m_pBatchCreateLbl->hide();
+        // 重置开关状态，避免从多选切回单选再切回多选时残留上次状态
+        m_bBatchCreate = false;
+        m_pBatchCreateBtn->setChecked(false);
+        m_pFileNameEdt->setEnabled(true);
     } else {
         setDefaultName(tr("New Archive"));            // 如果是多文件，压缩包名为新建归档文件
+        m_pBatchCreateBtn->show();
+        m_pBatchCreateLbl->show();
+        // 多选时也重置开关状态为默认关闭
+        m_bBatchCreate = false;
+        m_pBatchCreateBtn->setChecked(false);
+        m_pFileNameEdt->setEnabled(true);
     }
 }
 
@@ -235,6 +247,9 @@ void CompressSettingPage::initUI()
     m_pCompressLevelLbl = new DLabel(tr("Compression method") + ":", this);
     m_pCompressLevelCmb = new CustomCombobox(this);
     m_pAdvancedBtn = new CustomSwitchButton(this);
+    m_pBatchCreateBtn = new CustomSwitchButton(this);
+    m_pBatchCreateLbl = new DLabel(tr("Separate create"), this);
+    m_pBatchCreateLbl->setForegroundRole(DPalette::WindowText);
     m_pEncryptedLbl = new DLabel(tr("Encrypt the archive") + ":", this);
     m_pPasswordEdt = new DPasswordEdit(this);
     m_pCpuLbl = new DLabel(tr("CPU threads") + ":", this);
@@ -306,6 +321,7 @@ void CompressSettingPage::initUI()
     m_pSavePathEdt->setAccessibleName("SavePathEdit");
     m_pCompressLevelCmb->setAccessibleName("CompressLevelComboBox");
     m_pAdvancedBtn->setAccessibleName("AdvancedOptionsSwitch");
+    m_pBatchCreateBtn->setAccessibleName("BatchCreateSwitch");
     m_pPasswordEdt->setAccessibleName("PasswordEdit");
     m_pCpuCmb->setAccessibleName("CpuThreadComboBox");
     m_pListEncryptionBtn->setAccessibleName("ListEncryptionSwitch");
@@ -350,6 +366,15 @@ void CompressSettingPage::initUI()
     pRightLayout->addWidget(m_pSavePathEdt);
     pRightLayout->addWidget(m_pCompressLevelLbl);
     pRightLayout->addWidget(m_pCompressLevelCmb);
+
+    // 「分别创建压缩包」开关放在「压缩方式」下方、「高级选项」上方
+    QHBoxLayout *pBatchCreateLayout = new QHBoxLayout();
+    pBatchCreateLayout->addWidget(m_pBatchCreateLbl, 0, Qt::AlignLeft);
+    pBatchCreateLayout->addWidget(m_pBatchCreateBtn, 1, Qt::AlignRight);
+    m_pBatchCreateBtn->hide();
+    m_pBatchCreateLbl->hide();
+    pRightLayout->addLayout(pBatchCreateLayout);
+
     pRightLayout->addLayout(pAdvancedLayout);
     pRightLayout->addWidget(m_pCpuLbl);
     pRightLayout->addWidget(m_pCpuCmb);
@@ -413,6 +438,7 @@ void CompressSettingPage::initConnections()
     connect(m_pAdvancedBtn, &DSwitchButton::toggled, this, &CompressSettingPage::slotAdvancedEnabled);
     connect(m_pSplitCkb, &DCheckBox::stateChanged, this, &CompressSettingPage::slotSplitEdtEnabled);
     connect(m_pCompressBtn, &DPushButton::clicked, this, &CompressSettingPage::slotCompressClicked);
+    connect(m_pBatchCreateBtn, &DSwitchButton::toggled, this, &CompressSettingPage::slotBatchCreateToggled);
     connect(m_pPasswordEdt, &DPasswordEdit::echoModeChanged, this, &CompressSettingPage::slotEchoModeChanged);
     connect(m_pPasswordEdt, &DPasswordEdit::textEdited, this, &CompressSettingPage::slotPasswordChanged);
     connect(m_pCommentEdt, &DTextEdit::textChanged, this, &CompressSettingPage::slotCommentTextChanged);
@@ -645,10 +671,10 @@ void CompressSettingPage::setCommentEnabled(bool bEnabled)
         m_pCommentEdt->clear();
 }
 
-bool CompressSettingPage::checkCompressOptionValid()
+bool CompressSettingPage::checkCompressOptionValid(bool bIgnoreItemErrors)
 {
-    qCDebug(appLog) << "Checking compress options validity";
-    if (!checkFileNameVaild(m_pFileNameEdt->text())) { // 检查文件名是否有效
+    qCDebug(appLog) << "Checking compress options validity, ignore item errors:" << bIgnoreItemErrors;
+    if (!bIgnoreItemErrors && !checkFileNameVaild(m_pFileNameEdt->text())) { // 检查文件名是否有效
         qCWarning(appLog) << "Invalid file name";
         showWarningDialog(tr("Invalid file name"));
         return false;
@@ -674,35 +700,40 @@ bool CompressSettingPage::checkCompressOptionValid()
     }
 
     if (m_pSplitCkb->isChecked()
-            && (fabs(m_pSplitValueEdt->value()) < std::numeric_limits<double>::epsilon()
-                || (((m_qFileSize / 1024 / 1024) / (m_pSplitValueEdt->value())) > 200))
-            && (m_strMimeType.contains("7z") || m_strMimeType.contains("zip"))) { // 最多允许分卷数量为200卷
-        qCWarning(appLog) << "Too many volumes requested";
-        showWarningDialog(tr("Too many volumes, please change and retry"));
-        return false;
+            && (m_strMimeType.contains("7z") || m_strMimeType.contains("zip"))) {
+        const bool bNoVolumeSize = fabs(m_pSplitValueEdt->value()) < std::numeric_limits<double>::epsilon();
+        // 批量模式各压缩包大小未知，交由后续大小计算/压缩过程校验卷数，避免用整批总大小误判
+        const bool bTooManyVolumes = !bIgnoreItemErrors
+                && (((m_qFileSize / 1024 / 1024) / (m_pSplitValueEdt->value())) > 200);
+        if (bNoVolumeSize || bTooManyVolumes) { // 最多允许分卷数量为200卷
+            qCWarning(appLog) << "Too many volumes requested";
+            showWarningDialog(tr("Too many volumes, please change and retry"));
+            return false;
+        }
     }
 
-    bool bResult = false;
+    if (bIgnoreItemErrors) {
+        return true;
+    }
+
     for (int i = 0; i < m_listFiles.count(); i++) {
         QFileInfo file(m_listFiles.at(i));
         if (!file.exists()) {  // 待压缩文件已经不存在
             qCWarning(appLog) << "File to be compressed does not exist:" << file.absoluteFilePath();
-            bResult = false;
             showWarningDialog(tr("%1 does not exist on the disk, please check and try again").arg(file.absoluteFilePath()), file.absoluteFilePath());
             return false;
         }
 
         if (!file.isReadable()) {
             qCWarning(appLog) << "No read permission for file to be compressed:" << file.absoluteFilePath();
-            bResult = false;
             showWarningDialog(tr("You do not have permission to compress %1").arg(file.absoluteFilePath()), file.absoluteFilePath());
             return false;
         }
 
         if (file.isDir()) { // 检查文件夹和文件夹下子文件是否可读
-            bResult = checkFile(file.absoluteFilePath());
-            if (!bResult)
-                return bResult;
+            if (!checkFile(file.absoluteFilePath())) {
+                return false;
+            }
         }
     }
 
@@ -931,52 +962,23 @@ void CompressSettingPage::slotSplitEdtEnabled()
     }
 }
 
-void CompressSettingPage::slotCompressClicked()
+CompressParameter CompressSettingPage::buildCompressParameter(const QString &strName,
+                                                              const QString &strType)
 {
-    QString strTmpCompresstype = m_pCompressTypeLbl->text();        // 压缩格式
-    QString strName = m_pFileNameEdt->text() + "." + strTmpCompresstype;   // 压缩包名称
-    PERF_PRINT_BEGIN("POINT-03", "压缩包名：" + strName + " 大小：" + QString::number(m_qFileSize));
-    qCInfo(appLog) << "Compress button clicked, archive:" << strName << "size:" << m_qFileSize << "type:" << strTmpCompresstype;
-
-    // 检查源文件中是否包含即将生成的压缩包
-    if (m_listFiles.contains(m_pSavePathEdt->text() + QDir::separator() + strName)) {
-        qCWarning(appLog) << "Archive name conflicts with source file:" << strName;
-        showWarningDialog(tr("The name is the same as that of the compressed archive, please use another one"));
-        return;
-    }
-
-    //压缩zip分卷不支持中文密码
-    if (m_pSplitCkb->isChecked() && "zip" == m_pCompressTypeLbl->text()) {
-        QString strPassword = m_pPasswordEdt->lineEdit()->text();
-        QRegularExpression chineseRegex("[\\x{4e00}-\\x{9fa5}]+");
-        if (!strPassword.isEmpty() && chineseRegex.match(strPassword).hasMatch()) {
-            qCWarning(appLog) << "Chinese password not allowed for ZIP volumes";
-            m_pPasswordEdt->showAlertMessage(tr("The password for ZIP volumes cannot be in Chinese"));
-            qCWarning(appLog) << "Compress options validation failed";
-            return;
-        }
-    }
-
-    // 检查合法性
-    if (!checkCompressOptionValid()) {
-        return;
-    }
-
     CompressParameter compressInfo;
-
-    compressInfo.strMimeType = m_strMimeType;       // 格式类型
-    compressInfo.strArchiveName = strName;   // 压缩包名称
-    compressInfo.strTargetPath = m_pSavePathEdt->text();    // 压缩包保存路径
+    compressInfo.strMimeType = m_strMimeType;
+    compressInfo.strArchiveName = strName;
+    compressInfo.strTargetPath = m_pSavePathEdt->text();
     compressInfo.strPassword = m_pPasswordEdt->lineEdit()->text();
-    compressInfo.bEncryption = !(compressInfo.strPassword.isEmpty());     // 是否加密
-    compressInfo.strEncryptionMethod = compressInfo.bEncryption ? "AES256" : "";       // 加密算法
-    compressInfo.bHeaderEncryption = m_pListEncryptionBtn->isChecked();     // 是否列表加密
-    compressInfo.bSplit = m_pSplitCkb->isChecked();     // 是否分卷
-    compressInfo.iVolumeSize = static_cast< int >(m_pSplitValueEdt->value() * 1024);    // 分卷大小
-    compressInfo.bTar_7z = ("tar.7z" == strTmpCompresstype) ? true : false;     // 是否为tar.7z格式
+    compressInfo.bEncryption = !(compressInfo.strPassword.isEmpty());
+    compressInfo.strEncryptionMethod = compressInfo.bEncryption ? "AES256" : "";
+    compressInfo.bHeaderEncryption = m_pListEncryptionBtn->isChecked();
+    compressInfo.bSplit = m_pSplitCkb->isChecked();
+    compressInfo.iVolumeSize = static_cast<int>(m_pSplitValueEdt->value() * 1024);
+    compressInfo.bTar_7z = ("tar.7z" == strType);
     compressInfo.qSize = m_qFileSize;
+    compressInfo.bBatchCreate = m_bBatchCreate;
 
-    // 线程数
     switch (m_pCpuCmb->currentIndex()) {
     case 0:
         compressInfo.iCPUTheadNum = 1;
@@ -995,35 +997,72 @@ void CompressSettingPage::slotCompressClicked()
         break;
     }
 
-    // 压缩等级
     // tar、tar.Z:使用默认压缩方式
     // bz2、lzo 1-9:取1、3、5、6、7、9
     // 其它 0-9:取0、1、3、5、7、9
     QList<int> listLevel;
     int iLevel = 0;
-    if (0 == strTmpCompresstype.compare("tar") || 0 == strTmpCompresstype.compare("tar.Z")) {
-        iLevel = -1;    // -1为不设置压缩方式，使用默认压缩方式
-    } else if (0 == strTmpCompresstype.compare("tar.bz2") || 0 == strTmpCompresstype.compare("tar.lzo")) {
-        listLevel << 1 << 3 << 5 << 6 << 7 << 9;    // 为tar.bz2、tar.lzo设置6种压缩方式
+    if (0 == strType.compare("tar") || 0 == strType.compare("tar.Z")) {
+        iLevel = -1;
+    } else if (0 == strType.compare("tar.bz2") || 0 == strType.compare("tar.lzo")) {
+        listLevel << 1 << 3 << 5 << 6 << 7 << 9;
         iLevel = listLevel[m_pCompressLevelCmb->currentIndex()];
     } else {
-        listLevel << 0 << 1 << 3 << 5 << 7 << 9;    // 其余格式设置6种压缩方式
+        listLevel << 0 << 1 << 3 << 5 << 7 << 9;
         iLevel = listLevel[m_pCompressLevelCmb->currentIndex()];
     }
-
     compressInfo.iCompressionLevel = iLevel;
+    return compressInfo;
+}
+
+void CompressSettingPage::slotCompressClicked()
+{
+    QString strTmpCompresstype = m_pCompressTypeLbl->text();        // 压缩格式
+    QString strName = m_pFileNameEdt->text() + "." + strTmpCompresstype;   // 压缩包名称
+    PERF_PRINT_BEGIN("POINT-03", "压缩包名：" + strName + " 大小：" + QString::number(m_qFileSize));
+    qCInfo(appLog) << "Compress button clicked, archive:" << strName << "size:" << m_qFileSize << "type:" << strTmpCompresstype;
+
+    // 批量分别创建模式不生成单个目标压缩包，跳过单包文件名冲突检查
+    if (!m_bBatchCreate
+            && m_listFiles.contains(m_pSavePathEdt->text() + QDir::separator() + strName)) {
+        qCWarning(appLog) << "Archive name conflicts with source file:" << strName;
+        showWarningDialog(tr("The name is the same as that of the compressed archive, please use another one"));
+        return;
+    }
+
+    //压缩zip分卷不支持中文密码
+    if (m_pSplitCkb->isChecked() && "zip" == m_pCompressTypeLbl->text()) {
+        QString strPassword = m_pPasswordEdt->lineEdit()->text();
+        QRegularExpression chineseRegex("[\\x{4e00}-\\x{9fa5}]+");
+        if (!strPassword.isEmpty() && chineseRegex.match(strPassword).hasMatch()) {
+            qCWarning(appLog) << "Chinese password not allowed for ZIP volumes";
+            m_pPasswordEdt->showAlertMessage(tr("The password for ZIP volumes cannot be in Chinese"));
+            return;
+        }
+    }
+
+    // 批量模式跳过单文件存在/权限预检，由 CalculateSizeThread 统一记录坏项并汇总
+    if (!checkCompressOptionValid(m_bBatchCreate)) {
+        qCWarning(appLog) << "Compress options validation failed";
+        return;
+    }
+
+    CompressParameter compressInfo = buildCompressParameter(strName, strTmpCompresstype);
+    if (m_bBatchCreate) {
+        emit signalCompressClicked(QVariant::fromValue(compressInfo));
+        return;
+    }
 
     // 检测此压缩包名称是否存在
     QFileInfo fileInfo(compressInfo.strTargetPath + QDir::separator() + compressInfo.strArchiveName);
     if (fileInfo.exists()) {
         qCInfo(appLog) << "Archive file already exists:" << fileInfo.filePath();
-        SimpleQueryDialog dialog(this);
-        int iResult = dialog.showDialog(tr("Another file with the same name already exists, replace it?"), tr("Cancel", "button"), DDialog::ButtonNormal, tr("Replace", "button"), DDialog::ButtonWarning);
-        if (1 == iResult) {     // 如果点击替换，先移除本地压缩包
+        OverwriteQueryDialog dialog(this);
+        dialog.showDialog(fileInfo.fileName());
+        if (OR_Overwrite == dialog.getDialogResult()) {
             qCInfo(appLog) << "Replacing existing archive file";
-            QFile file(fileInfo.filePath());
-            file.remove();
-        } else {    // 点击关闭或者取消，不操作
+            QFile::remove(fileInfo.filePath());
+        } else {
             qCInfo(appLog) << "User canceled replacing existing file";
             return;
         }
@@ -1145,4 +1184,11 @@ void CompressSettingPage::mousePressEvent(QMouseEvent *event)
     }
     
     DWidget::mousePressEvent(event);
+}
+
+
+void CompressSettingPage::slotBatchCreateToggled(bool checked)
+{
+    m_bBatchCreate = checked;
+    m_pFileNameEdt->setEnabled(!checked);
 }

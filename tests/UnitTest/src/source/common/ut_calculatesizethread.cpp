@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -54,6 +54,12 @@ TEST_F(UT_CalculateSizeThread, test_set_thread_stop)
 {
     m_tester->set_thread_stop(true);
     EXPECT_EQ(m_tester->m_thread_stop, true);
+}
+
+TEST_F(UT_CalculateSizeThread, test_setBatchMode)
+{
+    m_tester->setBatchMode(true);
+    EXPECT_EQ(m_tester->m_bBatchMode, true);
 }
 
 TEST_F(UT_CalculateSizeThread, test_run_001)
@@ -173,4 +179,93 @@ TEST_F(UT_CalculateSizeThread, test_ConstructAddOptionsByThread_004)
     m_tester->m_thread_stop = false;
     m_tester->ConstructAddOptionsByThread("/a/b/");
     EXPECT_EQ(m_tester->m_thread_stop, false);
+}
+
+TEST_F(UT_CalculateSizeThread, test_run_skip_not_exists)
+{
+    Stub stub;
+    QElapsedTimerStub::stub_QElapsedTimer_start(stub);
+    QElapsedTimerStub::stub_QElapsedTimer_elapsed(stub, 1);
+    QFileInfoStub::stub_QFileInfo_exists(stub, false);
+    QFileInfoStub::stub_QFileInfo_isSymLink(stub, true);
+    QFileInfoStub::stub_QFileInfo_isReadable(stub, true);
+    QFileInfoStub::stub_QFileInfo_isDir(stub, false);
+    QFileInfoStub::stub_QFileInfo_size(stub, 1);
+    m_tester->m_thread_stop = false;
+    m_tester->setBatchMode(true);
+    m_tester->run();
+    EXPECT_EQ(m_tester->m_thread_stop, false);
+    EXPECT_EQ(m_tester->m_listFailedItems.isEmpty(), false);
+}
+
+// Batch mode: file size should be recorded in m_mapItemSizes, not double-counted in m_qTotalSize
+TEST_F(UT_CalculateSizeThread, test_run_batch_mode_mapItemSizes)
+{
+    Stub stub;
+    QElapsedTimerStub::stub_QElapsedTimer_start(stub);
+    QElapsedTimerStub::stub_QElapsedTimer_elapsed(stub, 1);
+    QFileInfoStub::stub_QFileInfo_exists(stub, true);
+    QFileInfoStub::stub_QFileInfo_isReadable(stub, true);
+    QFileInfoStub::stub_QFileInfo_isDir(stub, false);
+    QFileInfoStub::stub_QFileInfo_size(stub, 100);
+    QFileInfoStub::stub_QFileInfo_fileName(stub, "a.txt");
+    QFileInfoStub::stub_QFileInfo_filePath(stub, "/a/b/a.txt");
+    m_tester->m_thread_stop = false;
+    m_tester->m_qTotalSize = 0;
+    m_tester->setBatchMode(true);
+    m_tester->run();
+    // m_mapItemSizes should have the file recorded
+    EXPECT_EQ(m_tester->m_mapItemSizes.isEmpty(), false);
+    // m_qTotalSize should have file sizes added once per file (not double-counted)
+    // The fixture has 3 files, each stubbed to size 100
+    EXPECT_EQ(m_tester->m_qTotalSize, 300);
+}
+
+TEST_F(UT_CalculateSizeThread, test_run_skip_not_readable)
+{
+    Stub stub;
+    QElapsedTimerStub::stub_QElapsedTimer_start(stub);
+    QElapsedTimerStub::stub_QElapsedTimer_elapsed(stub, 1);
+    QFileInfoStub::stub_QFileInfo_exists(stub, true);
+    QFileInfoStub::stub_QFileInfo_isReadable(stub, false);
+    QFileInfoStub::stub_QFileInfo_isDir(stub, false);
+    QFileInfoStub::stub_QFileInfo_size(stub, 1);
+    m_tester->m_thread_stop = false;
+    m_tester->setBatchMode(true);
+    m_tester->run();
+    EXPECT_EQ(m_tester->m_thread_stop, false);
+    EXPECT_EQ(m_tester->m_listFailedItems.isEmpty(), false);
+}
+
+// Verify QMap<QString,qint64> metatype is registered for cross-thread queued connections
+TEST_F(UT_CalculateSizeThread, test_metatype_registered_QMap)
+{
+    // qRegisterMetaType is called in the constructor (SetUp creates the object)
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    int typeId = QMetaType::type("QMap<QString,qint64>");
+    EXPECT_NE(typeId, (int)QMetaType::UnknownType);
+#else
+    auto metaType = QMetaType::fromName("QMap<QString,qint64>");
+    EXPECT_TRUE(metaType.isValid());
+#endif
+}
+
+// Verify batch mode with non-existent non-symlink file records failed items with correct reasons (mutex-protected)
+TEST_F(UT_CalculateSizeThread, test_run_batch_not_exists_non_symlink)
+{
+    Stub stub;
+    QElapsedTimerStub::stub_QElapsedTimer_start(stub);
+    QElapsedTimerStub::stub_QElapsedTimer_elapsed(stub, 1);
+    QFileInfoStub::stub_QFileInfo_exists(stub, false);
+    QFileInfoStub::stub_QFileInfo_isSymLink(stub, false);
+    QFileInfoStub::stub_QFileInfo_isReadable(stub, true);
+    QFileInfoStub::stub_QFileInfo_isDir(stub, false);
+    QFileInfoStub::stub_QFileInfo_size(stub, 1);
+    QFileInfoStub::stub_QFileInfo_fileName(stub, "a.txt");
+    m_tester->m_thread_stop = false;
+    m_tester->setBatchMode(true);
+    m_tester->run();
+    EXPECT_EQ(m_tester->m_thread_stop, false);
+    EXPECT_EQ(m_tester->m_listFailedItems.size(), 3);
+    EXPECT_EQ(m_tester->m_listFailedReasons.size(), 3);
 }

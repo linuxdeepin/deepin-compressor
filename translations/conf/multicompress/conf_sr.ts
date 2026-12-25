@@ -16,5 +16,15 @@
         <source>Compress</source>
         <translation>Запакуј</translation>
     </message>
+    <message>
+        <location filename="Menu Action Three]Name" line="0"/>
+        <source>Create separate .7z</source>
+        <translation>Направи засебан .7z</translation>
+    </message>
+    <message>
+        <location filename="Menu Action Four]Name" line="0"/>
+        <source>Create separate .zip</source>
+        <translation>Направи засебан .zip</translation>
+    </message>
 </context>
 </TS>

@@ -15,6 +15,17 @@
     </message>
 </context>
 <context>
+    <name>BatchCreateJob</name>
+    <message>
+        <source>Failed</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>Canceled</source>
+        <translation>已取消</translation>
+    </message>
+</context>
+<context>
     <name>CalculateSizeThread</name>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="63"/>
@@ -270,6 +281,10 @@
         <location filename="../src/source/page/compresssettingpage.cpp" line="1036"/>
         <source>Only Chinese and English characters and some symbols are supported</source>
         <translation>仅支持中英文字符及部分符号</translation>
+    </message>
+    <message>
+        <source>Separate create</source>
+        <translation>分别创建压缩包</translation>
     </message>
 </context>
 <context>
@@ -909,6 +924,34 @@
         <location filename="../src/source/mainwindow.cpp" line="2755"/>
         <source>The archive was changed on the disk, please import it again.</source>
         <translation>当前压缩文件已经发生变化，请重新导入文件。</translation>
+    </message>
+    <message>
+        <source>Batch compress</source>
+        <translation>批量压缩</translation>
+    </message>
+    <message>
+        <source>Success: %1 item(s), Failed: %2 item(s)</source>
+        <translation>成功 %1 项，失败 %2 项</translation>
+    </message>
+    <message>
+        <source>Failed items:</source>
+        <translation>失败项：</translation>
+    </message>
+    <message>
+        <source>Success: 0 item(s), Failed: %1 item(s)</source>
+        <translation>成功 0 项，失败 %1 项</translation>
+    </message>
+    <message>
+        <source>Failed to update comment</source>
+        <translation>更新注释失败</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <source>Failed to replace the existing archive file</source>
+        <translation>替换已有压缩包失败</translation>
     </message>
 </context>
 <context>

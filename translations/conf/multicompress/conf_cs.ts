@@ -16,5 +16,15 @@
         <source>Compress</source>
         <translation>Zkomprimovat</translation>
     </message>
+    <message>
+        <location filename="Menu Action Three]Name" line="0"/>
+        <source>Create separate .7z</source>
+        <translation>Vytvořit samostatné .7z</translation>
+    </message>
+    <message>
+        <location filename="Menu Action Four]Name" line="0"/>
+        <source>Create separate .zip</source>
+        <translation>Vytvořit samostatné .zip</translation>
+    </message>
 </context>
 </TS>

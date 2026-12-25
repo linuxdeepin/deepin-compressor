@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -8,6 +8,7 @@
 
 #include "commonstruct.h"
 #include <QThread>
+#include <QMap>
 
 /**
  * @brief The CalculateSizeThread class
@@ -19,6 +20,7 @@ class CalculateSizeThread: public QThread
 public:
     explicit CalculateSizeThread(const QStringList &listfiles, const QString &strArchiveFullPath, const QList<FileEntry> &listAddEntry, const CompressOptions &stOptions, QObject *parent = nullptr);
     void set_thread_stop(bool thread_stop);
+    void setBatchMode(bool bBatch) { m_bBatchMode = bBatch; }
 
 protected:
     void run() Q_DECL_OVERRIDE;
@@ -27,7 +29,10 @@ private:
     void ConstructAddOptionsByThread(const QString &path);
 
 Q_SIGNALS:
-    void signalFinishCalculateSize(qint64 size, QString strArchiveFullPath, QList<FileEntry> listAddEntry, CompressOptions stOptions, QList<FileEntry> listAllEntry);
+    void signalFinishCalculateSize(qint64 size, QString strArchiveFullPath, QList<FileEntry> listAddEntry, CompressOptions stOptions, QList<FileEntry> listAllEntry,
+                                  QMap<QString, qint64> mapItemSizes = QMap<QString, qint64>(),
+                                  QStringList listFailedItems = QStringList(),
+                                  QStringList listFailedReasons = QStringList());
     void signalError(const QString &strError, const QString &strToolTip);
 
 private:
@@ -38,6 +43,10 @@ private:
     qint64 m_qTotalSize = 0;            // 文件总大小
     QList<FileEntry> m_listAllEntry;    // 所有文件数据
     bool m_thread_stop = false;         // 结束线程
+    bool m_bBatchMode = false;          // 批量模式（遇错记录跳过，非批量遇错终止）
+    QMap<QString, qint64> m_mapItemSizes;     // 各源文件大小
+    QStringList m_listFailedItems;            // 失败项文件名
+    QStringList m_listFailedReasons;          // 失败原因
 };
 
 #endif // CALCULATESIZETHREAD_H
