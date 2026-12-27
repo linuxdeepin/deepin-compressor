@@ -829,7 +829,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2568"/>
         <source>No extraction support in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"/>
+        <translation>Das aktuelle Verzeichnis unterstützt kein Entpacken. Laden Sie die Dateien auf ein direkt angeschlossenes Gerät.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2775"/>
@@ -1327,7 +1327,7 @@
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="376"/>
         <source>Another file with the same name already exists, extract to %1?</source>
-        <translation type="unfinished"/>
+        <translation>Eine andere Datei hat schon den selben Namen, zu %1 entpacken?</translation>
     </message>
 </context>
 <context>
