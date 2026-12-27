@@ -601,7 +601,7 @@
         <location filename="../src/source/mainwindow.cpp" line="2388"/>
         <location filename="../src/source/mainwindow.cpp" line="2398"/>
         <source>Failed to prepare renamed item &quot;%1&quot; for compression, please check permissions and available space.</source>
-        <translation type="unfinished"/>
+        <translation>Das umbenannte Element &quot;%1&quot; konnte nicht zum Komprimieren vorbereitet werden, bitte prüfen Sie die Zugriffsrechte und den verfügbaren Speicherplatz.  </translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2450"/>
@@ -628,12 +628,12 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2489"/>
         <source>No compression support in current directory. Download the files to a local device.</source>
-        <translation type="unfinished"/>
+        <translation>Das aktuelle Verzeichnis unterstützt keine Kompression. Laden Sie die Dateien auf ein direkt angeschlossenes Gerät.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2523"/>
         <source>Can&apos;t open compressed packages in current directory. Download the compressed package to a local device.</source>
-        <translation type="unfinished"/>
+        <translation>Die komprimierten Pakete konneten im aktuellen Verzeichnis nicht geöffnet werden. Laden Sie das komprimierte Paket auf ein direkt angeschlossenes Gerät.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2533"/>
