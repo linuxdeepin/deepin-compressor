@@ -1007,7 +1007,7 @@
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="506"/>
         <source>Encrypted file, please enter the password</source>
-        <translation>Krypterad fil, ange lösenordet</translation>
+        <translation>Krypterad fil. Ange lösenordet</translation>
     </message>
 </context>
 <context>
