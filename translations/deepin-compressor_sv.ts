@@ -516,7 +516,7 @@
         <location filename="../src/source/mainwindow.cpp" line="2507"/>
         <location filename="../src/source/mainwindow.cpp" line="2536"/>
         <source>Plugin error</source>
-        <translation>Fel i insticksmodulen.</translation>
+        <translation>Fel i insticksmodulen</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="739"/>
@@ -671,7 +671,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3063"/>
         <source>You cannot add files to archives in this file type</source>
-        <translation>Du kan inte lägga till filer i arkiv av den här filtypen</translation>
+        <translation>Du kan inte lägga till filer i arkiv av den här typen</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3699"/>
@@ -807,7 +807,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1904"/>
         <source>Adding failed</source>
-        <translation>Det gick inte att lägga till</translation>
+        <translation>Det gick inte att lägga till filerna</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1988"/>
