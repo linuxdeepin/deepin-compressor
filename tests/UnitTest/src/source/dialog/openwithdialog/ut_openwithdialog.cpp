@@ -44,8 +44,9 @@ TEST_F(UT_OpenWithDialogListItem, initTest)
 
 TEST_F(UT_OpenWithDialogListItem, test_setChecked_001)
 {
+    // 选中态显示标记图标（DStyle::SP_MarkElement），图标非空
     m_tester->setChecked(true);
-    EXPECT_EQ(m_tester->m_pCheckBtn->icon().isNull(), true);
+    EXPECT_EQ(m_tester->m_pCheckBtn->icon().isNull(), false);
 }
 
 TEST_F(UT_OpenWithDialogListItem, test_setChecked_002)

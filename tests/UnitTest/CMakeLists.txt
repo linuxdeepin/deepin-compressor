@@ -11,6 +11,36 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fprofile-arcs -ftest-coverage -fno-acce
 #3 设置可执行程序输出目录
 set(EXECUTABLE_OUTPUT_PATH ${CMAKE_BINARY_DIR}/bin/tests)
 
+#UT 插件输出目录：测试主程序通过宏 _LIBRARYDIR 从该目录加载压缩插件
+#（插件库由 3rdparty 子目录分别构建在本目录之外，这里统一收集）
+if(NOT DEFINED LIBRARY_OUTPUT_PATH)
+    set(LIBRARY_OUTPUT_PATH ${CMAKE_BINARY_DIR}/bin/tests/plugins)
+endif()
+file(MAKE_DIRECTORY ${LIBRARY_OUTPUT_PATH})
+
+#收集所有压缩插件到 UT 插件目录，供 loadPlugins 打桩使用
+set(UT_PLUGIN_TARGET_NAMES bz2plugin gzplugin xzplugin cli7zplugin clirarplugin
+    libzipplugin libpigzplugin minizipplugin
+    readwritelibarchiveplugin readonlylibarchiveplugin)
+if(TARGET clipzipplugin)
+    list(APPEND UT_PLUGIN_TARGET_NAMES clipzipplugin)
+endif()
+set(UT_PLUGIN_COPY_COMMANDS
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${LIBRARY_OUTPUT_PATH})
+set(UT_PLUGIN_TARGETS "")
+foreach(_plugin_target ${UT_PLUGIN_TARGET_NAMES})
+    if(TARGET ${_plugin_target})
+        list(APPEND UT_PLUGIN_TARGETS ${_plugin_target})
+        list(APPEND UT_PLUGIN_COPY_COMMANDS
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    $<TARGET_FILE:${_plugin_target}> ${LIBRARY_OUTPUT_PATH}/)
+    endif()
+endforeach()
+add_custom_target(copy_ut_plugins ALL
+    ${UT_PLUGIN_COPY_COMMANDS}
+    DEPENDS ${UT_PLUGIN_TARGETS}
+    COMMENT "Copy compressor plugins for UT")
+
 if(${CMAKE_BUILD_TYPE} MATCHES "Debug")
 	SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O0 -Wall -g -ggdb -Wl,-rpath=\"${LIBRARY_OUTPUT_PATH}\":${COMPRESSOR_PLUGIN_PATH}")
 else()
