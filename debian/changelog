@@ -1,3 +1,9 @@
+deepin-compressor (6.4.43) unstable; urgency=medium
+
+  * Add dzip parallel ZIP compression for ARM64.
+
+ -- zhangtingan <zhangtingan@uniontech.com>  Tue, 29 Dec 2026 16:55:00 +0800
+
 deepin-compressor (5.12.28) unstable; urgency=medium
 
   * changelog 5.12.28.
