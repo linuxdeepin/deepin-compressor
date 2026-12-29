@@ -112,7 +112,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="266"/>
         <source>Store</source>
-        <translation>Lagra</translation>
+        <translation>Lagra utan komprimering</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="266"/>
@@ -601,7 +601,7 @@
         <location filename="../src/source/mainwindow.cpp" line="2388"/>
         <location filename="../src/source/mainwindow.cpp" line="2398"/>
         <source>Failed to prepare renamed item &quot;%1&quot; for compression, please check permissions and available space.</source>
-        <translation>Det gick inte att förbereda det omdöpta objektet ”%1” för komprimering. Kontrollera behörighet och tillgängligt utrymme.</translation>
+        <translation>Det gick inte att förbereda det omdöpta objektet ”%1” för komprimering. Kontrollera behörigheter och ledigt utrymme.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2450"/>
@@ -1399,7 +1399,7 @@
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="281"/>
         <source>Delete archives after extraction</source>
-        <translation>Ta bort arkiv efter uppackning.</translation>
+        <translation>Ta bort arkiv efter uppackning</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="287"/>
