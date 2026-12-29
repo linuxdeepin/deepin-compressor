@@ -301,7 +301,7 @@
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="383"/>
         <source>It will permanently delete the file(s). Are you sure you want to continue?</source>
-        <translation>Filerna kommer att tas bort permanent. Vill du fortsätta?</translation>
+        <translation>Filen eller filerna kommer att tas bort permanent. Vill du fortsätta?</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="383"/>
