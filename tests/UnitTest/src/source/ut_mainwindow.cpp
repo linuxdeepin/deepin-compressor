@@ -139,7 +139,11 @@ public:
     {
         m_tester = new MainWindow;
         m_tester->initUI();
-        m_tester->disconnect();
+        // 注意：这里不要再调用 m_tester->disconnect()。无参 disconnect() 会切断
+        // MainWindow 全部信号的连接，其中包括 Qt 无障碍缓存（QAccessibleCache）
+        // 为清理缓存而连接的 destroyed() 信号；窗口析构后缓存中会残留过期接口，
+        // 后续用例复用同一地址构造窗口时，setWindowTitle 查到过期接口并解引用
+        // 空 widget，导致 UT_MainWindow 随机 SIGSEGV。
     }
 
     virtual void TearDown()
@@ -2058,12 +2062,24 @@ TEST_F(UT_MainWindow, test_slotTitleCommentButtonPressed_001)
     EXPECT_EQ(m_tester->m_comment, "123");
 }
 
+// 注释按钮的图标随主题选择不同文件；图标尺寸由 DTK 的
+// DStyle::PM_IconButtonIconSize 决定，与 slotThemeChanged 无关，
+// 因此这里按固定尺寸渲染后与期望文件比对，而不依赖具体尺寸常量。
+static bool titleCommentIconMatches(const QIcon &icon, const QString &expectedFile)
+{
+    if (icon.isNull())
+        return false;
+    const QIcon expected(expectedFile);
+    return icon.pixmap(15, 15).toImage() == expected.pixmap(15, 15).toImage();
+}
+
 TEST_F(UT_MainWindow, test_slotThemeChanged_001)
 {
     Stub stub;
     DGuiApplicationHelperStub::stub_DGuiApplicationHelper_themeType(stub, DGuiApplicationHelper::LightType);
     m_tester->slotThemeChanged();
-    EXPECT_EQ(m_tester->m_pTitleWidget->m_pTitleCommentButton->iconSize(), QSize(15, 15));
+    EXPECT_TRUE(titleCommentIconMatches(m_tester->m_pTitleWidget->m_pTitleCommentButton->icon(),
+                                        QStringLiteral(":assets/icons/deepin/builtin/icons/compress_information_15px.svg")));
 }
 
 TEST_F(UT_MainWindow, test_slotThemeChanged_002)
@@ -2071,7 +2087,8 @@ TEST_F(UT_MainWindow, test_slotThemeChanged_002)
     Stub stub;
     DGuiApplicationHelperStub::stub_DGuiApplicationHelper_themeType(stub, DGuiApplicationHelper::DarkType);
     m_tester->slotThemeChanged();
-    EXPECT_EQ(m_tester->m_pTitleWidget->m_pTitleCommentButton->iconSize(), QSize(15, 15));
+    EXPECT_TRUE(titleCommentIconMatches(m_tester->m_pTitleWidget->m_pTitleCommentButton->icon(),
+                                        QStringLiteral(":assets/icons/deepin/builtin/icons/compress_information_dark.svg")));
 }
 
 TEST_F(UT_MainWindow, test_slotThemeChanged_003)
@@ -2079,7 +2096,9 @@ TEST_F(UT_MainWindow, test_slotThemeChanged_003)
     Stub stub;
     DGuiApplicationHelperStub::stub_DGuiApplicationHelper_themeType(stub, DGuiApplicationHelper::UnknownType);
     m_tester->slotThemeChanged();
-    EXPECT_EQ(m_tester->m_pTitleWidget->m_pTitleCommentButton->iconSize(), QSize(15, 15));
+    // 未知主题回退到浅色图标
+    EXPECT_TRUE(titleCommentIconMatches(m_tester->m_pTitleWidget->m_pTitleCommentButton->icon(),
+                                        QStringLiteral(":assets/icons/deepin/builtin/icons/compress_information_15px.svg")));
 }
 
 TEST_F(UT_MainWindow, test_slotShowShortcutTip)

@@ -192,7 +192,9 @@ bool KPluginLoader::load()
 
     Q_ASSERT(!fileName().isEmpty());
     QLibrary lib(fileName());
-    Q_ASSERT(lib.isLoaded()); // already loaded by QPluginLoader::load()
+    // 注意：Qt 6 起 QLibrary::isLoaded() 只反映本实例是否执行过 load()，
+    // 对已由 QPluginLoader 加载的库同样返回 false，Debug 构建下若在此断言会直接
+    // abort（首次加载任何插件必崩）。resolve() 会按需加载并解析符号，无需断言。
 
     // TODO: this messes up KPluginLoader::errorString(): it will change from unknown error to could not resolve kde_plugin_version
     quint32 *version = reinterpret_cast<quint32 *>(lib.resolve("kde_plugin_version"));
