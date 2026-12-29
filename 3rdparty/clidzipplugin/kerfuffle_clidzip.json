@@ -1,0 +1,30 @@
+{
+    "KPlugin": {
+        "Description": "High-performance parallel ZIP compression using dzip",
+        "Description[zh_CN]": "使用 dzip 进行高性能并行 ZIP 压缩",
+        "Id": "kerfuffle_clidzip",
+        "MimeTypes": [
+            "application/zip"
+        ],
+        "Name": "dzip plugin",
+        "Name[zh_CN]": "dzip 高性能压缩插件",
+        "ServiceTypes": [
+            "Kerfuffle/Plugin"
+        ],
+        "Version": "1.0"
+    },
+    "X-KDE-Priority": 200,
+    "X-KDE-Kerfuffle-ReadWrite": true,
+    "application/zip": {
+        "CompressionLevelDefault": 1,
+        "CompressionLevelMax": 9,
+        "CompressionLevelMin": 1,
+        "CompressionMethodDefault": "Deflate",
+        "CompressionMethods": {
+            "Deflate": "Deflate",
+            "Store": "Store"
+        },
+        "SupportsTesting": false,
+        "SupportsWriteComment": false
+    }
+}

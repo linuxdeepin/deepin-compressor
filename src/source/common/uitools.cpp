@@ -303,11 +303,11 @@ ReadOnlyArchiveInterface *UiTools::createInterface(const QString &fileName, bool
         }
     }
 
-    // pzip 插件只用于压缩，不用于读取/解压；ZIP 追加时也需要排除 pzip，回到旧版自动选择链路
-    bool removePzipFlag = (mimeType.name() == QString("application/zip"))
-                          && ((!bWrite) || eType == APT_AutoWithoutPzip);
-    if (removePzipFlag) {
-        qCDebug(appLog) << "Setting flag to remove pzip plugin for zip";
+    // dzip 插件只用于压缩，不用于读取/解压；ZIP 追加时也需要排除 dzip，回到旧版自动选择链路
+    bool removeDzipFlag = (mimeType.name() == QString("application/zip"))
+                          && ((!bWrite) || eType == APT_AutoWithoutDzip);
+    if (removeDzipFlag) {
+        qCDebug(appLog) << "Setting flag to remove dzip plugin for zip";
     }
 
     // 创建插件
@@ -320,16 +320,16 @@ ReadOnlyArchiveInterface *UiTools::createInterface(const QString &fileName, bool
             continue;
         }
 
-        // 读取 ZIP 时跳过 pzip 插件（pzip 只用于压缩）
-        if (removePzipFlag && plugin->metaData().name().contains("pzip", Qt::CaseInsensitive)) {
-            qCDebug(appLog) << "Skipping pzip plugin for reading (pzip is write-only)";
+        // 读取 ZIP 时跳过 dzip 插件（dzip 只用于压缩）
+        if (removeDzipFlag && plugin->metaData().name().contains("dzip", Qt::CaseInsensitive)) {
+            qCDebug(appLog) << "Skipping dzip plugin for reading (dzip is write-only)";
             continue;
         }
 
         switch (eType) {
         // 自动识别
         case APT_Auto:
-        case APT_AutoWithoutPzip:
+        case APT_AutoWithoutDzip:
             qCDebug(appLog) << "Using auto-detect plugin type";
             pIface = createInterface(fileName, mimeType, plugin);
             break;
