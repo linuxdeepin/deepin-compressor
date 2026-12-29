@@ -358,10 +358,17 @@ bool Cli7zPlugin::handleLine(const QString &line, WorkType workStatus)
     }
 
     if (isWrongPasswordMsg(line)) {  // 提示密码错误
-        // 分卷缺失时（密码正确）7z 输出 "CRC Failed in encrypted file. Wrong password?"，
-        // 根因是分卷缺失，不覆盖 ET_MissingVolume；其余 "Wrong password" 行为真正密码错误。
-        if (workStatus == WT_Extract && ET_MissingVolume == m_eErrorType
-                && line.contains(QLatin1String("CRC Failed in encrypted file."))) {
+        // 分卷缺失时（密码正确）7z 会输出 "… Wrong password?"，根因是分卷缺失而非密码错误：
+        //   ZipCrypto 加密输出 "CRC Failed in encrypted file. Wrong password?"，
+        //   AES 加密（Store/Deflate/BZip2）输出 "Data Error in encrypted file. Wrong password?"。
+        // 这两种行对 zip 分卷缺失场景是误报，不覆盖已判定的 ET_MissingVolume。
+        // 但 7z 格式在密码确实错误时也会输出同样的 "… in encrypted file. Wrong password?"，
+        // 因此豁免必须限定 zip 格式；7z 的真实密码错误仍要被正确识别。
+        const bool bZip = (m_mimetype.name() == QLatin1String("application/zip"));
+        const bool bTruncatedByMissingVolume = bZip
+                && (line.contains(QLatin1String("CRC Failed in encrypted file."))
+                    || line.contains(QLatin1String("Data Error in encrypted file.")));
+        if (workStatus == WT_Extract && ET_MissingVolume == m_eErrorType && bTruncatedByMissingVolume) {
             return true;
         }
         m_eErrorType = ET_WrongPassword;
