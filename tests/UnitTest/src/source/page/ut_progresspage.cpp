@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -93,6 +93,8 @@ TEST_F(UT_ProgressPage, test_setProgress_001)
     Stub stub;
     QElapsedTimerStub::stub_QElapsedTimer_start(stub);
     QElapsedTimerStub::stub_QElapsedTimer_restart(stub);
+    // 进度单调性以子进度m_dProgressPercent为基准，回退的整数进度应被拒绝
+    m_tester->m_dProgressPercent = 50;
     m_tester->m_iPerent = 50;
     m_tester->setProgress(40);
     EXPECT_EQ(m_tester->m_iPerent, 50);
@@ -213,6 +215,7 @@ TEST_F(UT_ProgressPage, test_calSpeedAndRemainingTime_003)
 
     m_tester->m_qConsumeTime = 0;
     m_tester->m_qTotalSize = 1024;
+    m_tester->m_dProgressPercent = 100;
     m_tester->m_iPerent = 100;
     m_tester->m_eType = PT_Convert;
     double dSpeed;
@@ -230,6 +233,7 @@ TEST_F(UT_ProgressPage, test_calSpeedAndRemainingTime_004)
 
     m_tester->m_qConsumeTime = 0;
     m_tester->m_qTotalSize = 1024;
+    m_tester->m_dProgressPercent = 100;
     m_tester->m_iPerent = 100;
     m_tester->m_eType = PT_Compress;
     double dSpeed;

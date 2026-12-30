@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -234,12 +234,12 @@ TEST_F(UT_Cli7zPlugin, test_setupCliProperties)
     EXPECT_EQ(m_tester->m_cliProps->property("captureProgress"), false);
     EXPECT_EQ(m_tester->m_cliProps->property("addProgram"), QStringLiteral("7z"));
 
-    EXPECT_EQ(m_tester->m_cliProps->property("addSwitch"), QStringList({QStringLiteral("a"), QStringLiteral("-l")}));
+    EXPECT_EQ(m_tester->m_cliProps->property("addSwitch"), QStringList({QStringLiteral("a"), QStringLiteral("-snl")}));
     EXPECT_EQ(m_tester->m_cliProps->property("deleteProgram"), QStringLiteral("7z"));
     EXPECT_EQ(m_tester->m_cliProps->property("deleteSwitch"), QStringLiteral("d"));
 
     EXPECT_EQ(m_tester->m_cliProps->property("extractProgram"), QStringLiteral("7z"));
-    EXPECT_EQ(m_tester->m_cliProps->property("extractSwitch"), QStringLiteral("x"));
+    EXPECT_EQ(m_tester->m_cliProps->property("extractSwitch"), QStringList{QStringLiteral("x")});
     EXPECT_EQ(m_tester->m_cliProps->property("progressarg"), QStringLiteral("-bsp1"));
     EXPECT_EQ(m_tester->m_cliProps->property("extractSwitchNoPreserve"), QStringList{QStringLiteral("e")});
 
@@ -250,9 +250,9 @@ TEST_F(UT_Cli7zPlugin, test_setupCliProperties)
     EXPECT_EQ(m_tester->m_cliProps->property("moveSwitch"), QStringLiteral("rn"));
 
     EXPECT_EQ(m_tester->m_cliProps->property("testProgram"), QStringLiteral("7z")) ;
-    EXPECT_EQ(m_tester->m_cliProps->property("testSwitch"), QStringLiteral("t")) ;
+    EXPECT_EQ(m_tester->m_cliProps->property("testSwitch"), QStringList{QStringLiteral("t")}) ;
 
-    EXPECT_EQ(m_tester->m_cliProps->property("passwordSwitch"), QStringLiteral("-p$Password")) ;
+    EXPECT_EQ(m_tester->m_cliProps->property("passwordSwitch"), QStringList{QStringLiteral("-p$Password")}) ;
     EXPECT_EQ(m_tester->m_cliProps->property("passwordSwitchHeaderEnc"), QStringList({QStringLiteral("-p$Password"), QStringLiteral("-mhe=on")})) ;
 
     EXPECT_EQ(m_tester->m_cliProps->property("compressionLevelSwitch"), QStringLiteral("-mx=$CompressionLevel")) ;
@@ -593,9 +593,15 @@ TEST_F(UT_Cli7zPlugin, test_extractFiles_001)
     options.strTargetPath = _UTSOURCEDIR;
     options.strTargetPath += "/test_sources/7z/extract";
     options.bAllExtract = true;
+    // 模拟已完成列表解析（解压流程先list后extract，列表非空才直接进入解压分支）
+    FileEntry rootEntry;
+    rootEntry.strFullPath = "1.txt";
+    rootEntry.strFileName = "1.txt";
+    DataManager::get_instance().archiveData().listRootEntry << rootEntry;
     EXPECT_EQ(m_tester->extractFiles(QList<FileEntry>(), options), PFT_Nomral);
     EXPECT_EQ(m_tester->m_strPassword.isEmpty(), true);
     EXPECT_EQ(m_tester->m_workStatus, WT_Extract);
+    DataManager::get_instance().resetArchiveData();
 }
 
 TEST_F(UT_Cli7zPlugin, test_extractFiles_002)
@@ -610,9 +616,12 @@ TEST_F(UT_Cli7zPlugin, test_extractFiles_002)
     options.strTargetPath = _UTSOURCEDIR;
     options.strTargetPath += "/test_sources/7z/extract";
     options.bAllExtract = false;
+    // 模拟已完成列表解析（解压流程先list后extract，列表非空才直接进入解压分支）
+    DataManager::get_instance().archiveData().listRootEntry << entry;
     EXPECT_EQ(m_tester->extractFiles(QList<FileEntry>() << entry, options), PFT_Nomral);
     EXPECT_EQ(m_tester->m_strPassword.isEmpty(), true);
     EXPECT_EQ(m_tester->m_workStatus, WT_Extract);
+    DataManager::get_instance().resetArchiveData();
 }
 
 TEST_F(UT_Cli7zPlugin, test_pauseOperation)
@@ -871,6 +880,20 @@ TEST_F(UT_Cli7zPlugin, test_handleProgress_005)
     EXPECT_NE(m_tester->m_process, nullptr);
 }
 
+TEST_F(UT_Cli7zPlugin, test_handleProgress_006_tar7z_zero_filesize)
+{
+    // 批量 tar.7z 中符号链接/空文件总大小为 0，进度计算不能除零崩溃
+    m_tester->m_filesSize = 0;
+    m_tester->m_process = new KPtyProcess;
+    m_tester->m_process->setProgram("/tmp/tempScript_123.sh");
+    bool bProgressEmitted = false;
+    QObject::connect(m_tester, &ReadOnlyArchiveInterface::signalprogress,
+                     m_tester, [&bProgressEmitted](double) { bProgressEmitted = true; });
+    m_tester->handleProgress("\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b                \b\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b  7M + [Content]");
+    EXPECT_FALSE(bProgressEmitted);
+    EXPECT_NE(m_tester->m_process, nullptr);
+}
+
 TEST_F(UT_Cli7zPlugin, test_handlePassword_001)
 {
     Stub stub;
@@ -1075,7 +1098,7 @@ TEST_F(UT_Cli7zPlugin, test_processFinished)
     m_tester->m_workStatus = WT_List;
     m_tester->processFinished(0, QProcess::NormalExit);
     EXPECT_EQ(m_tester->m_eErrorType, ET_MissingVolume);
-    EXPECT_EQ(m_tester->m_finishType, PFT_Nomral);
+    EXPECT_EQ(m_tester->m_finishType, PFT_Cancel);
     EXPECT_EQ(m_tester->m_isCorruptArchive, false);
 }
 

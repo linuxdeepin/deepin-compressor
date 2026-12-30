@@ -16,5 +16,15 @@
         <source>Compress</source>
         <translation>压缩</translation>
     </message>
+    <message>
+        <location filename="Menu Action Three]Name" line="0"/>
+        <source>Create separate .7z</source>
+        <translation>分别创建 .7z 压缩包</translation>
+    </message>
+    <message>
+        <location filename="Menu Action Four]Name" line="0"/>
+        <source>Create separate .zip</source>
+        <translation>分别创建 .zip 压缩包</translation>
+    </message>
 </context>
 </TS>

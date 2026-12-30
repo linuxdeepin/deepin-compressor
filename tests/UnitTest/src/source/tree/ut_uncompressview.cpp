@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -14,6 +14,7 @@
 #include <DFileDragServer>
 #include <DFileDrag>
 
+#include <QHeaderView>
 #include <QTest>
 #include <QMimeData>
 #include <QAction>
@@ -805,7 +806,12 @@ TEST_F(UT_UnCompressView, test_resizeEvent)
     EXPECT_EQ(m_tester->columnWidth(0), m_tester->width() * 25 / 58);
     EXPECT_EQ(m_tester->columnWidth(1), m_tester->width() * 17 / 58);
     EXPECT_EQ(m_tester->columnWidth(2), m_tester->width() * 8 / 58);
-    EXPECT_EQ(m_tester->columnWidth(3), m_tester->width() * 8 / 58);
+    // 表头开启了 setStretchLastSection(true)：末列在按比例分配的宽度基础上
+    // 吸收取整余量，只能保证不小于比例值，并恰好与其余三列一起填满表头宽度。
+    EXPECT_GE(m_tester->columnWidth(3), m_tester->width() * 8 / 58);
+    EXPECT_EQ(m_tester->columnWidth(0) + m_tester->columnWidth(1)
+                  + m_tester->columnWidth(2) + m_tester->columnWidth(3),
+              m_tester->header()->width());
 }
 
 TEST_F(UT_UnCompressView, test_event)

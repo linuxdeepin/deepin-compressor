@@ -16,5 +16,15 @@
         <source>Compress</source>
         <translation>Tömörítés</translation>
     </message>
+    <message>
+        <location filename="Menu Action Three]Name" line="0"/>
+        <source>Create separate .7z</source>
+        <translation>Külön .7z létrehozása</translation>
+    </message>
+    <message>
+        <location filename="Menu Action Four]Name" line="0"/>
+        <source>Create separate .zip</source>
+        <translation>Külön .zip létrehozása</translation>
+    </message>
 </context>
 </TS>

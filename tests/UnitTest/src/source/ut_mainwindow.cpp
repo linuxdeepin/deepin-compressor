@@ -1,10 +1,11 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "mainwindow.h"
 #include "uitools.h"
+#include "archivemanager.h"
 #include "compresspage.h"
 #include "uncompresspage.h"
 #include "archivejob.h"
@@ -32,6 +33,8 @@
 #include <DWindowCloseButton>
 
 #include <QTest>
+#include <QTemporaryDir>
+#include <QFile>
 #include <QAction>
 #include <QSettings>
 #include <QStackedWidget>
@@ -139,7 +142,11 @@ public:
     {
         m_tester = new MainWindow;
         m_tester->initUI();
-        m_tester->disconnect();
+        // 注意：这里不要再调用 m_tester->disconnect()。无参 disconnect() 会切断
+        // MainWindow 全部信号的连接，其中包括 Qt 无障碍缓存（QAccessibleCache）
+        // 为清理缓存而连接的 destroyed() 信号；窗口析构后缓存中会残留过期接口，
+        // 后续用例复用同一地址构造窗口时，setWindowTitle 查到过期接口并解引用
+        // 空 widget，导致 UT_MainWindow 随机 SIGSEGV。
     }
 
     virtual void TearDown()
@@ -2058,12 +2065,24 @@ TEST_F(UT_MainWindow, test_slotTitleCommentButtonPressed_001)
     EXPECT_EQ(m_tester->m_comment, "123");
 }
 
+// 注释按钮的图标随主题选择不同文件；图标尺寸由 DTK 的
+// DStyle::PM_IconButtonIconSize 决定，与 slotThemeChanged 无关，
+// 因此这里按固定尺寸渲染后与期望文件比对，而不依赖具体尺寸常量。
+static bool titleCommentIconMatches(const QIcon &icon, const QString &expectedFile)
+{
+    if (icon.isNull())
+        return false;
+    const QIcon expected(expectedFile);
+    return icon.pixmap(15, 15).toImage() == expected.pixmap(15, 15).toImage();
+}
+
 TEST_F(UT_MainWindow, test_slotThemeChanged_001)
 {
     Stub stub;
     DGuiApplicationHelperStub::stub_DGuiApplicationHelper_themeType(stub, DGuiApplicationHelper::LightType);
     m_tester->slotThemeChanged();
-    EXPECT_EQ(m_tester->m_pTitleWidget->m_pTitleCommentButton->iconSize(), QSize(15, 15));
+    EXPECT_TRUE(titleCommentIconMatches(m_tester->m_pTitleWidget->m_pTitleCommentButton->icon(),
+                                        QStringLiteral(":assets/icons/deepin/builtin/icons/compress_information_15px.svg")));
 }
 
 TEST_F(UT_MainWindow, test_slotThemeChanged_002)
@@ -2071,7 +2090,8 @@ TEST_F(UT_MainWindow, test_slotThemeChanged_002)
     Stub stub;
     DGuiApplicationHelperStub::stub_DGuiApplicationHelper_themeType(stub, DGuiApplicationHelper::DarkType);
     m_tester->slotThemeChanged();
-    EXPECT_EQ(m_tester->m_pTitleWidget->m_pTitleCommentButton->iconSize(), QSize(15, 15));
+    EXPECT_TRUE(titleCommentIconMatches(m_tester->m_pTitleWidget->m_pTitleCommentButton->icon(),
+                                        QStringLiteral(":assets/icons/deepin/builtin/icons/compress_information_dark.svg")));
 }
 
 TEST_F(UT_MainWindow, test_slotThemeChanged_003)
@@ -2079,7 +2099,9 @@ TEST_F(UT_MainWindow, test_slotThemeChanged_003)
     Stub stub;
     DGuiApplicationHelperStub::stub_DGuiApplicationHelper_themeType(stub, DGuiApplicationHelper::UnknownType);
     m_tester->slotThemeChanged();
-    EXPECT_EQ(m_tester->m_pTitleWidget->m_pTitleCommentButton->iconSize(), QSize(15, 15));
+    // 未知主题回退到浅色图标
+    EXPECT_TRUE(titleCommentIconMatches(m_tester->m_pTitleWidget->m_pTitleCommentButton->icon(),
+                                        QStringLiteral(":assets/icons/deepin/builtin/icons/compress_information_15px.svg")));
 }
 
 TEST_F(UT_MainWindow, test_slotShowShortcutTip)
@@ -2133,4 +2155,563 @@ TEST_F(UT_MainWindow, test_slotCheckFinished_002)
     m_tester->slotCheckFinished("ddd", "hhh");
     EXPECT_EQ(m_tester->m_operationtype, Operation_NULL);
     EXPECT_EQ(m_tester->m_ePageID, PI_UnCompress);
+}
+
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_basic)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/testfile1.txt" << "/tmp/testfile2.txt";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".7z", "/tmp/output");
+    EXPECT_EQ(result.size(), 2);
+    EXPECT_TRUE(result[0].contains("testfile1.7z"));
+    EXPECT_TRUE(result[1].contains("testfile2.7z"));
+}
+
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_empty_dir)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/testfile1.txt" << "/tmp/testfile2.txt";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".zip", QString());
+    EXPECT_EQ(result.size(), 2);
+    EXPECT_TRUE(result[0].startsWith("/tmp/"));
+    EXPECT_TRUE(result[1].startsWith("/tmp/"));
+}
+
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_dir_source)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/mydir";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".zip", "/tmp/output");
+    EXPECT_EQ(result.size(), 1);
+    EXPECT_TRUE(result[0].contains("mydir.zip"));
+}
+
+// generateBatchTargetPaths keeps original target name; conflicts are resolved interactively
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_dedup_suffix)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    QString dirPath = tempDir.path();
+
+    QFile existingFile(dirPath + "/testfile.7z");
+    existingFile.open(QIODevice::WriteOnly);
+    existingFile.close();
+
+    QStringList listFiles;
+    listFiles << dirPath + "/testfile.txt";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".7z", dirPath);
+    EXPECT_EQ(result.size(), 1);
+    EXPECT_TRUE(result[0].endsWith("testfile.7z"));
+}
+
+// generateBatchTargetPaths should handle multiple files with same base name
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_same_basename)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/testfile.txt" << "/tmp/testfile.doc";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".7z", "/tmp/output");
+    EXPECT_EQ(result.size(), 2);
+    EXPECT_TRUE(result[0].endsWith("testfile.7z"));
+    EXPECT_TRUE(result[1].endsWith("testfile_1.7z"));
+}
+
+// generateBatchTargetPaths with tar.gz suffix
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_tar_gz)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/archive.tar.gz";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".7z", "/tmp/output");
+    EXPECT_EQ(result.size(), 1);
+    // Should strip all suffixes and add .7z
+    EXPECT_TRUE(result[0].contains("archive.7z"));
+    EXPECT_FALSE(result[0].contains("archive.tar"));
+}
+
+// Multi-part suffix with tar.gz
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_multipart_suffix_dedup)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    QString dirPath = tempDir.path();
+
+    QFile existingFile(dirPath + "/archive.tar.gz");
+    existingFile.open(QIODevice::WriteOnly);
+    existingFile.close();
+
+    QStringList listFiles;
+    listFiles << dirPath + "/archive.txt";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".tar.gz", dirPath);
+    EXPECT_EQ(result.size(), 1);
+    EXPECT_TRUE(result[0].endsWith("archive.tar.gz"));
+    EXPECT_FALSE(result[0].contains("archive.tar_"));
+}
+
+// Multi-part suffix with tar.bz2
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_multipart_suffix_bz2)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/file1.txt" << "/tmp/file1.doc";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".tar.bz2", "/tmp/output");
+    EXPECT_EQ(result.size(), 2);
+    EXPECT_TRUE(result[0].endsWith("file1.tar.bz2"));
+    EXPECT_TRUE(result[1].endsWith("file1_1.tar.bz2"));
+}
+
+// Same file name in different directories should keep separate target paths
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_cross_dir_same_name)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/dir_a/report.txt" << "/tmp/dir_b/report.txt";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".7z", QString());
+    EXPECT_EQ(result.size(), 2);
+    EXPECT_EQ(result[0], "/tmp/dir_a/report.7z");
+    EXPECT_EQ(result[1], "/tmp/dir_b/report.7z");
+}
+
+// Self-colliding archive source must get a distinct target path
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_self_source_conflict)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/foo.zip";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".zip", "/tmp");
+    EXPECT_EQ(result.size(), 1);
+    EXPECT_TRUE(result[0].endsWith("foo_1.zip"));
+    EXPECT_FALSE(result[0].endsWith("/foo.zip"));
+}
+
+// Target colliding with another source in the same batch must be disambiguated
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_other_source_conflict)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/a.txt" << "/tmp/a.7z";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".7z", "/tmp");
+    EXPECT_EQ(result.size(), 2);
+    EXPECT_TRUE(result[0].endsWith("a_1.7z"));
+    EXPECT_TRUE(result[1].endsWith("a_2.7z"));
+    EXPECT_NE(result[0], result[1]);
+    EXPECT_FALSE(result.contains("/tmp/a.7z"));
+}
+
+// Multi-dot ordinary file name should preserve all non-archive suffix parts
+TEST_F(UT_MainWindow, test_generateBatchTargetPaths_multi_dot_name)
+{
+    QStringList listFiles;
+    listFiles << "/tmp/report.v2.txt";
+    QStringList result = m_tester->generateBatchTargetPaths(listFiles, ".7z", "/tmp");
+    EXPECT_EQ(result.size(), 1);
+    EXPECT_TRUE(result[0].endsWith("report.v2.7z"));
+}
+
+// resolveBatchTargetConflicts: existing target can be skipped
+TEST_F(UT_MainWindow, test_resolveBatchTargetConflicts_skip)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString sourcePath = tempDir.path() + "/report.txt";
+    const QString targetPath = tempDir.path() + "/report.7z";
+    QFile(sourcePath).open(QIODevice::WriteOnly);
+    QFile(sourcePath).close();
+    QFile(targetPath).open(QIODevice::WriteOnly);
+    QFile(targetPath).close();
+
+    Stub stub;
+    CustomDialogStub::stub_OverwriteQueryDialog_showDialog(stub);
+    CustomDialogStub::stub_OverwriteQueryDialog_getDialogResult(stub, OR_Skip);
+    CustomDialogStub::stub_OverwriteQueryDialog_getApplyAll(stub, false);
+
+    QStringList listFiles = QStringList() << sourcePath;
+    QStringList listTargets = QStringList() << targetPath;
+    MainWindow::BatchConflictResult result;
+    EXPECT_TRUE(m_tester->resolveBatchTargetConflicts(listFiles, listTargets, nullptr, false, &result));
+    EXPECT_TRUE(listFiles.isEmpty());
+    EXPECT_TRUE(listTargets.isEmpty());
+    EXPECT_TRUE(QFile::exists(targetPath));
+    EXPECT_EQ(result.listSkippedItems, QStringList() << sourcePath);
+    EXPECT_EQ(result.listSkippedReasons.size(), 1);
+}
+
+// resolveBatchTargetConflicts: existing target can be replaced
+TEST_F(UT_MainWindow, test_resolveBatchTargetConflicts_overwrite)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString sourcePath = tempDir.path() + "/report.txt";
+    const QString targetPath = tempDir.path() + "/report.7z";
+    QFile(sourcePath).open(QIODevice::WriteOnly);
+    QFile(sourcePath).close();
+    QFile(targetPath).open(QIODevice::WriteOnly);
+    QFile(targetPath).close();
+
+    Stub stub;
+    CustomDialogStub::stub_OverwriteQueryDialog_showDialog(stub);
+    CustomDialogStub::stub_OverwriteQueryDialog_getDialogResult(stub, OR_Overwrite);
+    CustomDialogStub::stub_OverwriteQueryDialog_getApplyAll(stub, false);
+
+    QStringList listFiles = QStringList() << sourcePath;
+    QStringList listTargets = QStringList() << targetPath;
+    MainWindow::BatchConflictResult result;
+    EXPECT_TRUE(m_tester->resolveBatchTargetConflicts(listFiles, listTargets, nullptr, false, &result));
+    EXPECT_EQ(listFiles, QStringList() << sourcePath);
+    EXPECT_EQ(listTargets, QStringList() << targetPath);
+    // 冲突解析阶段只记录待覆盖目标，旧目标延迟到该项压缩启动前再删除
+    EXPECT_TRUE(QFile::exists(targetPath));
+    EXPECT_EQ(result.listOverwriteTargets, QStringList() << targetPath);
+}
+
+// resolveBatchTargetConflicts: target equal to a source is skipped and never deleted
+TEST_F(UT_MainWindow, test_resolveBatchTargetConflicts_source_target_skipped)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString sourcePath = tempDir.path() + "/report.7z";
+    QFile(sourcePath).open(QIODevice::WriteOnly);
+    QFile(sourcePath).close();
+
+    Stub stub;
+    CustomDialogStub::stub_OverwriteQueryDialog_showDialog(stub);
+    CustomDialogStub::stub_OverwriteQueryDialog_getDialogResult(stub, OR_Overwrite);
+    CustomDialogStub::stub_OverwriteQueryDialog_getApplyAll(stub, false);
+
+    QStringList listFiles = QStringList() << sourcePath;
+    QStringList listTargets = QStringList() << sourcePath;
+    MainWindow::BatchConflictResult result;
+    EXPECT_TRUE(m_tester->resolveBatchTargetConflicts(listFiles, listTargets, nullptr, false, &result));
+    EXPECT_TRUE(listFiles.isEmpty());
+    EXPECT_TRUE(QFile::exists(sourcePath));
+    EXPECT_EQ(result.listSkippedItems, QStringList() << sourcePath);
+}
+
+// resolveBatchTargetConflicts: target inside a selected source directory is skipped
+TEST_F(UT_MainWindow, test_resolveBatchTargetConflicts_target_inside_source_dir)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString sourceDir = tempDir.path() + "/folder";
+    ASSERT_TRUE(QDir().mkpath(sourceDir));
+    const QString childPath = sourceDir + "/a.txt";
+    QFile(childPath).open(QIODevice::WriteOnly);
+    QFile(childPath).close();
+    const QString targetPath = sourceDir + "/sub.7z";
+
+    Stub stub;
+    CustomDialogStub::stub_OverwriteQueryDialog_showDialog(stub);
+    CustomDialogStub::stub_OverwriteQueryDialog_getDialogResult(stub, OR_Overwrite);
+    CustomDialogStub::stub_OverwriteQueryDialog_getApplyAll(stub, false);
+
+    QStringList listFiles = QStringList() << sourceDir << childPath;
+    QStringList listTargets = QStringList() << (tempDir.path() + "/folder.7z") << targetPath;
+    MainWindow::BatchConflictResult result;
+    EXPECT_TRUE(m_tester->resolveBatchTargetConflicts(listFiles, listTargets, nullptr, false, &result));
+    EXPECT_EQ(listFiles, QStringList() << sourceDir);
+    EXPECT_EQ(result.listSkippedItems, QStringList() << childPath);
+    EXPECT_EQ(result.listSkippedReasons.size(), 1);
+    EXPECT_FALSE(QFile::exists(targetPath));
+}
+
+// resolveBatchTargetConflicts: split volumes are treated as existing conflicts
+TEST_F(UT_MainWindow, test_resolveBatchTargetConflicts_split_volume_exists)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString sourcePath = tempDir.path() + "/doc.txt";
+    const QString targetPath = tempDir.path() + "/archive.zip";
+    const QString volumePath = targetPath + ".001";
+    QFile(sourcePath).open(QIODevice::WriteOnly);
+    QFile(volumePath).open(QIODevice::WriteOnly);
+    QFile(sourcePath).close();
+    QFile(volumePath).close();
+
+    Stub stub;
+    CustomDialogStub::stub_OverwriteQueryDialog_showDialog(stub);
+    CustomDialogStub::stub_OverwriteQueryDialog_getDialogResult(stub, OR_Overwrite);
+    CustomDialogStub::stub_OverwriteQueryDialog_getApplyAll(stub, false);
+
+    QStringList listFiles = QStringList() << sourcePath;
+    QStringList listTargets = QStringList() << targetPath;
+    MainWindow::BatchConflictResult result;
+    EXPECT_TRUE(m_tester->resolveBatchTargetConflicts(listFiles, listTargets, nullptr, true, &result));
+    EXPECT_EQ(listFiles, QStringList() << sourcePath);
+    EXPECT_TRUE(QFile::exists(volumePath));
+    EXPECT_EQ(result.listOverwriteTargets, QStringList() << targetPath);
+}
+
+// Batch auto-delete must not recursively delete a source directory containing outputs
+TEST_F(UT_MainWindow, test_determinePluginType_zip_split)
+{
+    CompressOptions options;
+    options.bSplit = true;
+    UiTools::AssignPluginType eType = m_tester->determinePluginType(
+                options, 1024, "application/zip", "test.zip", "", 1024, 1);
+    EXPECT_EQ(eType, UiTools::APT_Cli7z);
+}
+
+// determinePluginType: tar.gz single thread should use APT_Libarchive
+TEST_F(UT_MainWindow, test_determinePluginType_targz_single_thread)
+{
+    CompressOptions options;
+    UiTools::AssignPluginType eType = m_tester->determinePluginType(
+                options, 1024, "application/x-compressed-tar", "test.tar.gz", "", 1024, 1);
+    EXPECT_EQ(eType, UiTools::APT_Libarchive);
+}
+
+// determinePluginType: tar.gz multi thread should use APT_Libpigz
+TEST_F(UT_MainWindow, test_determinePluginType_targz_multi_thread)
+{
+    CompressOptions options;
+    UiTools::AssignPluginType eType = m_tester->determinePluginType(
+                options, 1024, "application/x-compressed-tar", "test.tar.gz", "", 1024, 4);
+    EXPECT_EQ(eType, UiTools::APT_Libpigz);
+}
+
+// determinePluginType: default should be APT_Auto
+TEST_F(UT_MainWindow, test_determinePluginType_default_auto)
+{
+    CompressOptions options;
+    UiTools::AssignPluginType eType = m_tester->determinePluginType(
+                options, 1024, "application/x-7z-compressed", "test.7z", "", 1024, 1);
+    EXPECT_EQ(eType, UiTools::APT_Auto);
+}
+
+static int g_batch_perm_isWritable_call_count = 0;
+
+bool qfileinfo_isWritable_batch_perm_stub()
+{
+    // 第一项可写、第二项不可写，构造部分无权限场景
+    return g_batch_perm_isWritable_call_count++ == 0;
+}
+
+TEST_F(UT_MainWindow, test_handleArguments_RightMenu_batch_partial_no_permission)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString okDir = tempDir.path() + "/ok";
+    const QString noPermDir = tempDir.path() + "/no_perm";
+    const QString permittedPath = okDir + "/a.txt";
+    const QString noPermPath = noPermDir + "/b.txt";
+    ASSERT_TRUE(QDir().mkpath(okDir));
+    ASSERT_TRUE(QDir().mkpath(noPermDir));
+    QFile permitted(permittedPath);
+    ASSERT_TRUE(permitted.open(QIODevice::WriteOnly));
+    permitted.close();
+    QFile noPerm(noPermPath);
+    ASSERT_TRUE(noPerm.open(QIODevice::WriteOnly));
+    noPerm.close();
+
+    g_batch_perm_isWritable_call_count = 0;
+    Stub stub;
+    CommonStub::stub_QThread_start(stub);
+    CustomDialogStub::stub_TipDialog_showDialog(stub, 0);
+    stub.set(ADDR(QFileInfo, isWritable), qfileinfo_isWritable_batch_perm_stub);
+    QFileInfoStub::stub_QFileInfo_isExecutable(stub, true);
+
+    const bool b = m_tester->handleArguments_RightMenu(
+                QStringList() << permittedPath << noPermPath << "batch_compress_to_7z");
+    EXPECT_EQ(b, true);
+    EXPECT_EQ(m_tester->m_stBatchCreateParam.listFiles, QStringList() << permittedPath);
+    EXPECT_EQ(m_tester->m_stBatchCreateParam.listSkippedItems, QStringList() << noPermPath);
+    EXPECT_EQ(m_tester->m_stBatchCreateParam.listSkippedReasons.size(), 1);
+}
+
+TEST_F(UT_MainWindow, test_handleArguments_RightMenu_batch_all_no_permission)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString noPermDir = tempDir.path() + "/no_perm";
+    const QString noPermPath = noPermDir + "/b.txt";
+    ASSERT_TRUE(QDir().mkpath(noPermDir));
+    QFile noPerm(noPermPath);
+    ASSERT_TRUE(noPerm.open(QIODevice::WriteOnly));
+    noPerm.close();
+
+    Stub stub;
+    CommonStub::stub_QThread_start(stub);
+    CustomDialogStub::stub_TipDialog_showDialog(stub, 0);
+    QFileInfoStub::stub_QFileInfo_isWritable(stub, false);
+    QFileInfoStub::stub_QFileInfo_isExecutable(stub, true);
+
+    const bool b = m_tester->handleArguments_RightMenu(
+                QStringList() << noPermPath << "batch_compress_to_zip");
+    EXPECT_EQ(b, true);
+    EXPECT_EQ(m_tester->m_listBatchFailedItems, QStringList() << noPermPath);
+    EXPECT_EQ(m_tester->m_listBatchFailedReasons.size(), 1);
+}
+
+TEST_F(UT_MainWindow, test_slotBatchFinishCalculateSize_all_failed_resets_operationtype)
+{
+    m_tester->m_operationtype = Operation_Create;
+    m_tester->m_stBatchCreateParam.listFiles << "/tmp/missing.txt";
+    m_tester->m_stBatchCreateParam.listTargetPaths << "/tmp/missing.7z";
+    m_tester->m_stBatchCreateParam.listSkippedItems << "/tmp/missing.txt";
+    m_tester->m_stBatchCreateParam.listSkippedReasons << "not exists";
+
+    m_tester->slotBatchFinishCalculateSize(
+                0, QString(), QList<FileEntry>(), CompressOptions(),
+                QList<FileEntry>(), QMap<QString, qint64>(),
+                QStringList() << "/tmp/missing2.txt",
+                QStringList() << "not exists");
+    EXPECT_EQ(m_tester->m_operationtype, Operation_NULL);
+    EXPECT_EQ(m_tester->m_listBatchFailedItems.size(), 2);
+    EXPECT_EQ(m_tester->m_listBatchFailedReasons.size(), 2);
+}
+
+bool prepareCompressAliasEntries_batch_fail_stub(QList<FileEntry> &)
+{
+    return false;
+}
+
+TEST_F(UT_MainWindow, test_slotBatchFinishCalculateSize_alias_fail_resets_operationtype)
+{
+    m_tester->m_operationtype = Operation_Create;
+    m_tester->m_stBatchCreateParam.listFiles << "/tmp/source.txt";
+    m_tester->m_stBatchCreateParam.listTargetPaths << "/tmp/source.7z";
+    QMap<QString, qint64> mapSizes;
+    mapSizes["/tmp/source.txt"] = 10;
+
+    Stub stub;
+    stub.set(ADDR(MainWindow, prepareCompressAliasEntries), prepareCompressAliasEntries_batch_fail_stub);
+
+    m_tester->slotBatchFinishCalculateSize(
+                10, QString(), QList<FileEntry>(), CompressOptions(),
+                QList<FileEntry>(), mapSizes, QStringList(), QStringList());
+    EXPECT_EQ(m_tester->m_operationtype, Operation_NULL);
+    EXPECT_EQ(m_tester->m_listBatchFailedItems, QStringList() << "/tmp/source.txt");
+}
+
+bool archiveManager_batchCreateArchives_fail_stub(
+        const QStringList &, const QStringList &, const CompressOptions &,
+        UiTools::AssignPluginType, qint64, const QMap<QString, qint64> &,
+        const QStringList &, const QStringList &, const QStringList &,
+        const QStringList &)
+{
+    return false;
+}
+
+TEST_F(UT_MainWindow, test_slotBatchFinishCalculateSize_start_fail_resets_operationtype)
+{
+    m_tester->m_operationtype = Operation_Create;
+    m_tester->m_stBatchCreateParam.listFiles << "/tmp/source.txt";
+    m_tester->m_stBatchCreateParam.listTargetPaths << "/tmp/source.7z";
+    QMap<QString, qint64> mapSizes;
+    mapSizes["/tmp/source.txt"] = 10;
+
+    Stub stub;
+    stub.set(ADDR(ArchiveManager, batchCreateArchives), archiveManager_batchCreateArchives_fail_stub);
+
+    m_tester->slotBatchFinishCalculateSize(
+                10, QString(), QList<FileEntry>(), CompressOptions(),
+                QList<FileEntry>(), mapSizes, QStringList(), QStringList());
+    EXPECT_EQ(m_tester->m_operationtype, Operation_NULL);
+    EXPECT_EQ(m_tester->m_listBatchFailedItems, QStringList() << "/tmp/source.txt");
+}
+
+TEST_F(UT_MainWindow, test_prepareCompressAliasEntries_skips_symlink_directory)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString srcDir = tempDir.path() + "/project";
+    const QString outsideDir = tempDir.path() + "/outside";
+    ASSERT_TRUE(QDir().mkpath(srcDir));
+    ASSERT_TRUE(QDir().mkpath(outsideDir));
+    QFile insideFile(srcDir + "/inside.txt");
+    ASSERT_TRUE(insideFile.open(QIODevice::WriteOnly));
+    insideFile.write("inside");
+    insideFile.close();
+    QFile outsideFile(outsideDir + "/outside.txt");
+    ASSERT_TRUE(outsideFile.open(QIODevice::WriteOnly));
+    outsideFile.write("outside");
+    outsideFile.close();
+    ASSERT_TRUE(QFile::link(outsideDir, srcDir + "/link"));
+
+    FileEntry entry;
+    entry.strFullPath = srcDir;
+    entry.strFileName = "project";
+    entry.strAlias = "renamed";
+    entry.isDirectory = true;
+    QList<FileEntry> listEntry;
+    listEntry << entry;
+
+    ASSERT_TRUE(m_tester->prepareCompressAliasEntries(listEntry));
+    const QString aliasPath = listEntry.first().strFullPath;
+    EXPECT_TRUE(aliasPath.endsWith("/renamed"));
+    // 普通文件被复制，符号链接目录只重建链接条目，不复制其指向的外部文件
+    EXPECT_TRUE(QFile::exists(aliasPath + "/inside.txt"));
+    EXPECT_TRUE(QFileInfo(aliasPath + "/link").isSymLink());
+    EXPECT_EQ(QFileInfo(aliasPath + "/link").symLinkTarget(), outsideDir);
+    EXPECT_EQ(QFileInfo(aliasPath + "/link/outside.txt").canonicalFilePath(),
+              QFileInfo(outsideDir + "/outside.txt").canonicalFilePath());
+    m_tester->cleanupCompressAliasEntries();
+}
+
+TEST_F(UT_MainWindow, test_prepareCompressAliasEntries_top_level_symlink_directory)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString outsideDir = tempDir.path() + "/outside";
+    ASSERT_TRUE(QDir().mkpath(outsideDir));
+    QFile outsideFile(outsideDir + "/outside.txt");
+    ASSERT_TRUE(outsideFile.open(QIODevice::WriteOnly));
+    outsideFile.write("outside");
+    outsideFile.close();
+    const QString linkPath = tempDir.path() + "/linkdir";
+    ASSERT_TRUE(QFile::link(outsideDir, linkPath));
+
+    FileEntry entry;
+    entry.strFullPath = linkPath;
+    entry.strFileName = "linkdir";
+    entry.strAlias = "renamed";
+    entry.isDirectory = true;
+    QList<FileEntry> listEntry;
+    listEntry << entry;
+
+    ASSERT_TRUE(m_tester->prepareCompressAliasEntries(listEntry));
+    const QString aliasPath = listEntry.first().strFullPath;
+    EXPECT_TRUE(aliasPath.endsWith("/renamed"));
+    // 顶层符号链接目录只重建链接条目，不递归复制目标目录树
+    EXPECT_TRUE(QFileInfo(aliasPath).isSymLink());
+    EXPECT_EQ(QFileInfo(aliasPath).symLinkTarget(), outsideDir);
+    EXPECT_EQ(QFileInfo(aliasPath + "/outside.txt").canonicalFilePath(),
+              QFileInfo(outsideDir + "/outside.txt").canonicalFilePath());
+    m_tester->cleanupCompressAliasEntries();
+
+    // 带尾部路径分隔符的输入也必须按符号链接处理，不能跟随目标复制
+    FileEntry slashEntry = entry;
+    slashEntry.strFullPath = linkPath + "/";
+    slashEntry.strAlias = "renamed_slash";
+    listEntry.clear();
+    listEntry << slashEntry;
+    ASSERT_TRUE(m_tester->prepareCompressAliasEntries(listEntry));
+    const QString slashAliasPath = listEntry.first().strFullPath;
+    EXPECT_TRUE(QFileInfo(slashAliasPath).isSymLink());
+    EXPECT_EQ(QFileInfo(slashAliasPath).symLinkTarget(), outsideDir);
+    m_tester->cleanupCompressAliasEntries();
+}
+
+TEST_F(UT_MainWindow, test_prepareCompressAliasEntries_top_level_symlink_file)
+{
+    QTemporaryDir tempDir;
+    ASSERT_TRUE(tempDir.isValid());
+    const QString outsideFile = tempDir.path() + "/outside.txt";
+    QFile file(outsideFile);
+    ASSERT_TRUE(file.open(QIODevice::WriteOnly));
+    file.write("outside");
+    file.close();
+    const QString linkPath = tempDir.path() + "/link.txt";
+    ASSERT_TRUE(QFile::link(outsideFile, linkPath));
+
+    FileEntry entry;
+    entry.strFullPath = linkPath;
+    entry.strFileName = "link.txt";
+    entry.strAlias = "renamed.txt";
+    entry.isDirectory = false;
+    QList<FileEntry> listEntry;
+    listEntry << entry;
+
+    ASSERT_TRUE(m_tester->prepareCompressAliasEntries(listEntry));
+    const QString aliasPath = listEntry.first().strFullPath;
+    EXPECT_TRUE(aliasPath.endsWith("/renamed.txt"));
+    // 顶层符号链接文件只重建链接条目，不复制目标文件内容
+    EXPECT_TRUE(QFileInfo(aliasPath).isSymLink());
+    EXPECT_EQ(QFileInfo(aliasPath).symLinkTarget(), outsideFile);
+    EXPECT_EQ(QFileInfo(aliasPath).canonicalFilePath(), QFileInfo(outsideFile).canonicalFilePath());
+    m_tester->cleanupCompressAliasEntries();
 }

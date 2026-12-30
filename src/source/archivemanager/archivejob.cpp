@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -34,10 +34,24 @@ bool ArchiveJob::status()
     return true;
 }
 
+void ArchiveJob::notifyFinished()
+{
+    if (m_bFinishedNotified) {
+        return;
+    }
+    m_bFinishedNotified = true;
+    emit signalJobFinshed();
+}
+
+void ArchiveJob::resetFinishedNotification()
+{
+    m_bFinishedNotified = false;
+}
+
 void ArchiveJob::finishJob()
 {
     qCDebug(appLog) << "Archive job finished with status:" << m_eFinishedType;
-    emit signalJobFinshed();
+    notifyFinished();
     deleteLater();
 }
 

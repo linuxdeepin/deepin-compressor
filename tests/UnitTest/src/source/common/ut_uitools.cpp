@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -248,5 +248,63 @@ TEST_F(UT_UiTools, test_createInterface_004)
 {
     ReadOnlyArchiveInterface *pInterface = m_tester->createInterface("1.zip", true, UiTools::APT_Libzip);
     EXPECT_NE(pInterface, nullptr);
+    SAFE_DELETE_ELE(pInterface);
+}
+
+TEST_F(UT_UiTools, test_createWriteInterfaceByExtension_7z)
+{
+    ReadOnlyArchiveInterface *pInterface =
+            m_tester->createWriteInterfaceByExtension("archive.7z", UiTools::APT_Cli7z);
+    if (!QStandardPaths::findExecutable("7z").isEmpty()) {
+        ASSERT_NE(pInterface, nullptr);
+        EXPECT_EQ(pInterface->m_mimetype.name(), "application/x-7z-compressed");
+        EXPECT_EQ(pInterface->m_strArchiveName, QFileInfo("archive.7z").absoluteFilePath());
+    } else {
+        EXPECT_EQ(pInterface, nullptr);
+    }
+    SAFE_DELETE_ELE(pInterface);
+}
+
+TEST_F(UT_UiTools, test_createWriteInterfaceByExtension_zip_split_uses_cli7z)
+{
+    ReadOnlyArchiveInterface *pInterface =
+            m_tester->createWriteInterfaceByExtension("archive.zip", UiTools::APT_Cli7z);
+    if (!QStandardPaths::findExecutable("7z").isEmpty()) {
+        ASSERT_NE(pInterface, nullptr);
+        EXPECT_EQ(pInterface->m_mimetype.name(), "application/zip");
+    } else {
+        EXPECT_EQ(pInterface, nullptr);
+    }
+    SAFE_DELETE_ELE(pInterface);
+}
+
+TEST_F(UT_UiTools, test_createWriteInterfaceByExtension_tar_gz_single_thread)
+{
+    ReadOnlyArchiveInterface *pInterface =
+            m_tester->createWriteInterfaceByExtension("archive.tar.gz", UiTools::APT_Libarchive);
+    ASSERT_NE(pInterface, nullptr);
+    EXPECT_EQ(pInterface->m_mimetype.name(), "application/x-compressed-tar");
+    SAFE_DELETE_ELE(pInterface);
+}
+
+TEST_F(UT_UiTools, test_createWriteInterfaceByExtension_tar_7z)
+{
+    ReadOnlyArchiveInterface *pInterface =
+            m_tester->createWriteInterfaceByExtension("archive.tar.7z", UiTools::APT_Cli7z);
+    if (!QStandardPaths::findExecutable("7z").isEmpty()) {
+        ASSERT_NE(pInterface, nullptr);
+        EXPECT_EQ(pInterface->m_mimetype.name(), "application/x-7z-compressed");
+    } else {
+        EXPECT_EQ(pInterface, nullptr);
+    }
+    SAFE_DELETE_ELE(pInterface);
+}
+
+TEST_F(UT_UiTools, test_createWriteInterfaceByExtension_tar_lzo)
+{
+    ReadOnlyArchiveInterface *pInterface =
+            m_tester->createWriteInterfaceByExtension("archive.tar.lzo", UiTools::APT_Libarchive);
+    ASSERT_NE(pInterface, nullptr);
+    EXPECT_EQ(pInterface->m_mimetype.name(), "application/x-tzo");
     SAFE_DELETE_ELE(pInterface);
 }

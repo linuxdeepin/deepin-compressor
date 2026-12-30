@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -16,6 +16,7 @@
 #include "pluginmanager.h"
 #include "settingdialog.h"
 #include "archivemanager.h"
+#include "batchjob.h"
 #include "DebugTimeManager.h"
 #include "popupdialog.h"
 #include "progressdialog.h"
@@ -61,14 +62,95 @@ DCORE_USE_NAMESPACE
 #include <QDir>
 #include <QDirIterator>
 #include <QUuid>
+#include <QRegularExpression>
+#include <QSet>
+#include <QHash>
 
 static QMutex mutex; // 静态全局变量只在定义该变量的源文件内有效
 #define FILE_TRUNCATION_LENGTH 70
 
 namespace {
 
+QStringList uniqueFilesByAbsolutePath(const QStringList &listFiles)
+{
+    QStringList listUniqueFiles;
+    QSet<QString> setSeen;
+    for (const QString &strFile : listFiles) {
+        const QString strKey = QFileInfo(strFile).absoluteFilePath();
+        if (setSeen.contains(strKey)) {
+            continue;
+        }
+        setSeen.insert(strKey);
+        listUniqueFiles << strFile;
+    }
+    return listUniqueFiles;
+}
+
+QString normalizedPathForCompare(const QString &strPath)
+{
+    const QFileInfo info(strPath);
+    const QString strCanonical = info.canonicalFilePath();
+    if (!strCanonical.isEmpty()) {
+        return strCanonical;
+    }
+    const QFileInfo parentInfo(info.absolutePath());
+    const QString strCanonicalParent = parentInfo.canonicalFilePath();
+    if (!strCanonicalParent.isEmpty()) {
+        return QDir::cleanPath(strCanonicalParent + QDir::separator() + info.fileName());
+    }
+    return QDir::cleanPath(info.absoluteFilePath());
+}
+
+bool isPathInsideDirectory(const QString &strPath, const QString &strDir)
+{
+    const QString strNormPath = normalizedPathForCompare(strPath);
+    const QString strNormDir = normalizedPathForCompare(strDir);
+    if (strNormDir.isEmpty()) {
+        return false;
+    }
+    const QString strPrefix = (strNormDir == QDir::separator())
+            ? strNormDir
+            : strNormDir + QDir::separator();
+    return strNormPath.startsWith(strPrefix, Qt::CaseSensitive);
+}
+
+QString stripKnownArchiveSuffix(const QString &strFileName)
+{
+    static const QStringList listSuffixes = {
+        ".tar.gz", ".tar.bz2", ".tar.7z", ".tar.lzo", ".tar.Z", ".tar",
+        ".7z", ".zip"
+    };
+    for (const QString &strSuffix : listSuffixes) {
+        if (strFileName.endsWith(strSuffix, Qt::CaseInsensitive)
+                && strFileName.length() > strSuffix.length()) {
+            return strFileName.left(strFileName.length() - strSuffix.length());
+        }
+    }
+    return QString();
+}
+
+QString archiveSuffixFromName(const QString &strArchiveName)
+{
+    static const QStringList listMultiSuffixes = {
+        ".tar.gz", ".tar.bz2", ".tar.7z", ".tar.lzo", ".tar.Z", ".tar",
+        ".7z", ".zip"
+    };
+    for (const QString &strSuffix : listMultiSuffixes) {
+        if (strArchiveName.endsWith(strSuffix, Qt::CaseInsensitive)) {
+            return strSuffix;
+        }
+    }
+    return "." + QFileInfo(strArchiveName).completeSuffix();
+}
+
 bool copyDirectoryRecursively(const QString &sourcePath, const QString &targetPath)
 {
+    // 源路径必须是非符号链接的真实目录，避免跟随链接越界复制外部目录树
+    const QFileInfo sourceInfo(QDir::cleanPath(sourcePath));
+    if (sourceInfo.isSymLink() || !sourceInfo.isDir()) {
+        return false;
+    }
+
     QDir sourceDir(sourcePath);
     if (!sourceDir.exists()) {
         return false;
@@ -82,6 +164,16 @@ bool copyDirectoryRecursively(const QString &sourcePath, const QString &targetPa
     for (const QFileInfo &info : entries) {
         const QString srcFilePath = info.absoluteFilePath();
         const QString dstFilePath = targetPath + QDir::separator() + info.fileName();
+        if (info.isSymLink()) {
+            // 符号链接不递归复制（会越出所选根目录或形成环路），仅重建链接条目
+            const QString strLinkTarget = info.symLinkTarget();
+            QFile::remove(dstFilePath);
+            if (strLinkTarget.isEmpty() || !QFile::link(strLinkTarget, dstFilePath)) {
+                qCWarning(appLog) << "Failed to recreate symlink for:" << srcFilePath;
+                return false;
+            }
+            continue;
+        }
         if (info.isDir()) {
             if (!copyDirectoryRecursively(srcFilePath, dstFilePath)) {
                 return false;
@@ -326,6 +418,7 @@ void MainWindow::initConnections()
     connect(ArchiveManager::get_instance(), &ArchiveManager::signalCurFileName, this, &MainWindow::slotReceiveCurFileName);
     connect(ArchiveManager::get_instance(), &ArchiveManager::signalFileWriteErrorName, this, &MainWindow::slotReceiveFileWriteErrorName);
     connect(ArchiveManager::get_instance(), &ArchiveManager::signalCurArchiveName, this, &MainWindow::slotReceiveCurArchiveName);
+    connect(ArchiveManager::get_instance(), &ArchiveManager::signalBatchSummary, this, &MainWindow::slotBatchSummary);
     connect(ArchiveManager::get_instance(), &ArchiveManager::signalQuery, this, &MainWindow::slotQuery);
 
     qCDebug(appLog) << "Connecting file watcher signals";
@@ -1218,6 +1311,113 @@ void MainWindow::slotCompress(const QVariant &val)
         return;
     }
 
+    if (m_stCompressParameter.bBatchCreate) {
+        // 批量模式按绝对路径去重，避免不同目录下的同名文件被误删
+        QHash<QString, FileEntry> mapEntries;
+        for (const FileEntry &entry : m_pCompressPage->getEntrys()) {
+            if (!entry.strFullPath.isEmpty()) {
+                mapEntries.insert(QFileInfo(entry.strFullPath).absoluteFilePath(), entry);
+            }
+        }
+
+        QStringList listBatchFiles;
+        QList<FileEntry> listBatchEntry;
+        QSet<QString> setSeenFiles;
+        for (const QString &strFile : listFiles) {
+            const QString strKey = QFileInfo(strFile).absoluteFilePath();
+            if (setSeenFiles.contains(strKey)) {
+                continue;
+            }
+            setSeenFiles.insert(strKey);
+
+            FileEntry entry = mapEntries.value(strKey);
+            if (entry.strFullPath.isEmpty()) {
+                entry.strFullPath = strFile;
+                entry.strFileName = QFileInfo(strFile).fileName();
+                entry.isDirectory = QFileInfo(strFile).isDir();
+            } else {
+                entry.strFullPath = strFile;
+            }
+            listBatchFiles << strFile;
+            listBatchEntry << entry;
+        }
+        listFiles = listBatchFiles;
+        if (listFiles.isEmpty()) {
+            m_operationtype = Operation_NULL;
+            return;
+        }
+
+        // 从压缩包名提取后缀，正确处理多段后缀（如 tar.gz、tar.bz2）
+        const QString strSuffix = archiveSuffixFromName(m_stCompressParameter.strArchiveName);
+        if (!checkHerePath(m_stCompressParameter.strTargetPath)) {
+            m_operationtype = Operation_NULL;
+            return;
+        }
+        QStringList listTargetPaths = generateBatchTargetPaths(listFiles, strSuffix, m_stCompressParameter.strTargetPath);
+        BatchConflictResult conflictResult;
+        if (!resolveBatchTargetConflicts(listFiles, listTargetPaths, &listBatchEntry,
+                                         m_stCompressParameter.bSplit, &conflictResult)) {
+            m_operationtype = Operation_NULL;
+            return;
+        }
+        if (listFiles.isEmpty()) {
+            if (!conflictResult.listSkippedItems.isEmpty()) {
+                showBatchFailurePage(0, conflictResult.listSkippedItems,
+                                     conflictResult.listSkippedReasons,
+                                     StartupType::ST_Compresstozip7z == m_eStartupType);
+            }
+            m_operationtype = Operation_NULL;
+            return;
+        }
+
+        CompressOptions options;
+        options.bEncryption = m_stCompressParameter.bEncryption;
+        options.strPassword = m_stCompressParameter.strPassword;
+        options.strEncryptionMethod = m_stCompressParameter.strEncryptionMethod;
+        options.strCompressionMethod = m_stCompressParameter.strCompressionMethod;
+        options.bHeaderEncryption = m_stCompressParameter.bHeaderEncryption;
+        options.bSplit = m_stCompressParameter.bSplit;
+        options.iVolumeSize = m_stCompressParameter.iVolumeSize;
+        options.iCompressionLevel = m_stCompressParameter.iCompressionLevel;
+        options.bTar_7z = m_stCompressParameter.bTar_7z;
+        options.iCPUTheadNum = m_stCompressParameter.iCPUTheadNum;
+
+        m_iBatchSuccessCount = 0;
+        m_iBatchFailedCount = 0;
+        m_listBatchFailedItems.clear();
+        m_listBatchFailedReasons.clear();
+        m_listBatchSuccessPaths.clear();
+
+        m_stBatchCreateParam.listFiles = listFiles;
+        m_stBatchCreateParam.listTargetPaths = listTargetPaths;
+        m_stBatchCreateParam.listEntries = listBatchEntry;
+        m_stBatchCreateParam.listSkippedItems = conflictResult.listSkippedItems;
+        m_stBatchCreateParam.listSkippedReasons = conflictResult.listSkippedReasons;
+        m_stBatchCreateParam.listOverwriteTargets = conflictResult.listOverwriteTargets;
+        m_stBatchCreateParam.options = options;
+        m_stBatchCreateParam.strSuffix = strSuffix;
+        m_stBatchCreateParam.strMimeType = m_stCompressParameter.strMimeType;
+
+        m_pProgressPage->setProgressType(PT_Compress);
+        m_pProgressPage->setTotalSize(0);
+        m_pProgressPage->setArchiveName(tr("Batch compress"));
+        m_pProgressPage->restartTimer();
+        m_pProgressPage->setPushButtonCheckable(false, false);
+        m_ePageID = PI_CompressProgress;
+        refreshPage();
+
+        if (nullptr != m_mywork) {
+            m_mywork->deleteLater();
+            m_mywork = nullptr;
+        }
+        m_mywork = new CalculateSizeThread(listFiles, QString(), listBatchEntry, options, this);
+        m_mywork->setBatchMode(true);
+        connect(m_mywork, &CalculateSizeThread::signalFinishCalculateSize,
+                this, &MainWindow::slotBatchFinishCalculateSize);
+        m_mywork->start();
+        return;
+    }
+
     // 创建压缩所需相关数据，调用压缩参数
     QList<FileEntry> listEntry;
     QString strDestination;
@@ -1243,62 +1443,17 @@ void MainWindow::slotCompress(const QVariant &val)
     options.bTar_7z = m_stCompressParameter.bTar_7z;
     options.iCPUTheadNum = m_stCompressParameter.iCPUTheadNum;
 
-    bool bUseLibarchive = false;
-#ifdef __aarch64__ // 华为arm平台 zip压缩 性能提升
-// Qt6 环境下使用 pzip 插件处理 ZIP 压缩，不需要强制使用 libarchive
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    // Qt5: 保留原有逻辑
-    // 最大文件超过50MB使用libarchive
-    if (maxFileSize_ > 50 * 1024 * 1024) {
-        bUseLibarchive = true;
-    }
-    // 总大小超过200MB使用libarchive
-    else if (m_stCompressParameter.qSize > 200 * 1024 * 1024) {
-        bUseLibarchive = true;
-    }
-    // 总大小超过100MB且最大文件超过10MB使用libarchive（处理均匀分布的大文件）
-    else if (m_stCompressParameter.qSize > 100 * 1024 * 1024 && maxFileSize_ > 10 * 1024 * 1024) {
-        bUseLibarchive = true;
-    }
-    // 大文件占比超过60%使用libarchive
-    else {
-        double maxFileSizeProportion = static_cast<double>(maxFileSize_) / static_cast<double>(m_stCompressParameter.qSize);
-        bUseLibarchive = maxFileSizeProportion > 0.6;
-    }
-#endif
-
+    UiTools::AssignPluginType eType = determinePluginType(options,
+#ifdef __aarch64__
+        maxFileSize_,
 #else
-    bUseLibarchive = false;
+        0,
 #endif
-
-    // 旧逻辑：ZIP 只要有密码就强制使用 libzip（历史原因：pzip 早期不支持加密）。
-    // 现状：Qt6 环境已支持通过 pzip（clipzipplugin 调用 pzip-bin）写入 WinZip AES（AE-2），
-    // 因此不应再因为“有密码”而强行切回 libzip，否则加密路径永远走不到 pzip。
-    bool useLibzipForPassword = false;
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    if ("application/zip" == m_stCompressParameter.strMimeType
-        && !m_stCompressParameter.strPassword.isEmpty()) {
-        useLibzipForPassword = true;
-    }
-#endif
-
-    UiTools::AssignPluginType eType = UiTools::APT_Auto;        // 默认自动选择插件
-    if (true == useLibzipForPassword) {
-        eType = UiTools::APT_Libzip;
-    } else if ((false == options.bSplit) && true == bUseLibarchive && "application/zip" == m_stCompressParameter.strMimeType) {
-        // 考虑到华为arm平台 zip压缩 性能提升，只针对zip类型的压缩才会考虑到是否特殊处理arm平台，分卷情况不做此处理
-        eType = UiTools::APT_Libarchive;
-    } else if (options.bSplit && "application/zip" == m_stCompressParameter.strMimeType) {
-        eType = UiTools::APT_Cli7z;
-    } else if ("application/x-compressed-tar" == m_stCompressParameter.strMimeType && m_stCompressParameter.strArchiveName.endsWith("tar.gz")) {
-        if (1 == m_stCompressParameter.iCPUTheadNum) {
-            // 针对单线程的tar.gz，使用gzip默认方式进行压缩
-            eType = UiTools::APT_Libarchive;
-        } else {
-            // 针对多线程的tar.gz，使用pigz进行压缩，提高性能
-            eType = UiTools::APT_Libpigz;
-        }
-    }
+        m_stCompressParameter.strMimeType,
+        m_stCompressParameter.strArchiveName,
+        m_stCompressParameter.strPassword,
+        m_stCompressParameter.qSize,
+        m_stCompressParameter.iCPUTheadNum);
 
     // 必须先切换进度界面再启动压缩：cli7z 等同步插件在 MTP 目标下的完成链会在
     // createArchive() 调用内部同步执行并切至成功/失败页，若之后才切进度页，
@@ -1343,8 +1498,10 @@ void MainWindow::slotJobFinished(ArchiveJob::JobType eJobType, PluginFinishType 
     refreshPage();
 
     // 拖拽追加或右键压缩成7z、zip，完毕自动关闭界面
+    // JT_BatchCreate 部分失败(PFT_Error)时不自动关闭，展示汇总
     if (((PFT_Nomral == eFinishType || PFT_Cancel == eFinishType) && ArchiveJob::JT_Add == eJobType && StartupType::ST_DragDropAdd == m_eStartupType)
-            || StartupType::ST_Compresstozip7z == m_eStartupType) {
+            || (StartupType::ST_Compresstozip7z == m_eStartupType
+                && !(ArchiveJob::JT_BatchCreate == eJobType && PFT_Error == eFinishType))) {
         delayQuitApp();
     } else if (ArchiveJob::JT_Create == eJobType // 如果是右键压缩，压缩完毕自动关闭界面
                && StartupType::ST_Compress == m_eStartupType && eFinishType == PFT_Nomral) {
@@ -1547,6 +1704,25 @@ void MainWindow::handleJobNormalFinished(ArchiveJob::JobType eType, ErrorType eE
         // zip压缩包添加注释
         qCDebug(appLog) << "Adding archive comment";
         addArchiveComment();
+
+        cleanupCompressAliasEntries();
+    }
+    break;
+    // 批量创建压缩包
+    case ArchiveJob::JT_BatchCreate: {
+        qCInfo(appLog) << "Batch create job completed successfully";
+        if (0 != m_iCompressedWatchTimerID) {
+            qCDebug(appLog) << "Stopping file watch timer after batch compression";
+            killTimer(m_iCompressedWatchTimerID);
+            m_iCompressedWatchTimerID = 0;
+        }
+        m_ePageID = PI_Success;
+        showSuccessInfo(SI_Compress);
+
+        if (nullptr == m_pDDesktopServicesThread) {
+            m_pDDesktopServicesThread = new DDesktopServicesThread(this);
+        }
+        m_pDDesktopServicesThread->setOpenFiles(m_listBatchSuccessPaths);
 
         cleanupCompressAliasEntries();
     }
@@ -1792,6 +1968,20 @@ void MainWindow::handleJobCancelFinished(ArchiveJob::JobType eType)
         cleanupCompressAliasEntries();
     }
     break;
+    // 批量创建压缩包
+    case ArchiveJob::JT_BatchCreate: {
+        // 不在此处调用 close()，由 slotJobFinished 末尾的 auto-close 逻辑统一处理
+        // 避免 close() 与 delayQuitApp() 重复触发退出
+        if (0 != m_iCompressedWatchTimerID) {
+            killTimer(m_iCompressedWatchTimerID);
+            m_iCompressedWatchTimerID = 0;
+        }
+        if (StartupType::ST_Compresstozip7z != m_eStartupType) {
+            m_ePageID = PI_Compress;
+        }
+        cleanupCompressAliasEntries();
+    }
+    break;
     // 添加文件至压缩包
     case ArchiveJob::JT_Add: {
         //拖拽追加取消后不需要返回列表界面
@@ -1889,6 +2079,18 @@ void MainWindow::handleJobErrorFinished(ArchiveJob::JobType eJobType, ErrorType 
         }
         }
         cleanupCompressAliasEntries();
+    }
+    break;
+    // 批量创建压缩包错误（部分失败）
+    case ArchiveJob::JT_BatchCreate: {
+        if (0 != m_iCompressedWatchTimerID) {
+            qCDebug(appLog) << "Stopping file watch timer after batch compression failure";
+            killTimer(m_iCompressedWatchTimerID);
+            m_iCompressedWatchTimerID = 0;
+        }
+        showBatchFailurePage(m_iBatchSuccessCount, m_listBatchFailedItems,
+                             m_listBatchFailedReasons,
+                             StartupType::ST_Compresstozip7z == m_eStartupType);
     }
     break;
     // 压缩包追加文件错误
@@ -2194,9 +2396,12 @@ void MainWindow::resetMainwindow()
 
     cleanupCompressAliasEntries();
 
+    if (0 != m_iCompressedWatchTimerID) {
+        killTimer(m_iCompressedWatchTimerID);
+        m_iCompressedWatchTimerID = 0;
+    }
     m_ePageID = PI_Home;
     m_operationtype = Operation_NULL;   // 重置操作类型
-    m_iCompressedWatchTimerID = 0;      // 初始化定时器返回值
     qCDebug(appLog) << "Resetting progress page";
     m_pProgressPage->resetProgress();   // 重置进度
     m_pOpenFileWatcher->reset();
@@ -2206,6 +2411,12 @@ void MainWindow::resetMainwindow()
     m_stUpdateOptions = UpdateOptions();
     m_stCompressParameter = CompressParameter();
     m_stUnCompressParameter = UnCompressParameter();
+    m_stBatchCreateParam = BatchCreateParam();
+    m_iBatchSuccessCount = 0;
+    m_iBatchFailedCount = 0;
+    m_listBatchFailedItems.clear();
+    m_listBatchFailedReasons.clear();
+    m_listBatchSuccessPaths.clear();
     m_comment.clear();
     m_isFirstViewComment = true;
     m_strFinalConvertFile.clear();
@@ -2391,8 +2602,22 @@ bool MainWindow::prepareCompressAliasEntries(QList<FileEntry> &listEntry)
 
         const QString aliasName = entry.strAlias;
         const QString targetPath = aliasRoot + QDir::separator() + aliasName;
+        // cleanPath 去掉尾部分隔符，否则 QFileInfo 对 "link/" 不会识别为符号链接
+        const QFileInfo sourceInfo(QDir::cleanPath(entry.strFullPath));
 
-        if (entry.isDirectory) {
+        if (sourceInfo.isSymLink()) {
+            // 顶层符号链接只重建链接条目，不跟随目标复制目录树或文件内容
+            const QString strLinkTarget = sourceInfo.symLinkTarget();
+            QFile::remove(targetPath);
+            if (strLinkTarget.isEmpty() || !QFile::link(strLinkTarget, targetPath)) {
+                showWarningDialog(tr("Failed to prepare renamed item \"%1\" for compression, please check permissions and available space.")
+                                  .arg(aliasName));
+                if (!aliasRoot.isEmpty()) {
+                    QDir(aliasRoot).removeRecursively();
+                }
+                return false;
+            }
+        } else if (sourceInfo.isDir()) {
             QDir(targetPath).removeRecursively();
             if (!copyDirectoryRecursively(entry.strFullPath, targetPath)) {
                 showWarningDialog(tr("Failed to prepare renamed item \"%1\" for compression, please check permissions and available space.")
@@ -2911,12 +3136,12 @@ bool MainWindow::handleArguments_RightMenu(const QStringList &listParam)
         // 判断本地是否存在此压缩包
         QFileInfo archiveInfo(strArchivePath);
         if (archiveInfo.exists()) {
-            SimpleQueryDialog dialog(this);
-            int iResult = dialog.showDialog(tr("Another file with the same name already exists, replace it?"), tr("Cancel", "button"), DDialog::ButtonNormal, tr("Replace", "button"), DDialog::ButtonWarning);
-            if (1 == iResult) {     // 如果点击替换，先移除本地压缩包
-                QFile file(archiveInfo.filePath());
-                file.remove();
-            } else {    // 点击关闭或者取消，不操作
+            OverwriteQueryDialog dialog(this);
+            dialog.setShowApplyAll(false);
+            dialog.showDialog(archiveInfo.fileName());
+            if (OR_Overwrite == dialog.getDialogResult()) {
+                QFile::remove(archiveInfo.filePath());
+            } else {
                 return false;
             }
         }
@@ -2954,6 +3179,102 @@ bool MainWindow::handleArguments_RightMenu(const QStringList &listParam)
         m_mywork = new CalculateSizeThread(listFiles, strArchivePath, listEntry, options/*, this*/);
         connect(m_mywork, &CalculateSizeThread::signalFinishCalculateSize, this, &MainWindow::slotFinishCalculateSize);
         connect(m_mywork, &CalculateSizeThread::signalError, this, &MainWindow::slotCheckFinished);
+        m_mywork->start();
+
+    } else if ("batch_compress_to_7z" == strType || "batch_compress_to_zip" == strType) {
+        m_eStartupType = StartupType::ST_Compresstozip7z;
+        const QString strSuffix = ("batch_compress_to_7z" == strType) ? ".7z" : ".zip";
+
+        listFiles = uniqueFilesByAbsolutePath(listFiles);
+        if (listFiles.isEmpty()) {
+            return false;
+        }
+
+        // 记录源文件所在目录不可写的项，后续按跳过/失败处理，不整批中止
+        QStringList listNoPermFiles;
+        QStringList listNoPermReasons;
+        QStringList listPermittedFiles;
+        for (const QString &strFile : listFiles) {
+            if (checkHerePath(QFileInfo(strFile).path())) {
+                listPermittedFiles << strFile;
+            } else {
+                listNoPermFiles << strFile;
+                listNoPermReasons << tr("You do not have permission to save files here, please change and retry");
+            }
+        }
+        listFiles = listPermittedFiles;
+
+        // 右键批量压缩：各文件在其所在目录生成压缩包，strTargetDir 传空表示用各文件所在目录
+        QStringList listTargetPaths = generateBatchTargetPaths(listFiles, strSuffix, QString());
+        QList<FileEntry> listBatchEntry;
+        for (const QString &strFile : listFiles) {
+            FileEntry entry;
+            entry.strFullPath = strFile;
+            entry.strFileName = QFileInfo(strFile).fileName();
+            entry.isDirectory = QFileInfo(strFile).isDir();
+            listBatchEntry << entry;
+        }
+        if (listFiles.isEmpty()) {
+            if (!listNoPermFiles.isEmpty()) {
+                showBatchFailurePage(0, listNoPermFiles, listNoPermReasons);
+                return true;
+            }
+            return false;
+        }
+        BatchConflictResult conflictResult;
+        if (!resolveBatchTargetConflicts(listFiles, listTargetPaths, &listBatchEntry,
+                                         false, &conflictResult)) {
+            return false;
+        }
+        conflictResult.listSkippedItems = listNoPermFiles + conflictResult.listSkippedItems;
+        conflictResult.listSkippedReasons = listNoPermReasons + conflictResult.listSkippedReasons;
+        if (listFiles.isEmpty()) {
+            if (!conflictResult.listSkippedItems.isEmpty()) {
+                showBatchFailurePage(0, conflictResult.listSkippedItems,
+                                     conflictResult.listSkippedReasons);
+                return true;
+            }
+            return false;
+        }
+
+        m_operationtype = Operation_Create;
+        m_pProgressPage->setProgressType(PT_Compress);
+        m_pProgressPage->setTotalSize(0);
+        m_pProgressPage->setArchiveName(tr("Batch compress"));
+        m_pProgressPage->restartTimer();
+        m_pProgressPage->setPushButtonCheckable(false, false);
+        m_ePageID = PI_CompressProgress;
+        refreshPage();
+
+        CompressOptions options;
+        options.iCompressionLevel = -1;
+
+        m_iBatchSuccessCount = 0;
+        m_iBatchFailedCount = 0;
+        m_listBatchFailedItems.clear();
+        m_listBatchFailedReasons.clear();
+        m_listBatchSuccessPaths.clear();
+
+        m_stBatchCreateParam.listFiles = listFiles;
+        m_stBatchCreateParam.listTargetPaths = listTargetPaths;
+        m_stBatchCreateParam.listEntries = listBatchEntry;
+        m_stBatchCreateParam.listSkippedItems = conflictResult.listSkippedItems;
+        m_stBatchCreateParam.listSkippedReasons = conflictResult.listSkippedReasons;
+        m_stBatchCreateParam.listOverwriteTargets = conflictResult.listOverwriteTargets;
+        m_stBatchCreateParam.options = options;
+        m_stBatchCreateParam.strSuffix = strSuffix;
+        m_stBatchCreateParam.strMimeType = (".7z" == strSuffix)
+                ? QStringLiteral("application/x-7z-compressed")
+                : QStringLiteral("application/zip");
+
+        if (nullptr != m_mywork) {
+            m_mywork->deleteLater();
+            m_mywork = nullptr;
+        }
+        m_mywork = new CalculateSizeThread(listFiles, QString(), listBatchEntry, options, this);
+        m_mywork->setBatchMode(true);
+        connect(m_mywork, &CalculateSizeThread::signalFinishCalculateSize,
+                this, &MainWindow::slotBatchFinishCalculateSize);
         m_mywork->start();
 
     } else if ("extract" == strType) {
@@ -3806,7 +4127,7 @@ void MainWindow::slotShowShortcutTip()
     connect(shortcutViewProcess, SIGNAL(finished(int)), shortcutViewProcess, SLOT(deleteLater()));
 }
 
-void MainWindow::slotFinishCalculateSize(qint64 size, QString strArchiveFullPath, QList<FileEntry> listAddEntry, CompressOptions stOptions, QList<FileEntry> listAllEntry)
+void MainWindow::slotFinishCalculateSize(qint64 size, QString strArchiveFullPath, QList<FileEntry> listAddEntry, CompressOptions stOptions, QList<FileEntry> listAllEntry, QMap<QString, qint64> mapItemSizes, QStringList listFailedItems, QStringList listFailedReasons)
 {
     if (StartupType::ST_Compresstozip7z == m_eStartupType) {
         stOptions.iCompressionLevel = 1;
@@ -3977,4 +4298,462 @@ void TitleWidget::initConnection()
 {
     connect(m_pTitleButton, &DIconButton::clicked, this, &TitleWidget::sigTitleClicked);
     connect(m_pTitleCommentButton, &DIconButton::clicked, this, &TitleWidget::sigCommentClicked);
+}
+
+UiTools::AssignPluginType MainWindow::determinePluginType(const CompressOptions &options,
+                                                         qint64 qMaxFileSize,
+                                                         const QString &strMimeType,
+                                                         const QString &strArchiveName,
+                                                         const QString &strPassword,
+                                                         qint64 qTotalSize,
+                                                         int iCpuThreads)
+{
+    bool bUseLibarchive = false;
+#ifdef __aarch64__ // 华为arm平台 zip压缩 性能提升
+// Qt6 环境下使用 pzip 插件处理 ZIP 压缩，不需要强制使用 libarchive
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    // Qt5: 保留原有逻辑
+    // 最大文件超过50MB使用libarchive
+    if (qMaxFileSize > 50 * 1024 * 1024) {
+        bUseLibarchive = true;
+    }
+    // 总大小超过200MB使用libarchive
+    else if (qTotalSize > 200 * 1024 * 1024) {
+        bUseLibarchive = true;
+    }
+    // 总大小超过100MB且最大文件超过10MB使用libarchive（处理均匀分布的大文件）
+    else if (qTotalSize > 100 * 1024 * 1024 && qMaxFileSize > 10 * 1024 * 1024) {
+        bUseLibarchive = true;
+    }
+    // 大文件占比超过60%使用libarchive
+    else if (qTotalSize > 0) {
+        double maxFileSizeProportion = static_cast<double>(qMaxFileSize) / static_cast<double>(qTotalSize);
+        bUseLibarchive = maxFileSizeProportion > 0.6;
+    }
+#endif
+
+#else
+    bUseLibarchive = false;
+#endif
+
+    // 旧逻辑：ZIP 只要有密码就强制使用 libzip（历史原因：pzip 早期不支持加密）。
+    // 现状：Qt6 环境已支持通过 pzip（clipzipplugin 调用 pzip-bin）写入 WinZip AES（AE-2），
+    // 因此不应再因为"有密码"而强行切回 libzip，否则加密路径永远走不到 pzip。
+    bool useLibzipForPassword = false;
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    if ("application/zip" == strMimeType && !strPassword.isEmpty()) {
+        useLibzipForPassword = true;
+    }
+#endif
+
+    UiTools::AssignPluginType eType = UiTools::APT_Auto;        // 默认自动选择插件
+    if (true == useLibzipForPassword) {
+        eType = UiTools::APT_Libzip;
+    } else if ((false == options.bSplit) && true == bUseLibarchive && "application/zip" == strMimeType) {
+        // 考虑到华为arm平台 zip压缩 性能提升，只针对zip类型的压缩才会考虑到是否特殊处理arm平台，分卷情况不做此处理
+        eType = UiTools::APT_Libarchive;
+    } else if (options.bSplit && "application/zip" == strMimeType) {
+        eType = UiTools::APT_Cli7z;
+    } else if ("application/x-compressed-tar" == strMimeType && strArchiveName.endsWith("tar.gz")) {
+        if (1 == iCpuThreads) {
+            // 针对单线程的tar.gz，使用gzip默认方式进行压缩
+            eType = UiTools::APT_Libarchive;
+        } else {
+            // 针对多线程的tar.gz，使用pigz进行压缩，提高性能
+            eType = UiTools::APT_Libpigz;
+        }
+    }
+
+    return eType;
+}
+
+QStringList MainWindow::generateBatchTargetPaths(const QStringList &listFiles,
+                                             const QString &strSuffix,
+                                             const QString &strTargetDir)
+{
+    QSet<QString> setSourcePaths;
+    for (const QString &strFile : listFiles) {
+        setSourcePaths.insert(normalizedPathForCompare(strFile));
+    }
+
+    QSet<QString> setAssignedTargets;
+    QStringList listTargetPaths;
+    for (const QString &strFile : listFiles) {
+        QFileInfo info(strFile);
+        QString strBaseName;
+        if (info.isDir()) {
+            strBaseName = info.fileName();
+        } else {
+            // 仅剥离已知归档后缀，避免 report.v2.txt 被误命名为 report.7z
+            const QString strStripped = stripKnownArchiveSuffix(info.fileName());
+            strBaseName = strStripped.isEmpty() ? info.completeBaseName() : strStripped;
+            if (strBaseName.isEmpty()) {
+                strBaseName = info.fileName();
+            }
+        }
+        strBaseName = strBaseName.left(FILE_TRUNCATION_LENGTH);
+        const QString strDir = strTargetDir.isEmpty() ? info.path() : strTargetDir;
+        QString strCandidate = strDir + QDir::separator() + strBaseName + strSuffix;
+        int iSeq = 1;
+        while (setSourcePaths.contains(normalizedPathForCompare(strCandidate))
+               || setAssignedTargets.contains(normalizedPathForCompare(strCandidate))) {
+            strCandidate = strDir + QDir::separator() + strBaseName + "_"
+                    + QString::number(iSeq) + strSuffix;
+            ++iSeq;
+        }
+        setAssignedTargets.insert(normalizedPathForCompare(strCandidate));
+        listTargetPaths << strCandidate;
+    }
+    return listTargetPaths;
+}
+
+bool MainWindow::resolveBatchTargetConflicts(QStringList &listFiles,
+                                             QStringList &listTargetPaths,
+                                             QList<FileEntry> *listEntries,
+                                             bool bSplit,
+                                             BatchConflictResult *pResult)
+{
+    if (pResult) {
+        pResult->listSkippedItems.clear();
+        pResult->listSkippedReasons.clear();
+        pResult->listOverwriteTargets.clear();
+    }
+    if (listFiles.size() != listTargetPaths.size()) {
+        return false;
+    }
+    if (listEntries && listEntries->size() != listFiles.size()) {
+        listEntries = nullptr;
+    }
+
+    QSet<QString> setSourcePaths;
+    QStringList listSourceDirs;
+    for (const QString &strFile : listFiles) {
+        setSourcePaths.insert(normalizedPathForCompare(strFile));
+        if (QFileInfo(strFile).isDir()) {
+            listSourceDirs << strFile;
+        }
+    }
+
+    QStringList listResolvedFiles;
+    QStringList listResolvedTargets;
+    QList<FileEntry> listResolvedEntries;
+    QSet<QString> setResolvedTargets;
+    Overwrite_Result eApplyAllResult = OR_Cancel;
+    bool bApplyAll = false;
+
+    for (int i = 0; i < listFiles.size(); ++i) {
+        const QString strSourceFile = listFiles.at(i);
+        const QString strTargetPath = listTargetPaths.at(i);
+        const QString strTargetNorm = normalizedPathForCompare(strTargetPath);
+        const QString strTargetName = QFileInfo(strTargetPath).fileName();
+
+        if (setSourcePaths.contains(strTargetNorm)) {
+            if (pResult) {
+                pResult->listSkippedItems << strSourceFile;
+                pResult->listSkippedReasons << tr("The name is the same as that of the compressed archive, please use another one");
+            }
+            continue;
+        }
+        bool bInsideSourceDir = false;
+        for (const QString &strSourceDir : listSourceDirs) {
+            if (isPathInsideDirectory(strTargetPath, strSourceDir)) {
+                bInsideSourceDir = true;
+                break;
+            }
+        }
+        if (bInsideSourceDir) {
+            if (pResult) {
+                pResult->listSkippedItems << strSourceFile;
+                pResult->listSkippedReasons << tr("Failed to create file");
+            }
+            continue;
+        }
+        if (setResolvedTargets.contains(strTargetNorm)) {
+            if (pResult) {
+                pResult->listSkippedItems << strSourceFile;
+                pResult->listSkippedReasons << tr("The name already exists");
+            }
+            continue;
+        }
+
+        const QStringList listExisting = BatchCreateJob::existingTargetFiles(strTargetPath, bSplit);
+        bool bExistingIsSource = false;
+        bool bExistingIsDir = false;
+        for (const QString &strExisting : listExisting) {
+            if (setSourcePaths.contains(normalizedPathForCompare(strExisting))) {
+                bExistingIsSource = true;
+                break;
+            }
+            if (QFileInfo(strExisting).isDir()) {
+                bExistingIsDir = true;
+            }
+        }
+        if (bExistingIsSource) {
+            if (pResult) {
+                pResult->listSkippedItems << strSourceFile;
+                pResult->listSkippedReasons << tr("The name is the same as that of the compressed archive, please use another one");
+            }
+            continue;
+        }
+        if (bExistingIsDir) {
+            if (pResult) {
+                pResult->listSkippedItems << strSourceFile;
+                pResult->listSkippedReasons << tr("Failed to replace the existing archive file");
+            }
+            continue;
+        }
+
+        if (!listExisting.isEmpty()) {
+            Overwrite_Result eResult = eApplyAllResult;
+            if (!bApplyAll) {
+                OverwriteQueryDialog dialog(this);
+                dialog.showDialog(strTargetName);
+                eResult = dialog.getDialogResult();
+                bApplyAll = dialog.getApplyAll();
+                if (bApplyAll && OR_Cancel != eResult) {
+                    eApplyAllResult = eResult;
+                }
+            }
+
+            if (OR_Skip == eResult) {
+                qCInfo(appLog) << "User skipped conflicting archive:" << strTargetPath;
+                if (pResult) {
+                    pResult->listSkippedItems << strSourceFile;
+                    pResult->listSkippedReasons << tr("Skip");
+                }
+                continue;
+            }
+            if (OR_Overwrite != eResult) {
+                qCInfo(appLog) << "Batch conflict resolution canceled";
+                return false;
+            }
+            bool bReplaceFailed = false;
+            for (const QString &strExisting : listExisting) {
+                if (QFileInfo(strExisting).isDir()) {
+                    showWarningDialog(tr("Failed to replace the existing archive file"));
+                    if (pResult) {
+                        pResult->listSkippedItems << strSourceFile;
+                        pResult->listSkippedReasons << tr("Failed to replace the existing archive file");
+                    }
+                    bReplaceFailed = true;
+                    break;
+                }
+            }
+            if (bReplaceFailed) {
+                continue;
+            }
+            if (pResult) {
+                pResult->listOverwriteTargets << strTargetPath;
+            }
+        }
+
+        listResolvedFiles << strSourceFile;
+        listResolvedTargets << strTargetPath;
+        if (listEntries) {
+            listResolvedEntries << listEntries->at(i);
+        }
+        setResolvedTargets.insert(strTargetNorm);
+    }
+
+    listFiles = listResolvedFiles;
+    listTargetPaths = listResolvedTargets;
+    if (listEntries) {
+        *listEntries = listResolvedEntries;
+    }
+    return true;
+}
+
+QString MainWindow::buildBatchFailureDetail(int iSuccessCount,
+                                            int iFailedCount,
+                                            const QStringList &listFailedItems,
+                                            const QStringList &listFailedReasons) const
+{
+    QString strSummary = tr("Success: %1 item(s), Failed: %2 item(s)")
+            .arg(iSuccessCount).arg(iFailedCount);
+    if (!listFailedItems.isEmpty()) {
+        strSummary += "\n" + tr("Failed items:");
+        for (int i = 0; i < listFailedItems.size(); ++i) {
+            strSummary += QString("\n  - %1 (%2)")
+                    .arg(listFailedItems[i])
+                    .arg(listFailedReasons.value(i, tr("Unknown")));
+        }
+    }
+    return strSummary;
+}
+
+void MainWindow::showBatchFailurePage(int iSuccessCount,
+                                      const QStringList &listFailedItems,
+                                      const QStringList &listFailedReasons,
+                                      bool bQuitIfQuick)
+{
+    if (0 != m_iCompressedWatchTimerID) {
+        killTimer(m_iCompressedWatchTimerID);
+        m_iCompressedWatchTimerID = 0;
+    }
+    m_iBatchSuccessCount = iSuccessCount;
+    m_iBatchFailedCount = listFailedItems.size();
+    m_listBatchFailedItems = listFailedItems;
+    m_listBatchFailedReasons = listFailedReasons;
+    m_listBatchSuccessPaths.clear();
+    cleanupCompressAliasEntries();
+    showErrorMessage(FI_Compress, EI_CreatArchiveFailed, false);
+    m_pFailurePage->setFailureDetail(buildBatchFailureDetail(iSuccessCount, m_iBatchFailedCount,
+                                                             listFailedItems, listFailedReasons));
+    Q_UNUSED(bQuitIfQuick);
+}
+
+void MainWindow::slotBatchSummary(int iSuccessCount, int iFailedCount,
+                                  const QStringList &listFailedItems,
+                                  const QStringList &listFailedReasons,
+                                  const QStringList &listSuccessPaths)
+{
+    m_iBatchSuccessCount = iSuccessCount;
+    m_listBatchSuccessPaths = listSuccessPaths;
+    m_listBatchFailedItems = listFailedItems;
+    m_listBatchFailedReasons = listFailedReasons;
+    m_iBatchFailedCount = iFailedCount;
+}
+
+void MainWindow::slotBatchFinishCalculateSize(
+    qint64 qTotalSize, QString strArchiveFullPath,
+    QList<FileEntry> listAddEntry, CompressOptions stOptions,
+    QList<FileEntry> listAllEntry,
+    QMap<QString, qint64> mapItemSizes,
+    QStringList listFailedItems,
+    QStringList listFailedReasons)
+{
+    Q_UNUSED(strArchiveFullPath);
+    Q_UNUSED(listAddEntry);
+    Q_UNUSED(stOptions);
+    Q_UNUSED(listAllEntry);
+
+    QStringList listAllFailedItems = m_stBatchCreateParam.listSkippedItems + listFailedItems;
+    QStringList listAllFailedReasons = m_stBatchCreateParam.listSkippedReasons + listFailedReasons;
+
+    QStringList listValidFiles;
+    QStringList listValidTargets;
+    QList<FileEntry> listValidEntries;
+    QMap<QString, qint64> mapValidSizes;
+    qint64 qBatchTotalSize = qTotalSize;
+    const bool bSplitSupported = m_stBatchCreateParam.options.bSplit
+            && (m_stBatchCreateParam.strMimeType.contains("zip")
+                || m_stBatchCreateParam.strMimeType.contains("7z"));
+    const qint64 qVolumeBytes = qint64(m_stBatchCreateParam.options.iVolumeSize) * 1024;
+
+    for (int i = 0; i < m_stBatchCreateParam.listFiles.size(); ++i) {
+        const QString &strFile = m_stBatchCreateParam.listFiles[i];
+        if (!mapItemSizes.contains(strFile) || i >= m_stBatchCreateParam.listTargetPaths.size()) {
+            continue;
+        }
+        const qint64 qItemSize = mapItemSizes.value(strFile);
+        if (bSplitSupported && qVolumeBytes > 0 && qItemSize > 0
+                && ((qItemSize + qVolumeBytes - 1) / qVolumeBytes) > 200) {
+            listAllFailedItems << strFile;
+            listAllFailedReasons << tr("Too many volumes, please change and retry");
+            qBatchTotalSize = qMax<qint64>(0, qBatchTotalSize - qItemSize);
+            continue;
+        }
+
+        listValidFiles << strFile;
+        listValidTargets << m_stBatchCreateParam.listTargetPaths[i];
+        mapValidSizes[strFile] = qItemSize;
+
+        FileEntry entry;
+        if (i < m_stBatchCreateParam.listEntries.size()) {
+            entry = m_stBatchCreateParam.listEntries.at(i);
+        }
+        entry.strFullPath = strFile;
+        entry.strFileName = QFileInfo(strFile).fileName();
+        entry.isDirectory = QFileInfo(strFile).isDir();
+        entry.qSize = qItemSize;
+        listValidEntries << entry;
+    }
+
+    if (listValidFiles.isEmpty()) {
+        showBatchFailurePage(0, listAllFailedItems, listAllFailedReasons,
+                             StartupType::ST_Compresstozip7z == m_eStartupType);
+        m_operationtype = Operation_NULL;
+        if (nullptr != m_mywork) {
+            m_mywork->deleteLater();
+            m_mywork = nullptr;
+        }
+        return;
+    }
+
+    // 复用与单包压缩相同的插件选择逻辑
+    qint64 qMaxFileSize = 0;
+    for (auto it = mapValidSizes.constBegin(); it != mapValidSizes.constEnd(); ++it) {
+        if (it.value() > qMaxFileSize) {
+            qMaxFileSize = it.value();
+        }
+    }
+
+    const UiTools::AssignPluginType eType = determinePluginType(
+                m_stBatchCreateParam.options,
+                qMaxFileSize,
+                m_stBatchCreateParam.strMimeType,
+                QStringLiteral("batch") + m_stBatchCreateParam.strSuffix,
+                m_stBatchCreateParam.options.strPassword,
+                qBatchTotalSize,
+                m_stBatchCreateParam.options.iCPUTheadNum);
+
+    // 批量模式下若列表项被重命名，按别名复制临时文件后压缩，保持归档内部名称与单包一致
+    const QStringList listOriginalValidFiles = listValidFiles;
+    if (!prepareCompressAliasEntries(listValidEntries)) {
+        cleanupCompressAliasEntries();
+        QStringList listFailed = listAllFailedItems;
+        QStringList listReasons = listAllFailedReasons;
+        for (const QString &strFile : listOriginalValidFiles) {
+            listFailed << strFile;
+            listReasons << tr("Failed");
+        }
+        showBatchFailurePage(0, listFailed, listReasons,
+                             StartupType::ST_Compresstozip7z == m_eStartupType);
+        m_operationtype = Operation_NULL;
+        if (nullptr != m_mywork) {
+            m_mywork->deleteLater();
+            m_mywork = nullptr;
+        }
+        return;
+    }
+
+    QStringList listEffectiveFiles;
+    QMap<QString, qint64> mapEffectiveSizes;
+    for (int i = 0; i < listOriginalValidFiles.size(); ++i) {
+        const QString strOriginalPath = listOriginalValidFiles.at(i);
+        const QString strEffectivePath = listValidEntries.at(i).strFullPath;
+        listEffectiveFiles << strEffectivePath;
+        mapEffectiveSizes[strEffectivePath] = mapValidSizes.value(strOriginalPath);
+    }
+
+    m_pProgressPage->setProgressType(PT_Compress);
+    m_pProgressPage->setTotalSize(qBatchTotalSize);
+    m_pProgressPage->setArchiveName(tr("Batch compress"));
+    m_pProgressPage->restartTimer();
+    m_pProgressPage->setPushButtonCheckable(true, true);
+    m_ePageID = PI_CompressProgress;
+    refreshPage();
+
+    if (!ArchiveManager::get_instance()->batchCreateArchives(
+            listEffectiveFiles, listValidTargets, m_stBatchCreateParam.options,
+            eType, qBatchTotalSize, mapEffectiveSizes,
+            listAllFailedItems, listAllFailedReasons,
+            listOriginalValidFiles, m_stBatchCreateParam.listOverwriteTargets)) {
+        qCWarning(appLog) << "batchCreateArchives failed to start";
+        cleanupCompressAliasEntries();
+        QStringList listFailed = listAllFailedItems;
+        QStringList listReasons = listAllFailedReasons;
+        for (const QString &strFile : listOriginalValidFiles) {
+            listFailed << strFile;
+            listReasons << tr("Failed");
+        }
+        showBatchFailurePage(0, listFailed, listReasons,
+                             StartupType::ST_Compresstozip7z == m_eStartupType);
+        m_operationtype = Operation_NULL;
+    }
+
+    if (nullptr != m_mywork) {
+        m_mywork->deleteLater();
+        m_mywork = nullptr;
+    }
 }

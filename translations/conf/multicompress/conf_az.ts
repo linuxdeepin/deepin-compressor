@@ -16,5 +16,15 @@
         <source>Compress</source>
         <translation>Sıxmaq</translation>
     </message>
+    <message>
+        <location filename="Menu Action Three]Name" line="0"/>
+        <source>Create separate .7z</source>
+        <translation>Ayrı .7z yarat</translation>
+    </message>
+    <message>
+        <location filename="Menu Action Four]Name" line="0"/>
+        <source>Create separate .zip</source>
+        <translation>Ayrı .zip yarat</translation>
+    </message>
 </context>
 </TS>

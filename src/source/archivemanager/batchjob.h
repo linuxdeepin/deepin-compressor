@@ -1,14 +1,16 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #ifndef BATCHJOB_H
 #define BATCHJOB_H
 
+#include "uitools.h"
 #include "archivejob.h"
 
 #include <QFileInfo>
+#include <QSet>
 
 class BatchJob : public ArchiveJob
 {
@@ -67,6 +69,12 @@ protected:
 
 protected:
     ArchiveJob *m_pCurJob = nullptr;              // 当前操作
+
+    /**
+     * @brief removeSubjobFromList  仅从列表移除子操作，不 delete（用于子 Job 已 deleteLater 的场景）
+     * @param job
+     */
+    void removeSubjobFromList(ArchiveJob *job);
 
 private:
     QList<ArchiveJob *> m_listSubjobs;  // 所有子操作
@@ -141,6 +149,75 @@ private:
     int m_iCurArchiveIndex = 0;         // 当前正在操作的压缩包索引
     double m_dLastPercentage = 0;       // 最后进度
 
+};
+
+class BatchCreateJob : public BatchJob
+{
+    Q_OBJECT
+public:
+    explicit BatchCreateJob(QObject *parent = nullptr);
+    ~BatchCreateJob() override;
+
+    void setCompressOptions(const CompressOptions &options);
+    void setBatchTotalSize(qint64 qTotalSize);
+    void setMapItemSizes(const QMap<QString, qint64> &mapSizes);
+    void setPreCalcFailures(const QStringList &listFailedItems,
+                            const QStringList &listFailedReasons);
+    void setDisplayNames(const QStringList &listDisplayNames);
+    void setOverwriteTargets(const QStringList &listTargets);
+    bool setArchiveFiles(const QStringList &listFiles,
+                         const QStringList &listTargetPaths,
+                         UiTools::AssignPluginType eType);
+    void start() override;
+
+    bool doKill() override;
+
+    /**
+     * @brief existingTargetFiles 返回目标压缩包当前已存在的文件（分卷模式包含三位数字卷）
+     */
+    static QStringList existingTargetFiles(const QString &strTargetPath, bool bSplit);
+
+Q_SIGNALS:
+    void signalCurArchiveName(const QString &strArchiveName);
+    void signalBatchSummary(int iSuccessCount, int iFailedCount,
+                            const QStringList &listFailedItems,
+                            const QStringList &listFailedReasons,
+                            const QStringList &listSuccessPaths);
+
+private Q_SLOTS:
+    void slotHandleSingleJobProgress(double dPercentage);
+    void slotHandleSingleJobCurFileName(const QString &strName);
+    void slotHandleSingleJobFinished();
+
+private:
+    bool addCreateItem(const QString &strSourceFile,
+                       const QString &strTargetPath,
+                       UiTools::AssignPluginType eType);
+    QString outputPathForOpen(const QString &strTargetPath) const;
+    void cleanupCreatedTargetFiles(const QString &strTargetPath) const;
+    bool removeCurrentOverwriteTarget();
+    void advanceAfterItem(const QString &strCurFile);
+    void finishBatch();
+    bool startNextJob();
+    void launchNextJob();
+    QString displayNameFor(const QString &strSourceFile) const;
+    QString failureReason(ErrorType eErrorType) const;
+
+    QStringList m_listFiles;
+    QStringList m_listTargetPaths;
+    QSet<QString> m_setOverwriteTargets;
+    QStringList m_listDisplayNames;
+    QMap<QString, QString> m_mapDisplayNames;
+    CompressOptions m_stOptions;
+    qint64 m_qBatchTotalSize = 0;
+    int m_iCurArchiveIndex = 0;
+    double m_dLastPercentage = 0;
+    int m_iSuccessCount = 0;
+    int m_iFailedCount = 0;
+    QStringList m_listFailedItems;
+    QStringList m_listFailedReasons;
+    QStringList m_listSuccessPaths;
+    QMap<QString, qint64> m_mapItemSizes;
 };
 
 #endif // BATCHJOB_H

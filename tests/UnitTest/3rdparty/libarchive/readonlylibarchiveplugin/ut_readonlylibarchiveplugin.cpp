@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -327,5 +327,9 @@ TEST_F(UT_ReadOnlyLibarchivePlugin, test_updateArchiveData)
 
 TEST_F(UT_ReadOnlyLibarchivePlugin, test_extractionFlags)
 {
-    EXPECT_EQ(m_tester->extractionFlags(), 0x0204);
+    // 解压安全加固：额外启用SYMLINKS与NOABSOLUTEPATHS防护（见commit 6170f429）
+    EXPECT_EQ(m_tester->extractionFlags(), ARCHIVE_EXTRACT_TIME
+                                            | ARCHIVE_EXTRACT_SECURE_NODOTDOT
+                                            | ARCHIVE_EXTRACT_SECURE_SYMLINKS
+                                            | ARCHIVE_EXTRACT_SECURE_NOABSOLUTEPATHS);
 }
