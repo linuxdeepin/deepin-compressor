@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -35,6 +35,14 @@
 DWIDGET_USE_NAMESPACE
 #endif
 DCORE_USE_NAMESPACE
+
+static bool isCompressAction(const QString &strAction)
+{
+    return strAction == "compress" || strAction == "compress_to_7z"
+            || strAction == "compress_to_zip"
+            || strAction == "batch_compress_to_7z"
+            || strAction == "batch_compress_to_zip";
+}
 
 /**
  * @brief showWatermark     显示窗体水印
@@ -273,7 +281,7 @@ int main(int argc, char *argv[])
     QStringList listSameFile;
     if (newfilelist.count() != 0) {
         // 压缩时不处理文件名，其余情况处理
-        if (newfilelist.last() != "compress" && newfilelist.last() != "compress_to_7z" && newfilelist.last() != "compress_to_zip") {
+        if (!isCompressAction(newfilelist.last())) {
             for (int i = 0; i < newfilelist.count(); i++) {
                 QString strFileName = newfilelist[i];
                 UnCompressParameter::SplitType eSplitVolume;
@@ -295,6 +303,8 @@ int main(int argc, char *argv[])
      *  参数为：compress：压缩，例/home/.../xx.txt /home/.../xx1.txt compress
      *  参数为：compress_to_7z：压缩成7z格式，例/home/.../xx.txt /home/.../xx1.txt compress_to_7z
      *  参数为：compress_to_zip：压缩成zip格式，例/home/.../xx.txt /home/.../xx1.txt compress_to_zip
+     *  参数为：batch_compress_to_7z：多对象分别创建7z压缩包，例/home/.../xx.txt /home/.../xx1.txt batch_compress_to_7z
+     *  参数为：batch_compress_to_zip：多对象分别创建zip压缩包，例/home/.../xx.txt /home/.../xx1.txt batch_compress_to_zip
      *  参数为：extract：解压缩，例/home/.../xx.zip /home/.../xx1.zip extract
      *  参数为：extract_here：解压到当前文件夹，例/home/.../xx.zip /home/.../xx1.zip extract_here
      *  参数为：extract_to_specifypath：解压到指定文件夹，例/home/.../xx.zip /home/.../xx1.zip extract_to_specifypath
@@ -330,12 +340,13 @@ int main(int argc, char *argv[])
                     }
                 }
             } else if (strType == "compress" || strType == "compress_to_7z" || strType == "compress_to_zip" ||
+                       strType == "batch_compress_to_7z" || strType == "batch_compress_to_zip" ||
                        strType == "extract" || strType == "extract_here" || strType == "extract_to_specifypath") {
                 // 右键操作
                 eType = MainWindow::AT_RightMenu;
 
                 // 不对压缩逻辑进行格式处理
-                if (strType != "compress" && strType != "compress_to_7z" && strType != "compress_to_zip") {
+                if (!isCompressAction(strType)) {
                     // 对文件类型进行检查处理
                     if (!w.checkSettings(listTransFiles[0])) {
                         app.exit();
@@ -343,8 +354,9 @@ int main(int argc, char *argv[])
                     }
                 }
 
-                // 检查解压到当前文件夹路径是否有权限，若没有权限，给出提示并退出应用
-                if (!w.checkHerePath(QFileInfo(listTransFiles[0]).path())) {
+                // 批量分别创建时各源文件目录权限由主界面按项检查并汇总，此处不提前退出
+                if (strType != "batch_compress_to_7z" && strType != "batch_compress_to_zip"
+                        && !w.checkHerePath(QFileInfo(listTransFiles[0]).path())) {
                     app.quit();
                     return 0;
                 }

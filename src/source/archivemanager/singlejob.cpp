@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -48,6 +48,7 @@ void SingleJob::start()
 {
     qCDebug(appLog) << "Starting job, type:" << m_eJobType;
     jobTimer.start();
+    resetFinishedNotification();
 
     // 若插件指针为空，立即异常退出
     if (nullptr == m_pInterface) {
@@ -151,6 +152,10 @@ void SingleJob::initConnections()
 
 void SingleJob::slotFinished(PluginFinishType eType)
 {
+    if (m_bFinishedNotified) {
+        qCDebug(appLog) << "Duplicate finished signal ignored for type:" << m_eJobType;
+        return;
+    }
     qCInfo(appLog) << "Job finished, type:" << m_eJobType
            << ", result:" << eType
            << ", time:" << jobTimer.elapsed() << "ms";
@@ -161,7 +166,7 @@ void SingleJob::slotFinished(PluginFinishType eType)
         qCDebug(appLog) << "Error type:" << m_eErrorType;
     }
 
-    emit signalJobFinshed();
+    notifyFinished();
 }
 
 // 加载操作

@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -268,11 +268,23 @@ QString UiTools::toShortString(QString strSrc, int limitCounts, int left)
     return displayName;
 }
 
-ReadOnlyArchiveInterface *UiTools::createInterface(const QString &fileName, bool bWrite, AssignPluginType eType/*, bool bUseLibArchive*/)
+namespace {
+CustomMimeType extensionMimeTypeForFile(const QString &fileName)
 {
-    qCDebug(appLog) << "Creating interface for file:" << fileName << "write mode:" << bWrite << "plugin type:" << eType;
-    const CustomMimeType mimeType = determineMimeType(fileName);
-    qCDebug(appLog) << "Determined MIME type:" << mimeType.name();
+    CustomMimeType mimeType;
+    QMimeDatabase db;
+    mimeType.m_mimeType = db.mimeTypeForFile(fileName, QMimeDatabase::MatchExtension);
+    return mimeType;
+}
+
+ReadOnlyArchiveInterface *createInterfaceWithMimeType(const QString &fileName,
+                                                      bool bWrite,
+                                                      UiTools::AssignPluginType eType,
+                                                      const CustomMimeType &mimeType,
+                                                      bool bIgnoreContent)
+{
+    qCDebug(appLog) << "Creating interface for file:" << fileName << "write mode:" << bWrite
+                    << "plugin type:" << eType << "MIME type:" << mimeType.name();
 
     QVector<Plugin *> offers;
     if (bWrite) {
@@ -291,11 +303,14 @@ ReadOnlyArchiveInterface *UiTools::createInterface(const QString &fileName, bool
     //tar.lzo格式 由P7zip插件压缩mimeFromContent为"application/x-7z-compressed"，由Libarchive插件压缩mimeFromContent为"application/x-lzop"
     // 若未指定使用cli7z插件，则需要对zip和tar格式的解压屏蔽7z，选用libzip或libarchive插件
     //删除P7zip插件处理 mimeFromContent为"application/x-lzop" 的情况
-    QMimeDatabase db;
-    QMimeType mimeFromContent = db.mimeTypeForFile(fileName, QMimeDatabase::MatchContent);
+    QMimeType mimeFromContent;
+    if (!bIgnoreContent) {
+        QMimeDatabase db;
+        mimeFromContent = db.mimeTypeForFile(fileName, QMimeDatabase::MatchContent);
+    }
     bool remove7zFlag = false;
 
-    if (eType != APT_Cli7z) {
+    if (eType != UiTools::APT_Cli7z) {
         if (((!bWrite) && (mimeType.name() == QString("application/zip") || mimeType.name() == QString("application/x-tar")))
                 || ("application/x-tzo" == mimeType.name() && "application/x-lzop" == mimeFromContent.name())) {
             qCDebug(appLog) << "Setting flag to remove 7zip plugin for zip/tar/tzo formats";
@@ -305,7 +320,7 @@ ReadOnlyArchiveInterface *UiTools::createInterface(const QString &fileName, bool
 
     // pzip 插件只用于压缩，不用于读取/解压；ZIP 追加时也需要排除 pzip，回到旧版自动选择链路
     bool removePzipFlag = (mimeType.name() == QString("application/zip"))
-                          && ((!bWrite) || eType == APT_AutoWithoutPzip);
+                          && ((!bWrite) || eType == UiTools::APT_AutoWithoutPzip);
     if (removePzipFlag) {
         qCDebug(appLog) << "Setting flag to remove pzip plugin for zip";
     }
@@ -328,37 +343,37 @@ ReadOnlyArchiveInterface *UiTools::createInterface(const QString &fileName, bool
 
         switch (eType) {
         // 自动识别
-        case APT_Auto:
-        case APT_AutoWithoutPzip:
+        case UiTools::APT_Auto:
+        case UiTools::APT_AutoWithoutPzip:
             qCDebug(appLog) << "Using auto-detect plugin type";
-            pIface = createInterface(fileName, mimeType, plugin);
+            pIface = UiTools::createInterface(fileName, mimeType, plugin);
             break;
         // cli7zplugin
-        case APT_Cli7z:
+        case UiTools::APT_Cli7z:
             if (plugin->metaData().name().contains("7zip", Qt::CaseInsensitive)) {
                 qCDebug(appLog) << "Using 7zip plugin";
-                pIface = createInterface(fileName, mimeType, plugin);
+                pIface = UiTools::createInterface(fileName, mimeType, plugin);
             }
             break;
         // libarchive
-        case APT_Libarchive:
+        case UiTools::APT_Libarchive:
             if (plugin->metaData().name().contains("libarchive", Qt::CaseInsensitive)) {
                 qCDebug(appLog) << "Using libarchive plugin";
-                pIface = createInterface(fileName, mimeType, plugin);
+                pIface = UiTools::createInterface(fileName, mimeType, plugin);
             }
             break;
         // libzipplugin
-        case APT_Libzip:
+        case UiTools::APT_Libzip:
             if (plugin->metaData().name().contains("libzip", Qt::CaseInsensitive)) {
                 qCDebug(appLog) << "Using libzip plugin";
-                pIface = createInterface(fileName, mimeType, plugin);
+                pIface = UiTools::createInterface(fileName, mimeType, plugin);
             }
             break;
         // libpigzplugin
-        case APT_Libpigz:
+        case UiTools::APT_Libpigz:
             if (plugin->metaData().name().contains("pigz", Qt::CaseInsensitive)) {
                 qCDebug(appLog) << "Using pigz plugin";
-                pIface = createInterface(fileName, mimeType, plugin);
+                pIface = UiTools::createInterface(fileName, mimeType, plugin);
             }
             break;
         }
@@ -377,6 +392,17 @@ ReadOnlyArchiveInterface *UiTools::createInterface(const QString &fileName, bool
         qCWarning(appLog) << "No suitable plugin found for file:" << fileName;
     }
     return pIface;
+}
+}
+
+ReadOnlyArchiveInterface *UiTools::createInterface(const QString &fileName, bool bWrite, AssignPluginType eType/*, bool bUseLibArchive*/)
+{
+    return createInterfaceWithMimeType(fileName, bWrite, eType, determineMimeType(fileName), false);
+}
+
+ReadOnlyArchiveInterface *UiTools::createWriteInterfaceByExtension(const QString &fileName, AssignPluginType eType)
+{
+    return createInterfaceWithMimeType(fileName, true, eType, extensionMimeTypeForFile(fileName), true);
 }
 
 ReadOnlyArchiveInterface *UiTools::createInterface(const QString &fileName, const CustomMimeType &mimeType, Plugin *plugin)

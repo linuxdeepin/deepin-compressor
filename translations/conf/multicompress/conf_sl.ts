@@ -16,5 +16,15 @@
         <source>Compress</source>
         <translation>Stisni</translation>
     </message>
+    <message>
+        <location filename="Menu Action Three]Name" line="0"/>
+        <source>Create separate .7z</source>
+        <translation>Ustvari ločene .7z</translation>
+    </message>
+    <message>
+        <location filename="Menu Action Four]Name" line="0"/>
+        <source>Create separate .zip</source>
+        <translation>Ustvari ločene .zip</translation>
+    </message>
 </context>
 </TS>

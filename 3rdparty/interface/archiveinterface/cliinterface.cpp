@@ -956,10 +956,12 @@ void CliInterface::handleProgress(const QString &line)
             QString tempLine = line.left(mPos);
             // 已经压缩的文件大小
             qint64 compressedSize = tempLine.right(tempLine.size() - bPos - 1).toLongLong();
-            // 计算文件大小计算百分比
-            qint64 percentage = compressedSize * 1024 * 1024 * 100 / m_filesSize;
+            // 计算文件大小计算百分比（总大小为 0 时如符号链接/空文件，跳过避免除零）
+            if (m_filesSize > 0) {
+                qint64 percentage = compressedSize * 1024 * 1024 * 100 / m_filesSize;
 
-            emit signalprogress(percentage);
+                emit signalprogress(percentage);
+            }
             // 无法获取正在压缩的某个文件名
             //            emit signalCurFileName();
         }

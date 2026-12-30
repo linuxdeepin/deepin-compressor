@@ -16,5 +16,15 @@
         <source>Compress</source>
         <translation>Pakkaa</translation>
     </message>
+    <message>
+        <location filename="Menu Action Three]Name" line="0"/>
+        <source>Create separate .7z</source>
+        <translation>Luo erilliset .7z-tiedostot</translation>
+    </message>
+    <message>
+        <location filename="Menu Action Four]Name" line="0"/>
+        <source>Create separate .zip</source>
+        <translation>Luo erilliset .zip-tiedostot</translation>
+    </message>
 </context>
 </TS>

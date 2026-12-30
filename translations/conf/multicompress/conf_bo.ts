@@ -16,5 +16,15 @@
         <source>Compress</source>
         <translation>གནོད་བཙིར།</translation>
     </message>
+    <message>
+        <location filename="Menu Action Three]Name" line="0"/>
+        <source>Create separate .7z</source>
+        <translation>ལོགས་སུ་བཟོས་ .7z གནོན་བཙིར་ཐུམ་སྒྲིལ།</translation>
+    </message>
+    <message>
+        <location filename="Menu Action Four]Name" line="0"/>
+        <source>Create separate .zip</source>
+        <translation>ལོགས་སུ་བཟོས་ .zip གནོན་བཙིར་ཐུམ་སྒྲིལ།</translation>
+    </message>
 </context>
 </TS>

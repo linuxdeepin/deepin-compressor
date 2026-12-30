@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 ~ 2020 Uniontech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -877,6 +877,20 @@ TEST_F(UT_Cli7zPlugin, test_handleProgress_005)
     m_tester->m_process = new KPtyProcess;
     m_tester->m_process->setProgram("bash");
     m_tester->handleProgress("\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b                \b\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b  7M + [Content]");
+    EXPECT_NE(m_tester->m_process, nullptr);
+}
+
+TEST_F(UT_Cli7zPlugin, test_handleProgress_006_tar7z_zero_filesize)
+{
+    // 批量 tar.7z 中符号链接/空文件总大小为 0，进度计算不能除零崩溃
+    m_tester->m_filesSize = 0;
+    m_tester->m_process = new KPtyProcess;
+    m_tester->m_process->setProgram("/tmp/tempScript_123.sh");
+    bool bProgressEmitted = false;
+    QObject::connect(m_tester, &ReadOnlyArchiveInterface::signalprogress,
+                     m_tester, [&bProgressEmitted](double) { bProgressEmitted = true; });
+    m_tester->handleProgress("\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b                \b\b\b\b\b\b\b\b\b\b\b\b\b\b\b\b  7M + [Content]");
+    EXPECT_FALSE(bProgressEmitted);
     EXPECT_NE(m_tester->m_process, nullptr);
 }
 

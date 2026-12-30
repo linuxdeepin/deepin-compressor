@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -135,6 +135,12 @@ public:
     void showDialog(QString file, bool bDir = false);
 
     /**
+     * @brief setShowApplyAll 是否显示“应用到全部”复选框
+     * @param bShow
+     */
+    void setShowApplyAll(bool bShow);
+
+    /**
      * @brief getDialogResult  返回对话框状态
      * @return
      */
@@ -159,6 +165,7 @@ protected:
 private:
     Overwrite_Result m_retType = OR_Cancel;   // 对话框选择结果
     bool m_applyAll = false;  // 应用到全部文件
+    bool m_showApplyAll = true;   // 是否显示“应用到全部”
 
     QString m_strFilesname; // 重复文件名
     QString m_strDesText;

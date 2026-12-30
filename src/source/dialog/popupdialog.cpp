@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2026 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -195,6 +195,11 @@ OverwriteQueryDialog::~OverwriteQueryDialog()
     qCDebug(appLog) << "OverwriteQueryDialog destroyed";
 }
 
+void OverwriteQueryDialog::setShowApplyAll(bool bShow)
+{
+    m_showApplyAll = bShow;
+}
+
 void OverwriteQueryDialog::showDialog(QString file, bool bDir)
 {
     qCDebug(appLog) << "Showing OverwriteQueryDialog for file:" << file << "isDir:" << bDir;
@@ -226,22 +231,26 @@ void OverwriteQueryDialog::showDialog(QString file, bool bDir)
         addButton(QObject::tr("Replace", "button"), true, DDialog::ButtonWarning);
     }
 
-    DCheckBox *checkbox = new DCheckBox(QObject::tr("Apply to all"));
-    DFontSizeManager::instance()->bind(checkbox, DFontSizeManager::T6, QFont::Medium);
-    checkbox->setAccessibleName("Applyall_btn");
+    DCheckBox *checkbox = nullptr;
+    if (m_showApplyAll) {
+        checkbox = new DCheckBox(QObject::tr("Apply to all"));
+        DFontSizeManager::instance()->bind(checkbox, DFontSizeManager::T6, QFont::Medium);
+        checkbox->setAccessibleName("Applyall_btn");
+    }
 
     addContent(strlabel2, Qt::AlignHCenter);
     addContent(strlabel, Qt::AlignHCenter);
-    addContent(checkbox, Qt::AlignHCenter);
-
-    //setTabOrder需放在布局最后，否则不生效
-    this->setTabOrder(checkbox, this->getButton(0));
+    if (checkbox) {
+        addContent(checkbox, Qt::AlignHCenter);
+        //setTabOrder需放在布局最后，否则不生效
+        this->setTabOrder(checkbox, this->getButton(0));
+    }
     this->setTabOrder(this->getButton(0), this->getButton(1));
 
     autoFeed(strlabel, strlabel2);
 
     const int mode = exec();
-    m_applyAll = checkbox->isChecked();  // 是否应用到全部文件
+    m_applyAll = checkbox ? checkbox->isChecked() : false;  // 是否应用到全部文件
     qCInfo(appLog) << "Overwrite dialog result:" << mode << "applyAll:" << m_applyAll;
 
     if (0 == mode) {

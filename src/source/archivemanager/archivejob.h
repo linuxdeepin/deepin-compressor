@@ -1,5 +1,5 @@
-// Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+// Copyright (C) 2019-2026 ~ 2026 Uniontech Software Technology Co.,Ltd.
+// SPDX-FileCopyrightText: 2022-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -34,6 +34,7 @@ public:
         JT_Comment,         // 注释
         JT_Convert,         // 转换
         JT_StepExtract,     // 分步解压
+        JT_BatchCreate,     // 批量创建压缩包
     };
 
     /**
@@ -75,6 +76,18 @@ private:
 
 protected:
     /**
+     * @brief notifyFinished 只发送一次完成信号，避免重复结束通知
+     */
+    void notifyFinished();
+
+public:
+    /**
+     * @brief resetFinishedNotification 重置完成信号发送标记
+     */
+    void resetFinishedNotification();
+
+protected:
+    /**
      * @brief doKill  强行结束job
      */
     virtual bool doKill();
@@ -112,6 +125,7 @@ Q_SIGNALS:
 
 public:
     JobType m_eJobType = JT_NoJob;     // 操作类型
+    bool m_bFinishedNotified = false;  // 是否已发送完成信号
     PluginFinishType m_eFinishedType = PFT_Nomral;
     ErrorType m_eErrorType = ET_NoError;
 
