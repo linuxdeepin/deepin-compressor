@@ -1245,7 +1245,7 @@ void MainWindow::slotCompress(const QVariant &val)
 
     bool bUseLibarchive = false;
 #ifdef __aarch64__ // 华为arm平台 zip压缩 性能提升
-// Qt6 环境下使用 pzip 插件处理 ZIP 压缩，不需要强制使用 libarchive
+// Qt6 环境下使用 dzip 插件处理 ZIP 压缩，不需要强制使用 libarchive
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
     // Qt5: 保留原有逻辑
     // 最大文件超过50MB使用libarchive
@@ -1271,9 +1271,9 @@ void MainWindow::slotCompress(const QVariant &val)
     bUseLibarchive = false;
 #endif
 
-    // 旧逻辑：ZIP 只要有密码就强制使用 libzip（历史原因：pzip 早期不支持加密）。
-    // 现状：Qt6 环境已支持通过 pzip（clipzipplugin 调用 pzip-bin）写入 WinZip AES（AE-2），
-    // 因此不应再因为“有密码”而强行切回 libzip，否则加密路径永远走不到 pzip。
+    // 旧逻辑：ZIP 只要有密码就强制使用 libzip（历史原因：dzip 早期不支持加密）。
+    // 现状：Qt6 环境已支持通过 dzip（clidzipplugin 调用 dzip-bin）写入 WinZip AES（AE-2），
+    // 因此不应再因为“有密码”而强行切回 libzip，否则加密路径永远走不到 dzip。
     bool useLibzipForPassword = false;
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
     if ("application/zip" == m_stCompressParameter.strMimeType

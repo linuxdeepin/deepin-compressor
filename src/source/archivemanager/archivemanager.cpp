@@ -130,11 +130,11 @@ bool ArchiveManager::loadArchive(const QString &strArchiveFullPath, UiTools::Ass
 bool ArchiveManager::addFiles(const QString &strArchiveFullPath, const QList<FileEntry> &listAddEntry, const CompressOptions &stOptions)
 {
     qCDebug(appLog) << "Starting addFiles operation for archive:" << strArchiveFullPath;
-    // pzip 仅支持新建压缩，ZIP 追加时排除 pzip 后保持自动选择
+    // dzip 仅支持新建压缩，ZIP 追加时排除 dzip 后保持自动选择
     UiTools::AssignPluginType eType = UiTools::APT_Auto;
     CustomMimeType mimeType = determineMimeType(strArchiveFullPath);
     if (mimeType.name() == QLatin1String("application/zip")) {
-        eType = UiTools::APT_AutoWithoutPzip;
+        eType = UiTools::APT_AutoWithoutDzip;
     }
 
     qCDebug(appLog) << "Creating interface for adding files, plugin type:" << eType;
