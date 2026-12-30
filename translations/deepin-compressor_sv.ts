@@ -18,7 +18,7 @@
         <location filename="../src/source/common/calculatesizethread.cpp" line="63"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="148"/>
         <source>The original file of %1 does not exist, please check and try again</source>
-        <translation>Originalfilen för %1 finns inte. Kontrollera och försök igen.</translation>
+        <translation>Originalfilen för %1 finns inte. Kontrollera och försök igen</translation>
     </message>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="65"/>
@@ -224,7 +224,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="688"/>
         <source>The original file of %1 does not exist, please check and try again</source>
-        <translation>Originalfilen för %1 finns inte. Kontrollera och försök igen.</translation>
+        <translation>Originalfilen för %1 finns inte. Kontrollera och försök igen</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="727"/>
