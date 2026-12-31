@@ -441,12 +441,12 @@ ReadOnlyArchiveInterface *createInterfaceWithMimeType(const QString &fileName,
     }
 
     // Keep the existing ZIP backend selection except for PPMd, which needs 7-Zip.
-    if (!bWrite && (eType == APT_Auto || eType == APT_AutoWithoutPzip)
+    if (!bWrite && (eType == UiTools::APT_Auto || eType == UiTools::APT_AutoWithoutPzip)
             && mimeType.name() == QLatin1String("application/zip")
             && UiTools::zipContainsPpmd(fileName)) {
         for (Plugin *plugin : offers) {
             if (plugin->metaData().name().contains("7zip", Qt::CaseInsensitive)) {
-                eType = APT_Cli7z;
+                eType = UiTools::APT_Cli7z;
                 break;
             }
         }
