@@ -1,3 +1,17 @@
+deepin-compressor (6.5.44) unstable; urgency=medium
+
+  * chore: Update version to 6.5.44
+  * feat(compress): support batch compress for multiple files/folders
+  * fix: repair UT plugin loading and stale test expectations
+  * [skip CI] Translate deepin-compressor.ts in es
+  * [skip CI] Translate deepin-compressor.ts in sv
+  * [skip CI] Translate deepin-compressor.ts in sv
+  * fix: report extraction failures the output parsing does not recognise
+  * fix: reset a reused plugin's result when a job starts
+  * perf: parse rar and 7z listings faster
+
+ -- majiuping <majiuping@uniontech.com>  Thu, 31 Dec 2026 10:19:07 +0800
+
 deepin-compressor (6.5.43) unstable; urgency=medium
 
   * chore: Update version to 6.5.43
