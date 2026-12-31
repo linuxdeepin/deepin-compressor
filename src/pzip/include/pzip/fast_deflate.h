@@ -65,6 +65,9 @@ constexpr size_t MAX_MATCH_LENGTH = 258;
 constexpr int32_t MAX_MATCH_OFFSET = 1 << 15;
 
 constexpr size_t MAX_STORE_BLOCK_SIZE = 65535;
+// 不超过该大小的块直接以 stored 方式写入。encode() 对小于 13 字节的块只设置
+// tokens.n 而不填充 token，这类块不能交给 writeBlockDynamic()
+constexpr size_t MAX_TINY_BLOCK_SIZE = 32;
 constexpr size_t ALLOC_HISTORY = MAX_STORE_BLOCK_SIZE * 5;
 
 constexpr uint32_t PRIME_4_BYTES = 2654435761U;

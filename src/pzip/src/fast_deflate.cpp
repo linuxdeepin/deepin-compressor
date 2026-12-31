@@ -1091,7 +1091,14 @@ size_t FastDeflate::compress(const uint8_t* input, size_t inputSize,
         // 参照 Go klauspost/compress storeFast：
         // 先 encode，再根据 tokens.n 决定使用哪种模式
         tokens_.reset();
-        
+
+        if (blockSize <= MAX_TINY_BLOCK_SIZE) {
+            writer_->writeStoredHeader(static_cast<int>(blockSize), isLast);
+            writer_->writeBytes(input + pos, blockSize);
+            pos += blockSize;
+            continue;
+        }
+
         if (useL1_) {
             encoderL1_->encode(&tokens_, input + pos, blockSize);
         } else {
@@ -1196,7 +1203,7 @@ void FlateWriter::storeFast() {
     }
     
     if (windowEnd_ < 128) {
-        if (windowEnd_ <= 32) {
+        if (windowEnd_ <= MAX_TINY_BLOCK_SIZE) {
             writer_->writeStoredHeader(static_cast<int>(windowEnd_), false);
             writer_->writeBytes(window_.data(), windowEnd_);
         } else {
@@ -1241,7 +1248,10 @@ size_t FlateWriter::write(const uint8_t* data, size_t size) {
 
 // 参照 Go compressor.Close
 void FlateWriter::close() {
-    if (windowEnd_ > 0) {
+    if (windowEnd_ > 0 && windowEnd_ <= MAX_TINY_BLOCK_SIZE) {
+        writer_->writeStoredHeader(static_cast<int>(windowEnd_), true);
+        writer_->writeBytes(window_.data(), windowEnd_);
+    } else if (windowEnd_ > 0) {
         encoder()->encode(&tokens_, window_.data(), windowEnd_);
         
         if (tokens_.n == 0) {
