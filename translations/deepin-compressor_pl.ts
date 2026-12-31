@@ -132,12 +132,12 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="266"/>
         <source>Good</source>
-        <translation>Dokładna</translation>
+        <translation>Dobra</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="266"/>
         <source>Best</source>
-        <translation>Najdokładniejsza</translation>
+        <translation>Najlepsza</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="273"/>
@@ -162,7 +162,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="283"/>
         <source>Support zip, 7z type only</source>
-        <translation>Obsługuje tylko zip, 7z</translation>
+        <translation>Obsługa tylko zip, 7z</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="286"/>
@@ -257,7 +257,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="922"/>
         <source>The password for ZIP volumes cannot be in Chinese</source>
-        <translation>Hasło dla woluminów ZIP nie może być w języku Chińskim</translation>
+        <translation>Hasło woluminów ZIP nie może posiadać chińskich znaków</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="989"/>
@@ -338,7 +338,7 @@
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="338"/>
         <source>Changes to archives in this file type are not supported. Please convert the archive format to save the changes.</source>
-        <translation>Zmiany w bieżącym typie archiwum nie jest wspierane. Zmień format archiwum, aby zapisać zmiany.</translation>
+        <translation>Zmiany w bieżącym typie archiwum nie są wspierane. Zmień format archiwum, aby zapisać zmiany.</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/popupdialog.cpp" line="346"/>
@@ -896,7 +896,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="819"/>
         <source>Please check the file association type in the settings of Archive Manager</source>
-        <translation>Sprawdź typ skojarzenia plików w ustawieniach Zarządzania Archiwami</translation>
+        <translation>Sprawdź skojarzenia typów plików w ustawieniach Zarządzania archiwami</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="202"/>
@@ -1080,7 +1080,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="59"/>
         <location filename="../src/source/page/progresspage.cpp" line="178"/>
         <source>Calculating...</source>
-        <translation>Obliczenie...</translation>
+        <translation>Obliczanie...</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="48"/>
