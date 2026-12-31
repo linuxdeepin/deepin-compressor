@@ -2510,6 +2510,7 @@ TEST_F(UT_MainWindow, test_handleArguments_RightMenu_batch_partial_no_permission
     EXPECT_EQ(m_tester->m_stBatchCreateParam.listFiles, QStringList() << permittedPath);
     EXPECT_EQ(m_tester->m_stBatchCreateParam.listSkippedItems, QStringList() << noPermPath);
     EXPECT_EQ(m_tester->m_stBatchCreateParam.listSkippedReasons.size(), 1);
+    EXPECT_EQ(m_tester->m_stBatchCreateParam.options.iCompressionLevel, 1);
 }
 
 TEST_F(UT_MainWindow, test_handleArguments_RightMenu_batch_all_no_permission)

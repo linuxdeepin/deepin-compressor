@@ -3247,7 +3247,8 @@ bool MainWindow::handleArguments_RightMenu(const QStringList &listParam)
         refreshPage();
 
         CompressOptions options;
-        options.iCompressionLevel = -1;
+        // 与右键单文件快捷压缩保持一致，避免不同插件回退到各自的默认压缩等级
+        options.iCompressionLevel = 1;
 
         m_iBatchSuccessCount = 0;
         m_iBatchFailedCount = 0;
