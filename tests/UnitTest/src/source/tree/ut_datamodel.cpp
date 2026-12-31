@@ -530,3 +530,56 @@ TEST_F(UT_DataModel, test_sort_009)
     m_tester->refreshFileEntry(listEntry);
     m_tester->sort(3, Qt::AscendingOrder);
 }
+
+namespace {
+FileEntry makeEntry(const QString &strName, bool isDirectory, qint64 qSize)
+{
+    FileEntry entry;
+    entry.strFileName = strName;
+    entry.strFullPath = isDirectory ? strName + "/" : strName;
+    entry.isDirectory = isDirectory;
+    entry.qSize = qSize;
+    return entry;
+}
+
+QStringList entryNames(const QList<FileEntry> &listEntry)
+{
+    QStringList listName;
+    for (const FileEntry &entry : listEntry) {
+        listName << entry.strFileName;
+    }
+    return listName;
+}
+}
+
+TEST_F(UT_DataModel, test_sort_nameOrder)
+{
+    m_tester->refreshFileEntry(QList<FileEntry>() << makeEntry("file10.txt", false, 1) << makeEntry("File2.txt", false, 2)
+                                                  << makeEntry("dirB", true, 0) << makeEntry("file1.txt", false, 3)
+                                                  << makeEntry("dirA", true, 0));
+
+    m_tester->sort(DC_Name, Qt::AscendingOrder);
+    EXPECT_EQ(entryNames(m_tester->m_listEntry), QStringList() << "dirA" << "dirB" << "file1.txt" << "File2.txt" << "file10.txt");
+
+    // 目录始终在前
+    m_tester->sort(DC_Name, Qt::DescendingOrder);
+    EXPECT_EQ(entryNames(m_tester->m_listEntry), QStringList() << "dirB" << "dirA" << "file10.txt" << "File2.txt" << "file1.txt");
+}
+
+TEST_F(UT_DataModel, test_sort_typeOrder)
+{
+    m_tester->refreshFileEntry(QList<FileEntry>() << makeEntry("b.txt", false, 1) << makeEntry("a.png", false, 2)
+                                                  << makeEntry("a.txt", false, 3) << makeEntry("b.png", false, 4));
+
+    // 相同类型保持原有相对顺序
+    m_tester->sort(DC_Type, Qt::AscendingOrder);
+    const QStringList listAscending = entryNames(m_tester->m_listEntry);
+    EXPECT_LT(listAscending.indexOf("b.txt"), listAscending.indexOf("a.txt"));
+    EXPECT_LT(listAscending.indexOf("a.png"), listAscending.indexOf("b.png"));
+    EXPECT_EQ(qAbs(listAscending.indexOf("b.txt") - listAscending.indexOf("a.txt")), 1);
+
+    m_tester->sort(DC_Type, Qt::DescendingOrder);
+    const QStringList listDescending = entryNames(m_tester->m_listEntry);
+    EXPECT_EQ(listDescending.mid(0, 2), listAscending.mid(2, 2));
+    EXPECT_EQ(listDescending.mid(2, 2), listAscending.mid(0, 2));
+}

@@ -19,6 +19,9 @@
 #include <QItemSelection>
 #include <DGuiApplicationHelper>
 
+#include <algorithm>
+#include <numeric>
+
 DGUI_USE_NAMESPACE
 
 DataModel::DataModel(QObject *parent)
@@ -202,71 +205,72 @@ void DataModel::sort(int column, Qt::SortOrder order)
 
 //    qCInfo(appLog) << "更新排序";
 
-    beginResetModel();//在开始添加此函数
-    std::stable_sort(m_listEntry.begin(), m_listEntry.end(), [&](FileEntry entrya, FileEntry entryb) -> bool {
-        //文件与目录分开排序,目录始终在前
-        if (entrya.isDirectory && !entryb.isDirectory)
-        {
-            return true;
+    // 类型和名称的比较开销较大（MIME 探测、QCollator 构造），在排序前统一准备，避免每次比较都重复计算
+    const QList<FileEntry> listEntry = m_listEntry;
+    QStringList listTypeName;
+    if (DC_Type == column) {
+        listTypeName.reserve(listEntry.size());
+        for (const FileEntry &entry : listEntry) {
+            listTypeName << m_pMimetype->displayName(determineMimeType(entry.strFullPath).name());
         }
-        if (!entrya.isDirectory && entryb.isDirectory)
-        {
-            return false;
+    }
+
+    QCollator sortCollator;
+    if (DC_Name == column) {
+        sortCollator.setNumericMode(true);  // 打开数字排序模式
+        sortCollator.setCaseSensitivity(Qt::CaseInsensitive);
+    }
+
+    const bool bAscending = (Qt::AscendingOrder == order);
+    QVector<int> listIndex(listEntry.size());
+    std::iota(listIndex.begin(), listIndex.end(), 0);
+
+    beginResetModel();//在开始添加此函数
+    std::stable_sort(listIndex.begin(), listIndex.end(), [&](int iLeft, int iRight) -> bool {
+        const FileEntry &entrya = listEntry.at(iLeft);
+        const FileEntry &entryb = listEntry.at(iRight);
+
+        //文件与目录分开排序,目录始终在前
+        if (entrya.isDirectory != entryb.isDirectory) {
+            return entrya.isDirectory;
         }
 
         switch (column)
         {
         case DC_Name: {
-            QCollator sortCollator;
-            sortCollator.setNumericMode(true);  // 打开数字排序模式
-            sortCollator.setCaseSensitivity(Qt::CaseInsensitive);
-
             // 对首字母是汉字进行额外处理
-            if(!(entrya.strFileName.isEmpty() || entrya.strFileName.isNull())
-                 &&!(entryb.strFileName.isEmpty() || entryb.strFileName.isNull())) {
-                if (entrya.strFileName.at(0).script() == QChar::Script_Han) {
-                    if (entryb.strFileName.at(0).script() != QChar::Script_Han) {
-                        return Qt::DescendingOrder == order;
-                    }
-                } else if (entryb.strFileName.at(0).script() == QChar::Script_Han) {
-                    return order != Qt::DescendingOrder;
+            if (!entrya.strFileName.isEmpty() && !entryb.strFileName.isEmpty()) {
+                const bool bHana = (entrya.strFileName.at(0).script() == QChar::Script_Han);
+                const bool bHanb = (entryb.strFileName.at(0).script() == QChar::Script_Han);
+                if (bHana != bHanb) {
+                    return bHana != bAscending;
                 }
             }
             // 默认排序
-            return ((order == Qt::DescendingOrder) ^ (sortCollator.compare(entrya.strFileName, entryb.strFileName) < 0)) == 0x01;
+            const int iResult = sortCollator.compare(entrya.strFileName, entryb.strFileName);
+            return bAscending ? (iResult < 0) : (iResult > 0);
         }
         case DC_Time: {
             // 比较文件最后一次修改时间
-            if (Qt::AscendingOrder == order) {
-                return (entrya.uLastModifiedTime < entryb.uLastModifiedTime);
-            } else {
-                return (entrya.uLastModifiedTime > entryb.uLastModifiedTime);
-            }
+            return bAscending ? (entrya.uLastModifiedTime < entryb.uLastModifiedTime)
+                              : (entrya.uLastModifiedTime > entryb.uLastModifiedTime);
         }
         case DC_Type: {
-
-            CustomMimeType mimeLeftType = determineMimeType(entrya.strFullPath);
-            CustomMimeType mimeRightType = determineMimeType(entryb.strFullPath);
-
             // 比较显示类型
-            QCollator col;
-            if (Qt::AscendingOrder == order) {
-                return (col.compare(m_pMimetype->displayName(mimeLeftType.name()), m_pMimetype->displayName(mimeRightType.name())) < 0);
-            } else {
-                return (col.compare(m_pMimetype->displayName(mimeLeftType.name()), m_pMimetype->displayName(mimeRightType.name())) > 0);
-            }
+            const int iResult = sortCollator.compare(listTypeName.at(iLeft), listTypeName.at(iRight));
+            return bAscending ? (iResult < 0) : (iResult > 0);
         }
         case DC_Size: {
-            if (Qt::AscendingOrder == order) {
-                return (entrya.qSize < entryb.qSize);
-            } else {
-                return (entrya.qSize > entryb.qSize);
-            }
+            return bAscending ? (entrya.qSize < entryb.qSize) : (entrya.qSize > entryb.qSize);
         }
         default:
-            return true;
+            return false;
         }
     });
+
+    for (int i = 0; i < listIndex.size(); ++i) {
+        m_listEntry[i] = listEntry.at(listIndex.at(i));
+    }
 
     endResetModel();  //在结束前添加此函数
 }
