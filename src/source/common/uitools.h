@@ -118,6 +118,7 @@ public:
     static ReadOnlyArchiveInterface *createInterface(const QString &fileName, bool bWrite = false, AssignPluginType eType = APT_Auto/*bool bUseLibArchive = false*/);
     static ReadOnlyArchiveInterface *createWriteInterfaceByExtension(const QString &fileName, AssignPluginType eType = APT_Auto);
     static ReadOnlyArchiveInterface *createInterface(const QString &fileName, const CustomMimeType &mimeType, Plugin *plugin);
+    static bool zipContainsPpmd(const QString &fileName);
 
     /**
      * @brief transSplitFileName 处理7z、rar分卷压缩包名称
