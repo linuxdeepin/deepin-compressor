@@ -216,8 +216,14 @@ void WorkerPool<T>::workerThread() {
                 if (!firstError_) {
                     firstError_ = err;
                 }
-                cancelled_ = true;
+                {
+                    // 与 enqueue() 的条件判断共用同一把锁，避免丢失唤醒
+                    std::lock_guard<std::mutex> queueLock(mutex_);
+                    cancelled_ = true;
+                }
                 taskAvailable_.notify_all();
+                // 队列已满时生产者阻塞在 spaceAvailable_ 上，必须一并唤醒，否则永久等待
+                spaceAvailable_.notify_all();
             }
         }
     }

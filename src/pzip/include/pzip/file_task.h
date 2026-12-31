@@ -92,6 +92,17 @@ public:
     size_t write(const uint8_t* data, size_t size);
 
     /**
+     * @brief 刷新溢出文件并检查写入结果
+     * @return 所有压缩数据均已完整保存时返回 true
+     */
+    bool finishWrite();
+
+    /**
+     * @brief 是否有压缩数据未能保存（如临时目录不可写或空间不足）
+     */
+    bool writeFailed() const { return writeFailed_; }
+
+    /**
      * @brief 获取已写入的总字节数
      */
     size_t written() const { return written_; }
@@ -133,9 +144,9 @@ public:
 private:
     std::vector<uint8_t> buffer_;           // 内存缓冲区
     size_t bufferUsed_ = 0;                 // 已使用的缓冲区大小
-    std::unique_ptr<std::fstream> overflow_; // 溢出临时文件
-    fs::path overflowPath_;                  // 临时文件路径
+    std::unique_ptr<std::fstream> overflow_; // 溢出临时文件（打开后即删除目录项）
     size_t written_ = 0;                     // 总写入字节数
+    bool writeFailed_ = false;               // 溢出文件创建或写入失败
 };
 
 /**

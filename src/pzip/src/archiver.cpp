@@ -276,7 +276,7 @@ Error Archiver::compress(FileTask* task) {
         task->write(data, size);
     }, level);
     
-    while (file.good() && !file.eof()) {
+    while (file.good() && !file.eof() && !task->writeFailed()) {
         file.read(reinterpret_cast<char*>(buf.data()), buf.size());
         auto bytesRead = file.gcount();
         if (bytesRead > 0) {
@@ -295,7 +295,13 @@ Error Archiver::compress(FileTask* task) {
     }
     
     writer.close();
-    
+
+    // 临时文件写入失败时必须报错，否则会生成损坏的压缩包却返回成功
+    if (!task->finishWrite()) {
+        return Error(ErrorCode::FILE_WRITE_ERROR,
+            "Failed to write temporary data for: " + task->path.string());
+    }
+
     if (file.bad()) {
         file.close();
         return Error(ErrorCode::FILE_READ_ERROR, "I/O error reading file: " + task->path.string());

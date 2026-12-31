@@ -10,7 +10,8 @@
 #include <sstream>
 #include <iomanip>
 #include <cstring>
-#include <random>
+#include <cstdlib>
+#include <unistd.h>
 
 #if defined(__aarch64__)
 #include <sys/auxv.h>
@@ -201,18 +202,21 @@ mode_t zipAttrToMode(uint32_t attr) {
 }
 
 fs::path createTempFile(const std::string& prefix) {
-    // 获取临时目录
-    fs::path tempDir = fs::temp_directory_path();
-    
-    // 生成随机文件名
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_int_distribution<> dis(0, 999999);
-    
-    std::ostringstream oss;
-    oss << prefix << "-" << std::setfill('0') << std::setw(6) << dis(gen);
-    
-    return tempDir / oss.str();
+    std::error_code ec;
+    const fs::path tempDir = fs::temp_directory_path(ec);
+    if (ec) {
+        return fs::path();
+    }
+
+    // mkstemp 以 O_EXCL 创建文件（权限 0600），保证文件名唯一
+    std::string pathTemplate = (tempDir / (prefix + "-XXXXXX")).string();
+    const int fd = ::mkstemp(&pathTemplate[0]);
+    if (fd < 0) {
+        return fs::path();
+    }
+    ::close(fd);
+
+    return fs::path(pathTemplate);
 }
 
 std::string formatSize(uint64_t size) {
