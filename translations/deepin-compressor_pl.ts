@@ -86,7 +86,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="239"/>
         <source>CPU threads</source>
-        <translation>Rdzeni CPU</translation>
+        <translation>Wątków CPU</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="241"/>
@@ -162,7 +162,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="283"/>
         <source>Support zip, 7z type only</source>
-        <translation>Obsługa tylko zip, 7z</translation>
+        <translation>Wsparcie tylko zip, 7z</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="286"/>
@@ -428,7 +428,7 @@
     <message>
         <location filename="../src/source/page/loadingpage.cpp" line="55"/>
         <source>Loading, please wait...</source>
-        <translation>Ładowanie, proszę czekać...</translation>
+        <translation>Wczytywanie, proszę czekać...</translation>
     </message>
 </context>
 <context>
@@ -508,7 +508,7 @@
         <location filename="../src/source/mainwindow.cpp" line="649"/>
         <location filename="../src/source/mainwindow.cpp" line="3375"/>
         <source>Loading, please wait...</source>
-        <translation>Ładowanie, proszę czekać...</translation>
+        <translation>Wczytywanie, proszę czekać...</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="660"/>
@@ -829,7 +829,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2568"/>
         <source>No extraction support in current directory. Download the compressed package to a local device.</source>
-        <translation>Bieżący katalog nie wspiera rozpakowywania. Przenieś archiwum na dysk lokalny.</translation>
+        <translation>Bieżący katalog nie wspiera wypakowywania. Przenieś archiwum na dysk lokalny.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2775"/>
@@ -1179,7 +1179,7 @@
         <location filename="../src/source/page/progresspage.cpp" line="475"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation>Zatwierdź</translation>
+        <translation>Potwierdź</translation>
     </message>
     <message>
         <location filename="../src/source/page/progresspage.cpp" line="461"/>
@@ -1297,7 +1297,7 @@
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="14"/>
         <source>Auto create a folder for multiple extracted files</source>
-        <translation>Automatycznie utwórz folder dla wielu wyodrębnionych plików</translation>
+        <translation>Automatycznie utwórz folder dla wielu wypakowanych plików</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settings_translation.cpp" line="15"/>
@@ -1554,7 +1554,7 @@
         <location filename="../src/source/tree/uncompressview.cpp" line="753"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation>Zatwierdź</translation>
+        <translation>Potwierdź</translation>
     </message>
     <message>
         <location filename="../src/source/tree/uncompressview.cpp" line="753"/>
