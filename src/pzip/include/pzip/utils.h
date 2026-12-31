@@ -86,9 +86,9 @@ uint32_t modeToZipAttr(mode_t mode);
 mode_t zipAttrToMode(uint32_t attr);
 
 /**
- * @brief 创建临时文件
+ * @brief 创建唯一的空临时文件
  * @param prefix 文件名前缀
- * @return 临时文件路径
+ * @return 临时文件路径，创建失败时返回空路径
  */
 fs::path createTempFile(const std::string& prefix = "pzip");
 

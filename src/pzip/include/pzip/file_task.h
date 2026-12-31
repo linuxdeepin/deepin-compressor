@@ -133,8 +133,7 @@ public:
 private:
     std::vector<uint8_t> buffer_;           // 内存缓冲区
     size_t bufferUsed_ = 0;                 // 已使用的缓冲区大小
-    std::unique_ptr<std::fstream> overflow_; // 溢出临时文件
-    fs::path overflowPath_;                  // 临时文件路径
+    std::unique_ptr<std::fstream> overflow_; // 溢出临时文件（打开后即删除目录项）
     size_t written_ = 0;                     // 总写入字节数
 };
 
