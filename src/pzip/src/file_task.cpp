@@ -35,6 +35,7 @@ FileTask::FileTask(FileTask&& other) noexcept
     , bufferUsed_(other.bufferUsed_)
     , overflow_(std::move(other.overflow_))
     , written_(other.written_)
+    , writeFailed_(other.writeFailed_)
     , encryptedData(std::move(other.encryptedData))
     , salt(std::move(other.salt))
     , passwordVerification(other.passwordVerification)
@@ -63,6 +64,7 @@ FileTask& FileTask::operator=(FileTask&& other) noexcept {
         bufferUsed_ = other.bufferUsed_;
         overflow_ = std::move(other.overflow_);
         written_ = other.written_;
+        writeFailed_ = other.writeFailed_;
         encryptedData = std::move(other.encryptedData);
         salt = std::move(other.salt);
         passwordVerification = other.passwordVerification;
@@ -85,6 +87,7 @@ Error FileTask::reset(const fs::path& filePath, const fs::path& relativeTo) {
     
     bufferUsed_ = 0;
     written_ = 0;
+    writeFailed_ = false;
     isSymlink = false;
     symlinkTarget.clear();
     streamFromSource = false;
@@ -187,6 +190,7 @@ size_t FileTask::write(const uint8_t* data, size_t size) {
         if (!overflow_) {
             const fs::path overflowPath = utils::createTempFile("pzip-overflow");
             if (overflowPath.empty()) {
+                writeFailed_ = true;
                 return totalWritten;
             }
 
@@ -201,6 +205,7 @@ size_t FileTask::write(const uint8_t* data, size_t size) {
 
             if (!overflow_->is_open()) {
                 overflow_.reset();
+                writeFailed_ = true;
                 return totalWritten;
             }
         }
@@ -209,12 +214,22 @@ size_t FileTask::write(const uint8_t* data, size_t size) {
             overflow_->write(reinterpret_cast<const char*>(data), size);
             if (overflow_->good()) {
                 totalWritten += size;
+            } else {
+                writeFailed_ = true;
             }
         }
     }
     
     written_ += totalWritten;
     return totalWritten;
+}
+
+bool FileTask::finishWrite() {
+    if (overflow_ && !writeFailed_) {
+        overflow_->flush();
+        writeFailed_ = !overflow_->good();
+    }
+    return !writeFailed_;
 }
 
 void FileTask::readCompressedData(std::function<void(const uint8_t*, size_t)> callback) {
