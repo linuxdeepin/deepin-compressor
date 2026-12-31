@@ -467,7 +467,7 @@ ErrorType LibminizipPlugin::extractEntry(unzFile zipfile, unz_file_info file_inf
 QStringList LibminizipPlugin::getSelFiles(const QList<FileEntry> &files)
 {
     QStringList listSel;
-    ArchiveData stArchiveData = DataManager::get_instance().archiveData();
+    const ArchiveData stArchiveData = DataManager::get_instance().archiveData();
 
     // 筛选待提取文件/文件夹索引
     for (FileEntry entry : files) {

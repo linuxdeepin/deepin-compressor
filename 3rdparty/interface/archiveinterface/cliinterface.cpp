@@ -147,7 +147,7 @@ PluginFinishType CliInterface::extractFiles(const QList<FileEntry> &files, const
 {
     resetExtractionState();
 
-    ArchiveData arcData = DataManager::get_instance().archiveData();
+    const ArchiveData arcData = DataManager::get_instance().archiveData();
     setProperty("list", "");
     setPassword(QString());
     m_workStatus = WT_Extract;
@@ -193,7 +193,7 @@ PluginFinishType CliInterface::extractFiles(const QList<FileEntry> &files, const
             // 提取文件夹需要在map里面查找文件夹下的文件，将文件从临时文件夹移除需要用到m_files
             if (entry.isDirectory) {
                 QList<FileEntry> listEntry;
-                ArchiveData stArchiveData = DataManager::get_instance().archiveData();
+                const ArchiveData stArchiveData = DataManager::get_instance().archiveData();
                 auto iter = stArchiveData.mapFileEntry.find(entry.strFullPath);
                 for (; iter != stArchiveData.mapFileEntry.end();) {
                     if (!iter.key().startsWith(entry.strFullPath)) {

@@ -60,7 +60,9 @@ TEST_F(UT_Common, test_trans2uft8_002)
 
 TEST_F(UT_Common, test_detectEncode)
 {
-
+    EXPECT_EQ(m_tester->detectEncode("dir/file_1.txt"), "UTF-8");
+    EXPECT_EQ(m_tester->detectEncode("~backup.txt"), "UTF-8");
+    EXPECT_EQ(m_tester->detectEncode("中文目录/文件.txt"), "UTF-8");
 }
 
 TEST_F(UT_Common, test_ChartDet_DetectingTextCoding)

@@ -142,8 +142,27 @@ QString Common::trans2uft8(const char *str, QByteArray &strCode)
     }
 }
 
+// 纯 ASCII 且不含 ISO-2022（ESC）或 HZ（"~{"）转义序列，与 chardet 判定 ASCII 的条件一致
+static bool isPlainAscii(const QByteArray &data)
+{
+    char cLast = '\0';
+    for (const char c : data) {
+        if ((c & '\x80') || '\x1b' == c || ('{' == c && '~' == cLast)) {
+            return false;
+        }
+        cLast = c;
+    }
+    return !data.isEmpty();
+}
+
 QByteArray Common::detectEncode(const QByteArray &data, const QString &fileName)
 {
+    // 绝大多数文件名为纯 ASCII，无需进行编码探测
+    if (isPlainAscii(data)) {
+        m_codecStr = "UTF-8";
+        return m_codecStr;
+    }
+
     QString detectedResult;
     float chardetconfidence = 0;
     QString str(data);
