@@ -1307,7 +1307,7 @@ void LibzipPlugin::getIndexBySelEntry(const QList<FileEntry> &listEntry, bool is
 {
     m_listCurIndex.clear();
     m_listCurName.clear();
-    ArchiveData stArchiveData = DataManager::get_instance().archiveData();
+    const ArchiveData stArchiveData = DataManager::get_instance().archiveData();
 
     // 筛选待提取文件/文件夹索引
     for (FileEntry entry : listEntry) {

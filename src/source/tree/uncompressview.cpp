@@ -418,7 +418,7 @@ void UnCompressView::addNewFiles(const QStringList &listFiles)
     strPassword = dialog.password();
 
     // 重复提示
-    ArchiveData stArchiveData = DataManager::get_instance().archiveData();
+    const ArchiveData stArchiveData = DataManager::get_instance().archiveData();
     bool bApplyAll = false;
     bool bOverwrite = false;
     for (int i = 0; i < listFiles.count(); ++i) {
@@ -631,7 +631,7 @@ void UnCompressView::extract2Path(const QString &strPath)
 void UnCompressView::calEntrySizeByParentPath(const QString &strFullPath, qint64 &qSize)
 {
     qCDebug(appLog) << "Calculating entry size by parent path:" << strFullPath;
-    ArchiveData stArchiveData =  DataManager::get_instance().archiveData();
+    const ArchiveData stArchiveData =  DataManager::get_instance().archiveData();
     qSize = 0;
 
     auto iter = stArchiveData.mapFileEntry.find(strFullPath);
