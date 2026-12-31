@@ -10,6 +10,8 @@
 #include <gtest/gtest.h>
 #include <QDir>
 #include <QStandardPaths>
+#include <QFile>
+#include <QTemporaryDir>
 
 /*******************************函数打桩************************************/
 bool UiTools_isExistMimeType_stub()
@@ -21,6 +23,88 @@ QString UiTools_readConf_stub()
 {
     return "file_association.file_association_type.x-7z-compressed:true\nfile_association.file_association_type.x-archive:false";
 }
+
+namespace {
+void appendLe16(QByteArray &data, quint16 value)
+{
+    data.append(static_cast<char>(value & 0xff));
+    data.append(static_cast<char>((value >> 8) & 0xff));
+}
+
+void appendLe32(QByteArray &data, quint32 value)
+{
+    appendLe16(data, static_cast<quint16>(value & 0xffff));
+    appendLe16(data, static_cast<quint16>(value >> 16));
+}
+
+void appendLe64(QByteArray &data, quint64 value)
+{
+    appendLe32(data, static_cast<quint32>(value & 0xffffffff));
+    appendLe32(data, static_cast<quint32>(value >> 32));
+}
+
+QByteArray makeZipWithMethod(quint16 method, bool zip64 = false, bool aesPpmd = false)
+{
+    const QByteArray name("a");
+    QByteArray extra;
+    if (aesPpmd) {
+        appendLe16(extra, 0x9901);
+        appendLe16(extra, 7);
+        appendLe16(extra, 2);
+        extra += "AE";
+        extra.append(static_cast<char>(3));
+        appendLe16(extra, 98);
+    }
+    QByteArray local;
+    appendLe32(local, 0x04034b50);
+    appendLe16(local, aesPpmd ? 51 : 20); appendLe16(local, aesPpmd ? 1 : 0); appendLe16(local, method);
+    appendLe16(local, 0); appendLe16(local, 0);
+    appendLe32(local, 0); appendLe32(local, 0); appendLe32(local, 0);
+    appendLe16(local, name.size()); appendLe16(local, extra.size());
+    local += name;
+    local += extra;
+
+    QByteArray central;
+    appendLe32(central, 0x02014b50);
+    appendLe16(central, 20); appendLe16(central, aesPpmd ? 51 : 20); appendLe16(central, aesPpmd ? 1 : 0);
+    appendLe16(central, method); appendLe16(central, 0); appendLe16(central, 0);
+    appendLe32(central, 0); appendLe32(central, 0); appendLe32(central, 0);
+    appendLe16(central, name.size()); appendLe16(central, extra.size()); appendLe16(central, 0);
+    appendLe16(central, 0); appendLe16(central, 0); appendLe32(central, 0); appendLe32(central, 0);
+    central += name;
+    central += extra;
+
+    QByteArray zip = local + central;
+    if (zip64) {
+        const quint64 zip64EocdOffset = static_cast<quint64>(zip.size());
+        appendLe32(zip, 0x06064b50);
+        appendLe64(zip, 44);
+        appendLe16(zip, 45); appendLe16(zip, 45);
+        appendLe32(zip, 0); appendLe32(zip, 0);
+        appendLe64(zip, 1); appendLe64(zip, 1);
+        appendLe64(zip, central.size()); appendLe64(zip, local.size());
+        appendLe32(zip, 0x07064b50); appendLe32(zip, 0);
+        appendLe64(zip, zip64EocdOffset); appendLe32(zip, 1);
+        appendLe32(zip, 0x06054b50);
+        appendLe16(zip, 0); appendLe16(zip, 0); appendLe16(zip, 0xffff); appendLe16(zip, 0xffff);
+        appendLe32(zip, 0xffffffff); appendLe32(zip, 0xffffffff); appendLe16(zip, 0);
+    } else {
+        appendLe32(zip, 0x06054b50);
+        appendLe16(zip, 0); appendLe16(zip, 0); appendLe16(zip, 1); appendLe16(zip, 1);
+        appendLe32(zip, central.size()); appendLe32(zip, local.size()); appendLe16(zip, 0);
+    }
+    return zip;
+}
+
+QString writeZipFixture(QTemporaryDir &dir, const QString &name, const QByteArray &data)
+{
+    const QString path = dir.filePath(name);
+    QFile file(path);
+    if (!file.open(QIODevice::WriteOnly)) return QString();
+    file.write(data);
+    return path;
+}
+} // namespace
 
 
 /*******************************单元测试************************************/
@@ -307,4 +391,49 @@ TEST_F(UT_UiTools, test_createWriteInterfaceByExtension_tar_lzo)
     ASSERT_NE(pInterface, nullptr);
     EXPECT_EQ(pInterface->m_mimetype.name(), "application/x-tzo");
     SAFE_DELETE_ELE(pInterface);
+}
+
+TEST_F(UT_UiTools, test_zipContainsPpmd)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const QString ppmd = writeZipFixture(dir, "ppmd.zip", makeZipWithMethod(98));
+    const QString deflate = writeZipFixture(dir, "deflate.zip", makeZipWithMethod(8));
+    const QString ppmdZip64 = writeZipFixture(dir, "ppmd64.zip", makeZipWithMethod(98, true));
+    const QString ppmdAes = writeZipFixture(dir, "ppmd-aes.zip", makeZipWithMethod(99, false, true));
+    const QString invalid = writeZipFixture(dir, "invalid.zip", QByteArray("not a zip"));
+    ASSERT_FALSE(ppmd.isEmpty());
+    ASSERT_FALSE(ppmdZip64.isEmpty());
+    ASSERT_FALSE(ppmdAes.isEmpty());
+    ASSERT_FALSE(deflate.isEmpty());
+    ASSERT_FALSE(invalid.isEmpty());
+
+    EXPECT_TRUE(UiTools::zipContainsPpmd(ppmd));
+    EXPECT_TRUE(UiTools::zipContainsPpmd(ppmdZip64));
+    EXPECT_TRUE(UiTools::zipContainsPpmd(ppmdAes));
+    EXPECT_FALSE(UiTools::zipContainsPpmd(deflate));
+    EXPECT_FALSE(UiTools::zipContainsPpmd(invalid));
+}
+
+TEST_F(UT_UiTools, test_createInterface_ppmdZipUses7zip)
+{
+    if (QStandardPaths::findExecutable("7z").isEmpty()) {
+        GTEST_SKIP() << "7z executable is not installed";
+    }
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const QString ppmd = writeZipFixture(dir, "ppmd.zip", makeZipWithMethod(98));
+    const QString deflate = writeZipFixture(dir, "deflate.zip", makeZipWithMethod(8));
+    ASSERT_FALSE(ppmd.isEmpty());
+    ASSERT_FALSE(deflate.isEmpty());
+
+    const auto is7zip = [](ReadOnlyArchiveInterface *interface) {
+        const bool result = interface && QByteArray(interface->metaObject()->className()).contains("Cli7zPlugin");
+        SAFE_DELETE_ELE(interface);
+        return result;
+    };
+    EXPECT_TRUE(is7zip(m_tester->createInterface(ppmd, false, UiTools::APT_Auto)));
+    EXPECT_TRUE(is7zip(m_tester->createInterface(ppmd, false, UiTools::APT_AutoWithoutPzip)));
+    EXPECT_FALSE(is7zip(m_tester->createInterface(deflate, false, UiTools::APT_Auto)));
+    EXPECT_FALSE(is7zip(m_tester->createInterface(deflate, false, UiTools::APT_AutoWithoutPzip)));
 }

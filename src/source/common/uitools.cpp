@@ -31,10 +31,150 @@
 #include <QStorageInfo>
 #include <QProcessEnvironment>
 
+#include <cstring>
+#include <limits>
+
 #include <KEncodingProber>
 
 DCORE_USE_NAMESPACE
 Q_DECLARE_METATYPE(KPluginMetaData)
+
+namespace {
+
+quint16 readZipLe16(const char *data)
+{
+    return static_cast<quint8>(data[0]) | (static_cast<quint16>(static_cast<quint8>(data[1])) << 8);
+}
+
+quint32 readZipLe32(const char *data)
+{
+    return static_cast<quint32>(readZipLe16(data))
+            | (static_cast<quint32>(readZipLe16(data + 2)) << 16);
+}
+
+quint64 readZipLe64(const char *data)
+{
+    return static_cast<quint64>(readZipLe32(data))
+            | (static_cast<quint64>(readZipLe32(data + 4)) << 32);
+}
+
+bool zipAesActualMethod(const QByteArray &extra, quint16 *method)
+{
+    int pos = 0;
+    while (pos + 4 <= extra.size()) {
+        const quint16 id = readZipLe16(extra.constData() + pos);
+        const quint16 size = readZipLe16(extra.constData() + pos + 2);
+        pos += 4;
+        if (size > extra.size() - pos) {
+            return false;
+        }
+        if (id == 0x9901 && size >= 7) {
+            *method = readZipLe16(extra.constData() + pos + 5);
+            return true;
+        }
+        pos += size;
+    }
+    return false;
+}
+
+} // namespace
+
+// Only detect PPMd (ZIP method 98); other ZIPs keep the existing plugin selection.
+bool UiTools::zipContainsPpmd(const QString &fileName)
+{
+    QFile file(fileName);
+    if (!file.open(QIODevice::ReadOnly) || file.size() < 22) {
+        return false;
+    }
+
+    const qint64 tailSize = qMin(file.size(), qint64(22 + 0xFFFF));
+    if (!file.seek(file.size() - tailSize)) {
+        return false;
+    }
+    const QByteArray tail = file.read(tailSize);
+    for (int i = tail.size() - 22; i >= 0; --i) {
+        const char *eocd = tail.constData() + i;
+        if (memcmp(eocd, "PK\x05\x06", 4) != 0
+                || readZipLe16(eocd + 20) != tail.size() - i - 22) {
+            continue;
+        }
+
+        quint64 entryCount = readZipLe16(eocd + 10);
+        quint64 cdSize = readZipLe32(eocd + 12);
+        quint64 cdOffset = readZipLe32(eocd + 16);
+        if (entryCount == 0xFFFF || cdSize == 0xFFFFFFFF || cdOffset == 0xFFFFFFFF) {
+            const qint64 eocdPos = file.size() - tailSize + i;
+            QByteArray locator;
+            if (eocdPos < 20 || !file.seek(eocdPos - 20)) {
+                return false;
+            }
+            locator = file.read(20);
+            if (locator.size() != 20 || memcmp(locator.constData(), "PK\x06\x07", 4) != 0) {
+                return false;
+            }
+            const quint64 zip64EocdOffset = readZipLe64(locator.constData() + 8);
+            if (zip64EocdOffset > static_cast<quint64>(std::numeric_limits<qint64>::max())
+                    || zip64EocdOffset > static_cast<quint64>(file.size())
+                    || static_cast<quint64>(file.size()) - zip64EocdOffset < 56
+                    || !file.seek(static_cast<qint64>(zip64EocdOffset))) {
+                return false;
+            }
+            const QByteArray zip64Eocd = file.read(56);
+            if (zip64Eocd.size() != 56 || memcmp(zip64Eocd.constData(), "PK\x06\x06", 4) != 0) {
+                return false;
+            }
+            entryCount = readZipLe64(zip64Eocd.constData() + 32);
+            cdSize = readZipLe64(zip64Eocd.constData() + 40);
+            cdOffset = readZipLe64(zip64Eocd.constData() + 48);
+        }
+        if (cdOffset > static_cast<quint64>(file.size())
+                || cdSize > static_cast<quint64>(file.size()) - cdOffset
+                || cdOffset > static_cast<quint64>(std::numeric_limits<qint64>::max())
+                || !file.seek(static_cast<qint64>(cdOffset))) {
+            return false;
+        }
+
+        const qint64 cdEnd = static_cast<qint64>(cdOffset + cdSize);
+        for (quint64 entry = 0; entry < entryCount; ++entry) {
+            char header[46];
+            if (file.pos() + sizeof(header) > cdEnd || file.read(header, sizeof(header)) != sizeof(header)
+                    || memcmp(header, "PK\x01\x02", 4) != 0) {
+                return false;
+            }
+            quint16 method = readZipLe16(header + 10);
+            const quint16 nameSize = readZipLe16(header + 28);
+            const quint16 extraSize = readZipLe16(header + 30);
+            const quint16 commentSize = readZipLe16(header + 32);
+            const quint64 variableSize = static_cast<quint64>(nameSize) + extraSize + commentSize;
+            if (variableSize > static_cast<quint64>(cdEnd - file.pos())) {
+                return false;
+            }
+            if (method == 99 && extraSize > 0) {
+                if (!file.seek(file.pos() + nameSize)) {
+                    return false;
+                }
+                const QByteArray extra = file.read(extraSize);
+                if (extra.size() != extraSize) {
+                    return false;
+                }
+                quint16 actualMethod = method;
+                if (zipAesActualMethod(extra, &actualMethod)) {
+                    method = actualMethod;
+                }
+            }
+            if (method == 98) {
+                return true;
+            }
+            const qint64 bytesToSkip = (readZipLe16(header + 10) == 99 && extraSize > 0)
+                    ? commentSize : static_cast<qint64>(variableSize);
+            if (!file.seek(file.pos() + bytesToSkip)) {
+                return false;
+            }
+        }
+        return false;
+    }
+    return false;
+}
 
 QStringList UiTools::m_associtionlist = QStringList() << "file_association.file_association_type.x-7z-compressed"
                                         << "file_association.file_association_type.x-archive"
@@ -298,6 +438,18 @@ ReadOnlyArchiveInterface *createInterfaceWithMimeType(const QString &fileName,
     if (offers.isEmpty()) {
         qCWarning(appLog) << "Could not find a plugin to handle" << fileName;
         return nullptr;
+    }
+
+    // Keep the existing ZIP backend selection except for PPMd, which needs 7-Zip.
+    if (!bWrite && (eType == APT_Auto || eType == APT_AutoWithoutPzip)
+            && mimeType.name() == QLatin1String("application/zip")
+            && UiTools::zipContainsPpmd(fileName)) {
+        for (Plugin *plugin : offers) {
+            if (plugin->metaData().name().contains("7zip", Qt::CaseInsensitive)) {
+                eType = APT_Cli7z;
+                break;
+            }
+        }
     }
 
     //tar.lzo格式 由P7zip插件压缩mimeFromContent为"application/x-7z-compressed"，由Libarchive插件压缩mimeFromContent为"application/x-lzop"
