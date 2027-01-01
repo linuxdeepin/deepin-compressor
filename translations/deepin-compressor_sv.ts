@@ -18,7 +18,7 @@
         <location filename="../src/source/common/calculatesizethread.cpp" line="63"/>
         <location filename="../src/source/common/calculatesizethread.cpp" line="148"/>
         <source>The original file of %1 does not exist, please check and try again</source>
-        <translation>Originalfilen för %1 finns inte. Kontrollera och försök igen.</translation>
+        <translation>Originalfilen för %1 finns inte. Kontrollera och försök igen</translation>
     </message>
     <message>
         <location filename="../src/source/common/calculatesizethread.cpp" line="65"/>
@@ -112,7 +112,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="266"/>
         <source>Store</source>
-        <translation>Lagra</translation>
+        <translation>Lagra utan komprimering</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="266"/>
@@ -224,7 +224,7 @@
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="688"/>
         <source>The original file of %1 does not exist, please check and try again</source>
-        <translation>Originalfilen för %1 finns inte. Kontrollera och försök igen.</translation>
+        <translation>Originalfilen för %1 finns inte. Kontrollera och försök igen</translation>
     </message>
     <message>
         <location filename="../src/source/page/compresssettingpage.cpp" line="727"/>
@@ -301,7 +301,7 @@
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="383"/>
         <source>It will permanently delete the file(s). Are you sure you want to continue?</source>
-        <translation>Filerna kommer att tas bort permanent. Vill du fortsätta?</translation>
+        <translation>Filen eller filerna kommer att tas bort permanent. Vill du fortsätta?</translation>
     </message>
     <message>
         <location filename="../src/source/tree/compressview.cpp" line="383"/>
@@ -516,7 +516,7 @@
         <location filename="../src/source/mainwindow.cpp" line="2507"/>
         <location filename="../src/source/mainwindow.cpp" line="2536"/>
         <source>Plugin error</source>
-        <translation>Fel i insticksmodulen.</translation>
+        <translation>Fel i insticksmodulen</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="739"/>
@@ -601,7 +601,7 @@
         <location filename="../src/source/mainwindow.cpp" line="2388"/>
         <location filename="../src/source/mainwindow.cpp" line="2398"/>
         <source>Failed to prepare renamed item &quot;%1&quot; for compression, please check permissions and available space.</source>
-        <translation>Det gick inte att förbereda det omdöpta objektet ”%1” för komprimering. Kontrollera behörighet och tillgängligt utrymme.</translation>
+        <translation>Det gick inte att förbereda det omdöpta objektet ”%1” för komprimering. Kontrollera behörigheter och ledigt utrymme.</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="2450"/>
@@ -671,7 +671,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3063"/>
         <source>You cannot add files to archives in this file type</source>
-        <translation>Du kan inte lägga till filer i arkiv av den här filtypen</translation>
+        <translation>Du kan inte lägga till filer i arkiv av den här typen</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="3699"/>
@@ -807,7 +807,7 @@
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1904"/>
         <source>Adding failed</source>
-        <translation>Det gick inte att lägga till</translation>
+        <translation>Det gick inte att lägga till filerna</translation>
     </message>
     <message>
         <location filename="../src/source/mainwindow.cpp" line="1988"/>
@@ -1007,7 +1007,7 @@
     <message>
         <location filename="../3rdparty/interface/queries.cpp" line="506"/>
         <source>Encrypted file, please enter the password</source>
-        <translation>Krypterad fil, ange lösenordet</translation>
+        <translation>Krypterad fil. Ange lösenordet</translation>
     </message>
 </context>
 <context>
@@ -1399,7 +1399,7 @@
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="281"/>
         <source>Delete archives after extraction</source>
-        <translation>Ta bort arkiv efter uppackning.</translation>
+        <translation>Ta bort arkiv efter uppackning</translation>
     </message>
     <message>
         <location filename="../src/source/dialog/settingdialog.cpp" line="287"/>
